@@ -43,7 +43,7 @@ Every endpoint is a closed, proved theorem. So `A ↔ B` holds by `⟨fun _ => B
 - `cA`, `cB`: the full Lean names of the two endpoint theorems. `TA`, `TB`: their types, read from the pinned LeanFrontier oleans, never from model text.
 - The **bridge module**: the one file the model submits, compiled as module `ConsileanBridge`. Every declaration it adds lives in `namespace Consilean`.
 - **Forbidden kinds of declaration.** Any constant the bridge module adds must be a theorem. Exceptions: compiler-generated auxiliaries (matchers, `_proof_n`, `_auxLemma`). No `def`, `abbrev`, `instance`, `structure`, `inductive`, `axiom`, `opaque`. A declared axiom is caught twice: here and in the axiom list.
-- **Axioms.** For every `Consilean.*` theorem, `collectAxioms` returns a subset of `{propext, Classical.choice, Quot.sound}`. This rejects `sorryAx`, `Lean.ofReduceBool` (that is, `native_decide`), `Lean.trustCompiler`, and any declared axiom.
+- **Axioms.** For every `Consilean.*` theorem, `collectAxioms` returns a subset of `{propext, Classical.choice, Quot.sound}`. This rejects `sorryAx`, the axiom `native_decide` adds, `Lean.trustCompiler`, and any declared axiom. At `v4.34.0`, `native_decide` in `theorem cheat` shows up as `cheat._native.native_decide.ax_1_1`, not `Lean.ofReduceBool` (found in step 1). The rule is an allowlist, so the name does not matter.
 - **Kernel replay.** Every constant in the bridge module is re-added through the kernel by the checker, in a fresh process. A forged `.olean`, or a declaration added without checking during elaboration, fails here.
 - **Endpoint-free.** `cA` and `cB` are not in the transitive constant closure of any `Consilean.*` theorem. The closure walks proof terms and types through every module. A declaration that depends on an endpoint has that endpoint in its own closure, so one membership test covers "anything that depends on it".
 - **Shared cone.** `M(A)` and `M(B)` are the modules of `cA` and `cB`. `anc(M)` is the set of LeanFrontier modules that `M` imports transitively, excluding `M`. The shared cone is `anc(M(A)) ∩ anc(M(B))`. It excludes both endpoint modules by construction. A LeanFrontier constant is *shared* if it is declared in a shared-cone module. Mathlib and Lean core constants are always allowed in a bridge statement and proof.
@@ -141,7 +141,7 @@ All new code goes in `consilean/agents/`. Python standard library only.
 - **Corpus.** Mathlib packages are mounted read-only from `mathlib-v4.34.0-reuse/.lake/packages`; the path is set by `CONSILEAN_MATHLIB_PACKAGES`. LeanFrontier oleans are built once at the pin, inside the container, into a dedicated directory, then mounted read-only. That build runs only pinned corpus code. `LEAN_PATH` lists each package's `.lake/build/lib/lean`. `lean` is called directly, not `lake env`, so nothing tries to fetch or write.
 - **Every model-file container** runs with:
   - `--network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges`
-  - `--user 65534:65534 --pids-limit=<P>`
+  - `--userns=keep-id --pids-limit=<P>`. The local Mathlib oleans are owner-only (mode 600), so `nobody` cannot read them (found in step 1). keep-id runs the process as their owner, the unprivileged rootless user, never as root. The image has no `USER` line.
   - `--memory=<MEM> --memory-swap=<MEM> --cpus=<C>`
   - `--tmpfs /tmp:size=<T>`
   - `--rm`, plus a wall clock enforced twice: `timeout <S>` inside, and a host `subprocess` timeout followed by `podman kill`.
@@ -408,7 +408,7 @@ Tests (pytest, no network). Tests marked *podman* are `skipif` without Podman, t
 4. `test_run_refuses_unregistered_template`: the template hash is absent from `PREREGISTRATION.md`, so there is no call.
 5. `test_podman_argv_is_locked_down`: `--network=none`, `--read-only`, `:ro` mounts, pids, memory, cpus, `--cap-drop=ALL`, timeout.
 6. `test_prescan_rejects_forbidden_tokens_and_imports`.
-7. `test_rules_*`, one per rule, on checker-fact fixtures. Cases: endpoint in closure (`⟨fun _ => B, fun _ => A⟩`); `sorryAx`; `Lean.ofReduceBool`; declared axiom; `def` in file; closed proposition (`∀ m, m = 0 ∧ TA`); unrefuted side; transfer with a Mathlib lemma; non-shared LeanFrontier constant; wrong transfer type; `instance_of` that uses `Consilean.bridge`; accepted twin.
+7. `test_rules_*`, one per rule, on checker-fact fixtures. Cases: endpoint in closure (`⟨fun _ => B, fun _ => A⟩`); `sorryAx`; a `native_decide` axiom; declared axiom; `def` in file; closed proposition (`∀ m, m = 0 ∧ TA`); unrefuted side; transfer with a Mathlib lemma; non-shared LeanFrontier constant; wrong transfer type; `instance_of` that uses `Consilean.bridge`; accepted twin.
 8. `test_usage_tokens_sums_four_fields_and_treats_missing_as_zero`.
 9. `test_meter_stops_before_crossing_kind_pair_and_total_caps`: the refused call is never sent, and the outcome is `cap`.
 10. `test_input_bound_grows_with_tool_results`.
@@ -438,7 +438,7 @@ Ranked by how much they can spoil the result. Each has a recommended answer.
 1. **The rules may be too strict, giving 0 bridges in both groups.** Then H1 has no information. *Recommendation:* keep the rules. The twin fixture shows they admit a real bridge. Run a declared pilot on two or three controls before the amendment, with at most 5 USD. Fix tooling and wording only. No H1 pair is touched. Write the pilot in the amendment.
 2. **Power.** With 10 against 10, only a strong effect is detectable (4 against 0). *Recommendation:* keep k = 10 as preregistered, and say in the amendment that a null result is weak evidence. Do not raise k inside 50 USD.
 3. **Residual loophole:** an inline re-derivation of an endpoint from Mathlib. *Recommendation:* accept it, commit every accepted file, and do not let reading the files change the score.
-4. **Olean portability.** Are oleans built on macOS valid in a Linux container? *Recommendation:* make step 1 compile `lean/IsSquareModEq.lean` in the container. If it fails, build a separate Mathlib volume with `lake exe cache get` inside the container, with network at setup only. Report the disk cost first.
+4. **Olean portability.** Are oleans built on macOS valid in a Linux container? *Answered in step 1: yes.* `lean/IsSquareModEq.lean` compiles in the container against the macOS-built oleans in about 15 seconds, with the expected three axioms.
 5. **Lean APIs at `v4.34.0`.** Kernel replay (`Lean.Environment.replay`, or code adapted from lean4checker), `importModules` without initializers, `--json`, `type_of%`, `collectAxioms`. *Recommendation:* verify each in step 3 before writing rules. If replay is not in core, vendor lean4checker's replay at a pinned commit. Look at leanprover/comparator as prior art for statement matching and axiom checks.
 6. **Unweighted cap against dollars.** *Recommendation:* use the unweighted token cap with `p_max`. It is the simplest reading of "the same per-pair budget". The alternative is a dollar-weighted meter: more tokens, a new definition.
 7. **Charging failed calls.** *Recommendation:* 0 for an HTTP error with a body; `bound` for a transport failure after send; a 20% reserve.
@@ -474,7 +474,6 @@ One commit each. Each lists the test that proves it.
 ## What I could not verify from the repository
 
 - That Lean `v4.34.0` provides kernel replay in core, `importModules` without initializers, `lean --json`, and `type_of%` as used here.
-- That oleans from `mathlib-v4.34.0-reuse` (built on macOS) load in a Linux container with the same Lean release.
 - The memory, CPU and time a Mathlib import needs inside the Podman machine.
 - That no Lean token is shorter than one UTF-8 byte, which the byte bound relies on.
 - The current Anthropic API details: the `anthropic-version` header value, whether failed requests are billed, and whether the token-counting endpoint costs anything. Prices were deliberately not looked up.
