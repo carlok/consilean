@@ -1,0 +1,7 @@
+name = "consilean_check"
+version = "0.1.0"
+defaultTargets = ["consilean-check"]
+
+[[lean_exe]]
+name = "consilean-check"
+root = "Main"

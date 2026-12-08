@@ -48,6 +48,7 @@ def podman_argv(
     limits: Limits = Limits(),
     image: str = IMAGE,
     env: dict[str, str] | None = None,
+    name: str | None = None,
 ) -> list[str]:
     """The full `podman run` argv. The command is killed after `limits.seconds`."""
     if limits.seconds <= 0:
@@ -56,6 +57,7 @@ def podman_argv(
         "podman",
         "run",
         "--rm",
+        *([f"--name={name}"] if name else []),
         "--network=none",
         "--read-only",
         "--read-only-tmpfs=false",

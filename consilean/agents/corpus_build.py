@@ -100,11 +100,11 @@ def build_argv(checkout: Path, packages: Path, out: Path, scripts: Path, limits:
     )
 
 
-def stamp(spec: CorpusSpec, image_id: str, modules: int) -> dict:
+def stamp(spec: CorpusSpec, lean_version: str, modules: int) -> dict:
+    """The oleans depend on the source, the compiler, and the options. Not on the rest of the image."""
     return {
         "corpus_revision": spec.revision,
-        "image": IMAGE,
-        "image_id": image_id,
+        "lean_version": lean_version,
         "lean": spec.lean,
         "lean_options": list(LEAN_OPTIONS),
         "mathlib": spec.mathlib,
@@ -119,9 +119,10 @@ def is_built(out: Path, expected: dict) -> bool:
     return json.loads(path.read_text(encoding="utf-8")) == expected
 
 
-def image_id(image: str = IMAGE) -> str:
+def lean_version(image: str = IMAGE) -> str:
+    """`lean --version` in the image. It names the release and the compiler commit."""
     result = subprocess.run(
-        ["podman", "image", "inspect", "--format", "{{.Id}}", image],
+        ["podman", "run", "--rm", "--network=none", image, "lean", "--version"],
         capture_output=True,
         text=True,
         check=False,
@@ -144,7 +145,7 @@ def build_corpus(
     """Build every corpus module into `out/lib/lean`. Skips when the stamp already matches."""
     levels = build_levels(graph, spec.namespace)
     modules = sum(len(level) for level in levels)
-    expected = stamp(spec, image_id(), modules)
+    expected = stamp(spec, lean_version(), modules)
     if is_built(out, expected):
         return expected
     if out.exists():

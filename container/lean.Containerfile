@@ -29,6 +29,12 @@ RUN set -eu; \
 FROM docker.io/library/debian:bookworm-slim
 COPY --from=fetch /opt/lean /opt/lean
 ENV PATH=/opt/lean/bin:/usr/bin:/bin
+# The trusted fact extractor. Lean core only, no Mathlib, no network needed.
+COPY checker /opt/checker
+RUN cd /opt/checker \
+    && HOME=/tmp lake build \
+    && cp .lake/build/bin/consilean-check /opt/lean/bin/consilean-check \
+    && rm -rf .lake /tmp/.cache
 # No USER line. Compiles run with --userns=keep-id, so the process is the
 # unprivileged rootless user, which can read the owner-only Mathlib oleans.
 WORKDIR /tmp
