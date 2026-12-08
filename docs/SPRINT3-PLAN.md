@@ -454,7 +454,7 @@ Ranked by how much they can spoil the result. Each has a recommended answer.
 One commit each. Each lists the test that proves it.
 
 1. **Lean image.** `container/lean.Containerfile` and `sandbox.podman_argv`. Test 5. Manual: `podman build`, then compile `lean/IsSquareModEq.lean` in the container. That answers risk 4.
-2. **Corpus build in the container.** `consilean-sprint3 setup` builds LeanFrontier oleans at the pin into a dedicated directory, with Mathlib read-only. Test: argv unit test. *podman*: importing an endpoint module compiles.
+2. **Corpus build in the container.** `consilean-sprint3 setup` builds LeanFrontier oleans at the pin into a dedicated directory, with Mathlib read-only. Test: argv unit test. *podman*: importing an endpoint module compiles. Done: plain `lean -R /src -D autoImplicit=false`, level by level in import order, no Lake. 90 modules (89 files plus the root `LeanFrontier.lean`) in about 8 minutes with 4 jobs, into `corpora/cache/sprint3-corpus/`, stamped with the revision and the image id. A second run with the same stamp is skipped.
 3. **Trusted checker.** `container/checker/ConsileanCheck.lean`, built into the image. It does replay, axioms, closure, glue walk, openness, shared cone, type checks, and JSON facts. Tests 24–27, with the twin and negative fixtures in `tests/fixtures/sprint3/`.
 4. **Pre-scan and `PodmanSandbox.check`.** Two containers, strict JSON parse, size caps. Tests 6 and 26.
 5. **Rule engine.** `rules.py` on fact fixtures. Test 7.

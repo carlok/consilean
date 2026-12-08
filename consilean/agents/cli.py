@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 
 from consilean.agents.budget import load_budget
 from consilean.agents.log import append_attempt
@@ -13,9 +14,51 @@ from consilean.ingest.corpus import repo_root
 GENERATING_COMMAND = "uv run consilean-sprint3"
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
+    commands = parser.add_subparsers(dest="command")
+    setup = commands.add_parser("setup", help="Build the pinned LeanFrontier oleans in the Lean container.")
+    setup.add_argument("--jobs", type=int, default=4, help="parallel module compiles (default 4)")
+    setup.add_argument("--memory", default="12g", help="container memory, no swap (default 12g)")
+    setup.add_argument("--cpus", type=int, default=8, help="container CPUs (default 8)")
+    setup.add_argument("--hours", type=float, default=3.0, help="wall clock for the whole build (default 3)")
+    args = parser.parse_args(argv)
+    if args.command == "setup":
+        _setup(args)
+        return
+    _status()
+
+
+def corpus_dir(root: Path) -> Path:
+    """Container-built LeanFrontier oleans. Under the gitignored cache."""
+    return root / "corpora" / "cache" / "sprint3-corpus"
+
+
+def _setup(args: argparse.Namespace) -> None:
+    from consilean.agents.corpus_build import build_corpus, corpus_graph
+    from consilean.agents.sandbox import Limits, mathlib_packages
+    from consilean.ingest.corpus import ensure_checkout, load_spec
+
+    root = repo_root()
+    spec = load_spec(root / "corpora" / "leanfrontier.toml")
+    checkout = ensure_checkout(spec, root / "corpora" / "cache" / "LeanFrontier")
+    packages = mathlib_packages(root)
+    if not (packages / "mathlib").is_dir():
+        raise SystemExit(f"no Mathlib v4.34.0 packages at {packages}")
+    limits = Limits(cpus=args.cpus, memory=args.memory, pids=1024, seconds=int(args.hours * 3600))
+    built = build_corpus(
+        checkout,
+        spec,
+        corpus_graph(checkout, spec.namespace),
+        packages,
+        corpus_dir(root),
+        jobs=args.jobs,
+        limits=limits,
+    )
+    print(f"LeanFrontier {built['corpus_revision'][:7]}: {built['modules']} modules in {corpus_dir(root)}")
+
+
+def _status() -> None:
     root = repo_root()
     budget = load_budget(root / "corpora" / "sprint3-budget.toml")
     out = root / "docs" / "generated"
