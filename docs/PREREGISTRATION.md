@@ -75,6 +75,61 @@ Later connected means the unordered pair of full declaration names is a frozen d
 
 The earlier neighbor-recall table is a different measurement and stays where it is.
 
+## Amendment 2026-12-18 — H5: anonymous content hash
+
+Written and committed before any hash is computed. The Sprint 6 positive control works on source text and name segments. It recovered 70 twins, recall 0.0052. H5 asks whether a hash of the elaborated term, with every name removed, puts Mathlib's `to_additive` twins in the same class. An equal hash is a pattern, not a claim.
+
+### Hash definition
+
+Definition (blind hash):
+
+- A reference to a constant is replaced by that constant's hash. No constant name, namespace, field name or binder name enters the hash.
+- Bound variables are de Bruijn indices. Universe parameters are positional. Metadata nodes are erased. Literals and binder kinds (explicit, implicit, instance) are kept.
+- Theorems hash their type only. Definitions hash type and value. Axioms and opaques hash their type.
+- A mutual inductive block is hashed as a unit, with references inside the block replaced by position in the block. Constructors, recursors and projections hash as (block hash, role, index).
+- Hash every constant, including auxiliary ones, so references resolve. Mark auxiliary and internal constants and exclude them from all reported counts.
+
+### Details the definition leaves open, fixed here
+
+- The hash is 128 bits, two 64-bit lanes. It is not cryptographic. Equal hash is read as equal structure.
+- Every hash input starts with a tag for its kind: theorem, definition, axiom, opaque, quotient primitive, inductive block, constructor, recursor, projection. A theorem and an axiom of the same type do not collide.
+- Strict-implicit is a fourth binder kind. The `have`/`let` flag on a let node is kept. Universe levels are hashed as written, without normalization. Reducibility and safety are not hashed.
+- A block hashes, in order, each type's parameter count, type and constructor types. The index of a constructor, recursor or projection is the pair (type in the block, position in the type).
+- Unsafe definitions may refer to themselves. A recursive unsafe group is hashed as a unit, with references inside it replaced by position, as for an inductive block.
+- A string or quoted name inside a definition's value is a literal and is kept, even when it spells a declaration.
+- Term size is the number of nodes of the hashed terms, counted as trees.
+
+### Gold key
+
+The gold key is the state of the environment extension `Mathlib.Tactic.ToAdditive.translations` after `import Mathlib` at the pin in [`corpora/mathlib.toml`](../corpora/mathlib.toml). It is declared in `Mathlib/Tactic/Translate/ToAdditive.lean` and maps a source name to a translation and a reorder. The `to_dual` table is a different extension and is not part of the key.
+
+- Denominator: every gold pair whose both sides are theorems, definitions, structures or inductives. The kind is the kernel's. A pair with an auxiliary side is excluded. An entry that maps a name to itself is not a pair and is excluded, since it would collide by construction. Every exclusion is counted with its reason.
+- A reorder pair is an entry whose stored argument reorder is not empty. The table does not say whether the reorder was written or guessed. A pair with only a universe reorder stays in the main set and is counted.
+- A pair is recovered when its two hashes are equal. Recall is recovered over denominator.
+
+### Auxiliary constants
+
+A constant is auxiliary when the rule of Batteries' `Lean.Environment.isAutoDecl` says so. That rule looks through private names, so a private declaration is not auxiliary for being private. Constructors, recursors and quotient primitives are hashed and are not counted as declarations.
+
+### Prediction
+
+Exact-collision recall on non-reorder pairs is at least **0.70**. Reorder pairs are predicted to mostly fail. Their recall is reported without a threshold.
+
+Noted before the run, and not a change to the prediction: the numerals `1` and `0` are literals and are kept. A pair that says `1` on one side and `0` on the other cannot collide, and neither can a pair that refers to it.
+
+### Chance baseline
+
+The same number of random pairs as the non-reorder denominator, seed `0`. For each gold pair, two distinct non-auxiliary declarations are drawn with the kind and the exact term size of the gold source. If fewer than two exist, the nearest size with two is used, the smaller on a tie. A draw that is a gold pair is redrawn. If a pool holds no other pair after 100 draws, the nearest next size is used.
+
+### Descriptive tables, without a threshold
+
+- A missed pair is *local* when its two sides have the same set of direct dependency hashes, and *inherited* otherwise.
+- Collision classes: two or more non-auxiliary declarations with one hash, over the whole environment of `import Mathlib`. Axioms and opaques are included. A class is fully explained when gold pairs, reorder or not, connect all its members.
+- Unlabelled classes: the classes that are not fully explained, largest first, then by first member name, at most 200.
+- Missing-twin candidates: non-auxiliary declarations with no partner, at least one direct dependency, and a partner for every direct dependency. A partner is any other constant with the same hash, auxiliary or not. Direct dependencies are the constants in the hashed terms, so a theorem's proof does not count. Most distinct dependencies first, then by name, at most 200.
+
+Score once. The hash, the denominator and the threshold are not retuned after the tables exist. A miss is written down as the result. No model is called.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
