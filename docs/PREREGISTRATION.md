@@ -468,6 +468,44 @@ Written after the gates and before the finder runs on the older library. Predict
 - **Two ways of writing a hole.** The finder records a hole with its instances unfolded, and often a second time as its author would write it. Either one counts as the statement of the hole, since a renamed instance can spoil one and not the other.
 - **A filled hole of a pair** in the second prediction is one whose statement is filled in some linked pair, even when another theorem gave it first.
 
+## Amendment 2026-12-19 — H10: holes by Mathlib's own dictionary
+
+Written before any of it is built. Sprint 11 showed that the finder cannot see duals. They keep the constants and swap their arguments, and a dictionary that replaces one constant by another has no room for that. It also showed that learning the dictionary is the weak step: most twins were lost there.
+
+Mathlib already records how its definitions correspond. This sprint takes that dictionary instead of learning one, and asks which theorems lack a twin under it. The question is no longer whether a machine can discover the match. It is whether the finder turns a known match into a full list of missing theorems with proofs.
+
+**Dictionary.** The `to_additive` or `to_dual` key of the library, one run for each. Only entries whose source is not a theorem are read. Theorem entries, the answers, are never read by the finder. An entry may say that arguments trade places. Entries that also reorder the arguments of an argument are left out.
+
+**What is translated.** A constant in an application whose first argument is fixed stays as it is, with its arguments. Fixed means that it contains no bound variable, as in `ℕ`. Mathlib has a similar rule. A constant without an entry stays when nothing below its terms changes, read by the same rule. Any other constant without an entry stops a statement.
+
+**Proofs.** As in the H8 details, with the dictionary in place of a learned one. A lemma goes to the theorem with the translated statement, and otherwise its own proof is translated. The kernel decides.
+
+**Hole, filled, found and "same statement"** keep their H8 meaning, the limits on axioms and hidden theorems included.
+
+**Test 1, hidden twins.** For each key, 1,000 pairs of theorems without argument reorder, drawn and hidden as in H8 with seed `0`.
+
+| key | found, at least | of those, filled, at least |
+|---|---:|---:|
+| `to_additive` | 0.80 | 0.80 |
+| `to_dual` | 0.70 | 0.70 |
+
+**Test 2, later twins.** The 80 later twins of H9, with the older library and its own keys. At least **0.50** are listed. This is not blind: their names and how Sprint 11 lost them are known.
+
+All five thresholds are guesses. H10 holds if every one is met, and each is reported on its own.
+
+**Real run, no threshold.** Holes of v4.37.1 under each key, filled and open. `exact?` on at most 1,000 filled holes of each key, drawn with seed `0`. A review sheet of 100 for each key, with empty labels. A list of filled holes by module.
+
+**Gates, before either test.**
+
+1. With no key given, the finder still writes the recorded Sprint 10 files byte for byte.
+2. Planted theories with a hand-written key: a hole that needs a swap is found and filled, a hidden twin is found again, a trap that rests on an axiom stays open, and a theorem about a fixed type is left alone.
+3. No theorem entry reaches the finder. Running with all theorem entries removed from the key file gives the same bytes.
+4. A second process gives every proof to the kernel again.
+
+**Limits.** With Mathlib's own dictionary a high share is expected, and it says nothing about discovery. Maintainers leave twins out on purpose, so a hole is not a defect. A dual of a self-dual theorem is the theorem itself and is never a hole.
+
+No language model is called. Nothing is proposed to Mathlib.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
