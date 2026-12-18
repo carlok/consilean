@@ -1,0 +1,126 @@
+{
+  "config": {
+    "mathlib": "v4.37.1",
+    "lean": "v4.37.1",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "seed": 0
+  },
+  "pairs": 1000,
+  "found": 745,
+  "found_share": 0.745,
+  "filled": 677,
+  "filled_share": 0.9087248322147651,
+  "held_found": true,
+  "held_filled": true,
+  "reasons": {
+    "no counterpart": 60,
+    "application type mismatch": 5,
+    "hidden": 3
+  },
+  "misses": {
+    "a constant has no entry": 170,
+    "no theory pair fits its source": 77,
+    "its translation is another theorem of the library": 4,
+    "the kernel refused its translation": 3,
+    "its translation is another statement the library does not have": 1
+  },
+  "blockers": [
+    [
+      "CommMonoid",
+      7
+    ],
+    [
+      "Semiring",
+      6
+    ],
+    [
+      "DecidableEq",
+      5
+    ],
+    [
+      "TopologicalSpace",
+      5
+    ],
+    [
+      "Group",
+      4
+    ],
+    [
+      "IsSimpleGroup",
+      4
+    ],
+    [
+      "MeasurableSpace",
+      3
+    ],
+    [
+      "MulHom",
+      3
+    ],
+    [
+      "MulOpposite",
+      3
+    ],
+    [
+      "OrderMonoidHom.mk",
+      3
+    ],
+    [
+      "AddCommMonoid",
+      2
+    ],
+    [
+      "AddEquiv",
+      2
+    ],
+    [
+      "CommGroup",
+      2
+    ],
+    [
+      "CommMonoid.toMonoid",
+      2
+    ],
+    [
+      "Con",
+      2
+    ],
+    [
+      "ContinuousMap",
+      2
+    ],
+    [
+      "ContinuousMulEquiv.symm",
+      2
+    ],
+    [
+      "Equiv",
+      2
+    ],
+    [
+      "Finset.noncommProd",
+      2
+    ],
+    [
+      "IsIsometricSMul",
+      2
+    ]
+  ],
+  "population": 15658,
+  "hidden": 1191,
+  "recovered": {
+    "pairs": 989,
+    "found": 745,
+    "other_pairs": 11,
+    "other_found": 0
+  },
+  "check": {
+    "declarations": 3345,
+    "filled": 932,
+    "refused": [],
+    "more_axioms": [],
+    "sorry": 0,
+    "passed": true
+  },
+  "held": true
+}
