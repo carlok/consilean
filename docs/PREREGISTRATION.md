@@ -460,6 +460,14 @@ Both thresholds are guesses. If no theorem in the second group gained a twin, th
 
 No language model is called. Nothing is proposed to Mathlib.
 
+## Amendment 2026-12-19 — H9 details, before the older run
+
+Written after the gates and before the finder runs on the older library. Predictions, thresholds and definitions are unchanged.
+
+- **The third gate failed once.** 311 statements did not come back the same. The text format lost the difference between `let` and `have`, and dropped annotations. It now keeps both, and every statement comes back. The finder was not touched. The counts in the H9 amendment were made with the faulty format, so the number of later twins may change a little. The definition decides it, not the number written there.
+- **Two ways of writing a hole.** The finder records a hole with its instances unfolded, and often a second time as its author would write it. Either one counts as the statement of the hole, since a renamed instance can spoil one and not the other.
+- **A filled hole of a pair** in the second prediction is one whose statement is filled in some linked pair, even when another theorem gave it first.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.

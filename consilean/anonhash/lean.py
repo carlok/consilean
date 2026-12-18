@@ -173,3 +173,30 @@ def compile_module(source: Path, module: str, out: Path) -> None:
         ["lean", f"--root={source.parent}", "-o", str(out / f"{module}.olean"), str(source)],
         env={"LEAN_PATH": lean_path(out)},
     )
+
+
+def _versions(root: Path, name: str, arguments: list[str]) -> Step:
+    binary = build(root, "Holes", "AnonymousHash")
+    return run(name, [str(binary), *arguments], env={"LEAN_PATH": lean_path(), "LEAN_ABORT_ON_PANIC": "1"})
+
+
+def export_statements(root: Path, modules: list[str], table: Path, out: Path) -> Step:
+    """Write the statement of every theorem that is not auxiliary, as text that another version of Lean can read."""
+    return _versions(root, "export-statements", ["--export", str(table), str(out), *modules])
+
+
+def export_holes(root: Path, holes: Path, out: Path) -> Step:
+    """The same for the holes in the `.olean` that `find_holes` writes."""
+    return _versions(root, "export-holes", ["--export-holes", str(holes), str(out)])
+
+
+def compare_versions(root: Path, modules: list[str], out: Path, *, recipe: str, table: Path, older: Path, files: list[Path]) -> Step:
+    """Look up exported statements in this library. `older` is the hash table of the version they come from.
+
+    Writes `<out>.old`, one row per statement, and `<out>.new`, one row per theorem of this library.
+    """
+    text = cache_dir() / f"{hashlib.sha256(recipe.encode()).hexdigest()[:16]}.recipe"
+    text.write_text(recipe, encoding="utf-8")
+    return _versions(
+        root, "compare", ["--compare", str(text), str(table), str(older), threads(), str(out), ",".join(map(str, files)), *modules]
+    )

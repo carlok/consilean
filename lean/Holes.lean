@@ -991,10 +991,211 @@ unsafe def verify (threads : Nat) (out : String) (report : System.FilePath) (mod
       rows := rows.push s!"{ci.name}\taccepted\t{show_ bits}\t{show_ extra}"
   IO.FS.writeFile report ("\n".intercalate ("name\tverdict\taxioms\textra" :: rows.toList) ++ "\n")
 
+/-! ## Two versions of the library -/
+
+/-! One version of Lean refuses the data files of another, so statements travel as text. Every
+line adds one name, level, term or statement, and refers to earlier ones by number. -/
+
+unsafe structure Writer where
+  handle : IO.FS.Handle
+  names : Std.HashMap Name Nat := {}
+  levels : Std.HashMap Level Nat := {}
+  terms : Std.HashMap Ptr Nat := {}
+  buffer : String := ""
+
+unsafe abbrev WriteM := StateT Writer IO
+
+unsafe def emit (line : String) : WriteM Unit := do
+  modify fun w => { w with buffer := (w.buffer ++ line).push '\n' }
+  if (← get).buffer.utf8ByteSize > 1000000 then
+    let w ← get
+    w.handle.putStr w.buffer
+    set { w with buffer := "" }
+
+unsafe def nameId (n : Name) : WriteM Nat := do
+  if let some i := (← get).names[n]? then return i
+  match n with
+  | .anonymous => emit "n"
+  | .str p s => let p ← nameId p; emit s!"n {p} s {s}"
+  | .num p k => let p ← nameId p; emit s!"n {p} k {k}"
+  let i := (← get).names.size
+  modify fun w => { w with names := w.names.insert n i }
+  return i
+
+unsafe def levelId (l : Level) : WriteM Nat := do
+  if let some i := (← get).levels[l]? then return i
+  match l with
+  | .zero => emit "l z"
+  | .succ a => let a ← levelId a; emit s!"l s {a}"
+  | .max a b => let a ← levelId a; let b ← levelId b; emit s!"l m {a} {b}"
+  | .imax a b => let a ← levelId a; let b ← levelId b; emit s!"l i {a} {b}"
+  | .param n => let n ← nameId n; emit s!"l p {n}"
+  | .mvar _ => throw <| IO.userError "a level has a metavariable"
+  let i := (← get).levels.size
+  modify fun w => { w with levels := w.levels.insert l i }
+  return i
+
+/-- Characters of a string literal as numbers, so that no line can break. -/
+def codes (s : String) : String := " ".intercalate (s.toList.map fun c => toString c.toNat)
+
+unsafe def termId (e : Expr) : WriteM Nat := do
+  if let some i := (← get).terms[(⟨e⟩ : Ptr)]? then return i
+  match e with
+  | .bvar i => emit s!"e b {i}"
+  | .sort l => let l ← levelId l; emit s!"e s {l}"
+  | .const n us =>
+    let n ← nameId n
+    let us ← us.mapM levelId
+    emit (" ".intercalate ("e" :: "c" :: toString n :: us.map toString))
+  | .app f x => let f ← termId f; let x ← termId x; emit s!"e a {f} {x}"
+  | .lam n t b _ => let n ← nameId n; let t ← termId t; let b ← termId b; emit s!"e l {n} {t} {b}"
+  | .forallE n t b _ => let n ← nameId n; let t ← termId t; let b ← termId b; emit s!"e p {n} {t} {b}"
+  | .letE n t v b have_ => let n ← nameId n; let t ← termId t; let v ← termId v; let b ← termId b; emit s!"e t {n} {t} {v} {b} {if have_ then 1 else 0}"
+  -- The rules look at the head of an application, so an annotation there keeps its place.
+  | .mdata _ b => let b ← termId b; emit s!"e m {b}"
+  | .lit (.natVal k) => emit s!"e n {k}"
+  | .lit (.strVal s) => emit s!"e r {codes s}"
+  | .proj n i b => let n ← nameId n; let b ← termId b; emit s!"e j {n} {i} {b}"
+  | _ => throw <| IO.userError "a statement is not closed"
+  let i := (← get).terms.size
+  modify fun w => { w with terms := w.terms.insert ⟨e⟩ i }
+  return i
+
+unsafe def writeStatements (out : System.FilePath) (statements : Array (Name × List Name × Expr)) : IO Unit :=
+  IO.FS.withFile out .write fun handle => do
+    let write : WriteM Unit := do
+      for (name, levels, e) in statements do
+        let name ← nameId name
+        let levels ← levels.mapM nameId
+        let e ← termId e
+        emit (" ".intercalate ("d" :: toString name :: toString e :: levels.map toString))
+    let (_, w) ← write.run { handle }
+    w.handle.putStr w.buffer
+
+def readStatements (path : System.FilePath) : IO (Array (Name × List Name × Expr)) := do
+  let handle ← IO.FS.Handle.mk path .read
+  let mut names : Array Name := #[]
+  let mut levels : Array Level := #[]
+  let mut terms : Array Expr := #[]
+  let mut out := #[]
+  repeat
+    let line ← handle.getLine
+    if line.isEmpty then break
+    let cells := ((line.dropEnd 1).toString).splitOn " "
+    let bad : IO.Error := .userError s!"bad line {line}"
+    let name (s : String) : Name := names[s.toNat!]!
+    let level (s : String) : Level := levels[s.toNat!]!
+    let term (s : String) : Expr := terms[s.toNat!]!
+    match cells with
+    | ["n", ""] | ["n"] => names := names.push .anonymous
+    | "n" :: p :: "s" :: rest => names := names.push (.str (name p) (" ".intercalate rest))
+    | ["n", p, "k", k] => names := names.push (.num (name p) k.toNat!)
+    | ["l", "z"] => levels := levels.push .zero
+    | ["l", "s", a] => levels := levels.push (.succ (level a))
+    | ["l", "m", a, b] => levels := levels.push (.max (level a) (level b))
+    | ["l", "i", a, b] => levels := levels.push (.imax (level a) (level b))
+    | ["l", "p", n] => levels := levels.push (.param (name n))
+    | ["e", "b", i] => terms := terms.push (.bvar i.toNat!)
+    | ["e", "s", l] => terms := terms.push (.sort (level l))
+    | "e" :: "c" :: n :: us => terms := terms.push (.const (name n) (us.map level))
+    | ["e", "a", f, x] => terms := terms.push (.app (term f) (term x))
+    | ["e", "l", n, t, b] => terms := terms.push (.lam (name n) (term t) (term b) .default)
+    | ["e", "p", n, t, b] => terms := terms.push (.forallE (name n) (term t) (term b) .default)
+    | ["e", "t", n, t, v, b, h] => terms := terms.push (.letE (name n) (term t) (term v) (term b) (h == "1"))
+    | ["e", "m", b] => terms := terms.push (.mdata {} (term b))
+    | ["e", "n", k] => terms := terms.push (.lit (.natVal k.toNat!))
+    | "e" :: "r" :: cs => terms := terms.push (.lit (.strVal (String.ofList ((cs.filter (· != "")).map fun c => Char.ofNat c.toNat!))))
+    | ["e", "j", n, i, b] => terms := terms.push (.proj (name n) i.toNat! (term b))
+    | "d" :: n :: e :: us => out := out.push (name n, us.map name, term e)
+    | _ => throw bad
+  return out
+
+/-- Writes the statement of every theorem that is not auxiliary. -/
+unsafe def exportStatements (table : System.FilePath) (out : System.FilePath) (modules : List String) : IO Unit := do
+  let (env, names) ← load modules
+  let table ← readTable table names
+  let mut statements := #[]
+  for h : r in [0:names.size] do
+    if table.auxiliary.get! r == 1 then continue
+    if let some (.thmInfo v) := env.find? names[r] then statements := statements.push (v.name, v.levelParams, v.type)
+  writeStatements out statements
+  IO.eprintln s!"{statements.size} statements"
+
+/-- Writes the statements of the holes in a file that `search` made. -/
+unsafe def exportHoles (file out : System.FilePath) : IO Unit := do
+  let (data, _) ← readModuleData file
+  writeStatements out <| data.constants.filterMap fun
+    | .defnInfo v => some (v.name, v.levelParams, v.value)
+    | _ => none
+
+/-- The first constant that this library does not have with as many universe parameters. -/
+partial def missing? (env : Environment) (e : Expr) : Option Name :=
+  (e.find? fun e => match e with
+    | .const n us => match env.find? n with
+      | some ci => ci.levelParams.length != us.length
+      | none => true
+    | .proj n .. => !env.contains n
+    | _ => false).map fun e => match e with
+      | .const n _ | .proj n .. => n
+      | _ => .anonymous
+
+/-- Compares statements from an older version with every theorem of this one. A statement is read
+in this library, so that both sides go through the same rules. `older` lists the constants of the
+older version. Writes `<out>.old`, the statements given, and `<out>.new`, the theorems here. -/
+unsafe def compareVersions (opts : Options) (older : System.FilePath) (out : String) (files modules : List String) : IO Unit := do
+  let (env, names) ← load modules
+  let ctx : Ctx := { env, recipe := opts.recipe }
+  let table ← readTable opts.table names
+  let orders := (← orderAll ctx names).orders
+  let mut known : Std.HashSet String := {}
+  for line in ← IO.FS.lines older do known := known.insert ((line.splitOn "\t").head!)
+  let sh : Shared := { ctx, orders, inverse := {}, names, row := {}, table }
+  let theorems := (Array.range names.size).filter fun r => table.auxiliary.get! r == 0 && env.find? names[r]! matches some (.thmInfo _)
+  let knownHere := known
+  let here := (← inParallel opts.threads ((theorems.size + chunk - 1) / chunk) fun i => do
+    let mut rows : Array (String × String) := #[]
+    for r in theorems.extract (i * chunk) ((i + 1) * chunk) do
+      let some ci := env.find? names[r]! | continue
+      let [t] := arranged sh env [ci.type] | continue
+      let fresh := ((constantsIn [ci.type]).find? fun c => !knownHere.contains c.toString).map (·.toString)
+      rows := rows.push ((statementKey t).hex, s!"{names[r]!}\t{(statementKey t).hex}\t{fresh.getD ""}")
+    return rows).flatten
+  IO.FS.writeFile (out ++ ".new") ("\n".intercalate ("name\tstatement\tunknown" :: (here.map (·.2)).toList) ++ "\n")
+  let mut byKey : Std.HashMap String String := {}
+  for (key, row) in here do byKey := byKey.insertIfNew key ((row.splitOn "\t").head!)
+  let found := byKey
+  let statements := (← files.toArray.mapM fun file => readStatements ⟨file⟩).flatten
+  let rows := (← inParallel opts.threads ((statements.size + chunk - 1) / chunk) fun i => do
+    let mut rows : Array String := #[]
+    for (name, _, e) in statements.extract (i * chunk) ((i + 1) * chunk) do
+      if let some c := missing? env e then
+        rows := rows.push s!"{name}\tmissing constant\t\t{c}"
+        continue
+      let [t] := arranged sh env [e] | continue
+      let key := (statementKey t).hex
+      rows := rows.push <| match found[key]? with
+        | some n => s!"{name}\tthere\t{key}\t{n}"
+        | none => s!"{name}\tnot there\t{key}\t"
+    return rows).flatten
+  IO.FS.writeFile (out ++ ".old") ("\n".intercalate ("name\toutcome\tstatement\tdetail" :: rows.toList) ++ "\n")
+  IO.eprintln s!"{here.size} theorems, {rows.size} statements"
+
 unsafe def cli (args : List String) : IO UInt32 := do
   match args with
   | "--verify" :: threads :: out :: report :: m :: ms =>
     verify threads.toNat! out report (m :: ms)
+    return 0
+  | "--export" :: table :: out :: m :: ms =>
+    exportStatements table out (m :: ms)
+    return 0
+  | ["--export-holes", file, out] =>
+    exportHoles file out
+    return 0
+  | "--compare" :: recipe :: table :: older :: threads :: out :: files :: m :: ms =>
+    let recipe ← match Recipe.parse (← IO.FS.readFile recipe) with
+      | .ok recipe => pure recipe
+      | .error e => throw <| IO.userError e
+    compareVersions { recipe, table, threads := threads.toNat! } older out (files.splitOn ",") (m :: ms)
     return 0
   | _ => go {} args
 where
