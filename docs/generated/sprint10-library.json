@@ -1,0 +1,198 @@
+{
+  "config": {
+    "mathlib": "v4.37.1",
+    "lean": "v4.37.1",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "seed": 0
+  },
+  "statements": 847,
+  "counts": {
+    "linked": {
+      "filled": 450,
+      "open": 160
+    },
+    "other": {
+      "filled": 233,
+      "open": 4
+    }
+  },
+  "reasons": {
+    "no counterpart": 137,
+    "application type mismatch": 27
+  },
+  "blockers": [
+    [
+      "no counterpart",
+      "LeftDistribClass",
+      16
+    ],
+    [
+      "no counterpart",
+      "Units.instMulAction",
+      10
+    ],
+    [
+      "no counterpart",
+      "instMulNat",
+      10
+    ],
+    [
+      "no counterpart",
+      "Nat.instMonoid",
+      9
+    ],
+    [
+      "application type mismatch",
+      "OrderDual.instAddMonoid._proof_2",
+      8
+    ],
+    [
+      "no counterpart",
+      "Nat.instOne",
+      8
+    ],
+    [
+      "no counterpart",
+      "Function.Injective.monoid",
+      7
+    ],
+    [
+      "no counterpart",
+      "NSMul.toSMul",
+      7
+    ],
+    [
+      "application type mismatch",
+      "add_le_add_left",
+      6
+    ],
+    [
+      "application type mismatch",
+      "add_right_cancel",
+      5
+    ],
+    [
+      "no counterpart",
+      "AddCircle",
+      5
+    ],
+    [
+      "no counterpart",
+      "Nonneg",
+      5
+    ],
+    [
+      "no counterpart",
+      "IsAddLeftRegular",
+      4
+    ],
+    [
+      "no counterpart",
+      "Lean.Grind.AddCommMonoid",
+      4
+    ],
+    [
+      "no counterpart",
+      "MonoidWithZero",
+      4
+    ],
+    [
+      "no counterpart",
+      "MulDistribMulAction.toMonoidHom",
+      3
+    ],
+    [
+      "no counterpart",
+      "Nat.instCommSemigroup",
+      3
+    ],
+    [
+      "no counterpart",
+      "Sylow",
+      3
+    ],
+    [
+      "no counterpart",
+      "Units.instMulOneClass",
+      3
+    ],
+    [
+      "application type mismatch",
+      "SMul.ext",
+      2
+    ],
+    [
+      "application type mismatch",
+      "Set.indicator_of_mem",
+      2
+    ],
+    [
+      "no counterpart",
+      "AddCommMagma",
+      2
+    ],
+    [
+      "no counterpart",
+      "AddRightReflectLE",
+      2
+    ],
+    [
+      "no counterpart",
+      "ConjAct.instDivInvMonoid",
+      2
+    ],
+    [
+      "no counterpart",
+      "ConjAct.ofConjAct",
+      2
+    ],
+    [
+      "no counterpart",
+      "Int.instAdd",
+      2
+    ],
+    [
+      "no counterpart",
+      "Int.instMul",
+      2
+    ],
+    [
+      "no counterpart",
+      "IsBotZeroClass",
+      2
+    ],
+    [
+      "no counterpart",
+      "Set.ZPow",
+      2
+    ],
+    [
+      "no counterpart",
+      "ZeroHomClass",
+      2
+    ]
+  ],
+  "attempts": {
+    "no entry": 176646,
+    "known": 44050,
+    "hole": 1226,
+    "not a statement": 553
+  },
+  "check": {
+    "declarations": 3359,
+    "filled": 986,
+    "refused": [],
+    "more_axioms": [],
+    "sorry": 0,
+    "passed": true
+  },
+  "exact": {
+    "filled": 683,
+    "tried": 683,
+    "answers": {
+      "not closed": 491,
+      "closed": 152,
+      "out of time": 40
+    }
+  }
+}

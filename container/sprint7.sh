@@ -15,6 +15,7 @@
 #   sh container/sprint7.sh gates10    Sprint 10: the gates that come before scoring
 #   sh container/sprint7.sh measure10  Sprint 10: hide 1,000 twins and look for them, once
 #   sh container/sprint7.sh holes10    Sprint 10: look for holes in the whole library
+#   sh container/sprint7.sh explore10  Sprint 10: split the filled holes, from the recorded files
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 image=localhost/consilean-sprint7:v4.37.1
@@ -49,8 +50,8 @@ case "$command" in
     measure) set -- python -m consilean.anonhash.cli measure; source=rw ;;
     ceiling) set -- python -m consilean.anonhash.cli ceiling; source=rw ;;
     gates8|measure8|gates9|measure9|explore9) set -- python -m consilean.anonhash.cli "$command"; source=rw ;;
-    gates10|measure10|holes10) set -- python -m consilean.anonhash.cli "$command"; source=rw; cpus=8; memory=26g ;;
-    *) echo "usage: sh container/sprint7.sh image|mathlib|test|smoke|measure|ceiling|gates8|measure8|gates9|measure9|explore9|gates10|measure10|holes10" >&2; exit 2 ;;
+    gates10|measure10|holes10|explore10) set -- python -m consilean.anonhash.cli "$command"; source=rw; cpus=8; memory=26g ;;
+    *) echo "usage: sh container/sprint7.sh image|mathlib|test|smoke|measure|ceiling|gates8|measure8|gates9|measure9|explore9|gates10|measure10|holes10|explore10" >&2; exit 2 ;;
 esac
 
 cache=$root/corpora/cache/sprint7

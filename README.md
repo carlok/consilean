@@ -62,6 +62,14 @@ sh container/sprint7.sh gates9
 sh container/sprint7.sh measure9
 ```
 
+Sprint 10 looks for theorems that one theory has and a matching theory lacks, translates statement and proof, and lets the Lean kernel decide. Both preregistered predictions held on 1,000 hidden `to_additive` twins: at least 0.50 found again, and at least 0.80 of those proved. The hash behind it was tuned on the same twins. The result is [`docs/generated/sprint10-hidden.md`](docs/generated/sprint10-hidden.md), and [`docs/sprint-10.md`](docs/sprint-10.md) describes the holes it found in Mathlib itself. A filled hole is a true statement missing in that form, not new mathematics, and nobody has reviewed the list.
+
+```bash
+sh container/sprint7.sh gates10
+sh container/sprint7.sh measure10
+sh container/sprint7.sh holes10
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).

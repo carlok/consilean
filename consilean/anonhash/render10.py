@@ -99,6 +99,21 @@ def _theories(rows: list[dict]) -> list[str]:
     return lines + [f"| `{r['from']}` | `{r['to']}` | {r['read']} | {r['sources']} | {r['filled']} | {r['open']} |" for r in rows]
 
 
+def exact(data: dict[str, dict[str, int]], meta: dict) -> str:
+    answers = sorted({answer for counts in data.values() for answer in counts})
+    lines = _header("Sprint 10 filled holes by kind", meta, "explore10")
+    lines += [
+        "Exploratory: made after the library run, from its recorded files. Filled statements by what `exact?` said of them.",
+        "",
+        "| theory pair | filled | " + " | ".join(answers) + " |",
+        "|---|---:|" + "---:|" * len(answers),
+    ]
+    for side, title in (("linked", "linked by `to_additive` or `to_dual`"), ("other", "not linked")):
+        counts = data[side]
+        lines.append(f"| {title} | {sum(counts.values())} | " + " | ".join(str(counts.get(a, 0)) for a in answers) + " |")
+    return "\n".join(lines) + "\n"
+
+
 def library(data: dict, meta: dict) -> dict[str, str]:
     def top(title: str) -> list[str]:
         return _header(title, meta, "holes10")

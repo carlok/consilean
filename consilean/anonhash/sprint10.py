@@ -329,6 +329,24 @@ def library(namespace: str) -> dict:
     return result
 
 
+def split_answers(holes: list[dict], answers: dict[str, str], linked: set[frozenset[str]]) -> dict[str, dict[str, int]]:
+    """The answers of `exact?` for linked and other statements. A statement is linked as in `summarize_library`."""
+    counts = {"linked": Counter(), "other": Counter()}
+    for rows in by_statement(holes):
+        if rows[0]["verdict"] == "filled":
+            side = "linked" if any(frozenset((row["from"], row["to"])) in linked for row in rows) else "other"
+            counts[side][answers.get(rows[0]["name"], "not tried")] += 1
+    return {side: dict(count) for side, count in counts.items()}
+
+
+def explore() -> dict[str, dict[str, int]]:
+    """Made after the library run, from its recorded files."""
+    cache = lean.cache_dir()
+    linked = links(load_gold(cache / "gold.tsv")) | links(load_gold(cache / "gold-dual.tsv"))
+    answers = {row["name"]: row["answer"] for part in range(SEARCHERS) for row in rows_of(cache / f"h8-exact-{part}.tsv")}
+    return split_answers(load_holes(cache / "h8-library"), answers, linked)
+
+
 def write(command: str, spec) -> None:
     from consilean.anonhash import render10
 
@@ -342,6 +360,9 @@ def write(command: str, spec) -> None:
         files = {"sprint10-hidden.md": render10.hidden(result, meta)}
         kept = {key: value for key, value in result.items() if key != "steps"}
         files["sprint10-hidden.json"] = json.dumps({"config": meta, **kept}, indent=2) + "\n"
+    elif command == "explore10":
+        result = explore()
+        files = {"sprint10-exact.md": render10.exact(result, meta)}
     else:
         result = library(spec.namespace)
         files = render10.library(result, meta)

@@ -15,6 +15,7 @@ from consilean.anonhash.sprint10 import (
     load_holes,
     planted,
     score_hidden,
+    split_answers,
     summarize_library,
     theorem_pairs,
     verdicts,
@@ -104,6 +105,12 @@ def test_the_library_table_keeps_linked_pairs_apart() -> None:
     assert [(row["to"], row["filled"], row["open"]) for row in data["theories"]] == [("Max", 1, 2), ("Add", 1, 0)]
     assert data["blockers"] == [["no counterpart", "c", 1]]
     assert sorted(row["source"] for row in filled_in_order(holes)) == ["a", "d"]
+
+
+def test_answers_are_split_by_link_and_count_a_statement_once() -> None:
+    holes = [hole("s", "a", "filled", "p", ("Mul", "Add")), hole("s", "b", "filled", "q", ("Mul", "Max")), hole("t", "c", "filled", "r", ("Mul", "Max"))]
+    linked = links([GoldEntry("Mul", "Add", "", False)])
+    assert split_answers(holes, {"S.a": "closed"}, linked) == {"linked": {"closed": 1}, "other": {"not tried": 1}}
 
 
 @pytest.mark.parametrize(("found", "filled"), [(True, False), (False, True)])
