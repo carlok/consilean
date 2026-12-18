@@ -282,6 +282,25 @@ def measure(namespace: str) -> dict:
     return result
 
 
+def restatements() -> list[dict]:
+    """Exploratory, after scoring: why each restatement pair has one statement. Hashes nothing."""
+    root, cache = repo_root(), lean.cache_dir()
+    table = load_table(cache / "h7.tsv")
+    pairs = split_theorems(table, load_gold(cache / "gold.tsv"), _pairs_file(cache / "h7.tsv.statements"))["pairs"]
+    del table
+    groups = [line.split("\t") for line in (cache / "duplicate-theorems.txt").read_text(encoding="utf-8").splitlines() if line]
+    listed, out = cache / "restatements.txt", cache / "restatements.tsv"
+    listed.write_text("".join(f"{a}\t{b}\n" for a, b in pairs), encoding="utf-8")
+    lean.script(root, "Restatements", out, names=listed)
+    rows = [line.split("\t") for line in out.read_text(encoding="utf-8").splitlines() if line]
+    if [tuple(row[:2]) for row in rows] != pairs:
+        raise RuntimeError("the script did not answer for every pair")
+    return [
+        {"left": a, "right": b, "statements": same, "reason": reason, "signature": text, "reported": reported([(a, b)], groups) == 1}
+        for a, b, same, reason, text in rows
+    ]
+
+
 def write(command: str, spec) -> None:
     from consilean.anonhash import render9
 
@@ -290,6 +309,8 @@ def write(command: str, spec) -> None:
     if command == "gates9":
         result = gates(spec.namespace)
         files = {"sprint9-gates.md": render9.gates(result, meta)}
+    elif command == "explore9":
+        files = {"sprint9-restatements.md": render9.restatements(restatements(), meta)}
     else:
         result = measure(spec.namespace)
         files = render9.tables(result, meta)

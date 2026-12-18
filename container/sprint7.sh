@@ -11,6 +11,7 @@
 #   sh container/sprint7.sh measure8   Sprint 8: score every recipe, once
 #   sh container/sprint7.sh gates9     Sprint 9: the gates that come before scoring
 #   sh container/sprint7.sh measure9   Sprint 9: score the recipes in recipes/, once
+#   sh container/sprint7.sh explore9   Sprint 9: why restatement pairs agree, from the recorded hashes
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 image=localhost/consilean-sprint7:v4.37.1
@@ -42,8 +43,8 @@ case "$command" in
     smoke) set -- python -m consilean.anonhash.cli smoke ;;
     measure) set -- python -m consilean.anonhash.cli measure; source=rw ;;
     ceiling) set -- python -m consilean.anonhash.cli ceiling; source=rw ;;
-    gates8|measure8|gates9|measure9) set -- python -m consilean.anonhash.cli "$command"; source=rw ;;
-    *) echo "usage: sh container/sprint7.sh image|mathlib|test|smoke|measure|ceiling|gates8|measure8|gates9|measure9" >&2; exit 2 ;;
+    gates8|measure8|gates9|measure9|explore9) set -- python -m consilean.anonhash.cli "$command"; source=rw ;;
+    *) echo "usage: sh container/sprint7.sh image|mathlib|test|smoke|measure|ceiling|gates8|measure8|gates9|measure9|explore9" >&2; exit 2 ;;
 esac
 
 cache=$root/corpora/cache/sprint7

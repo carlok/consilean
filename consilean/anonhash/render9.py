@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections import Counter
+
 from consilean.anonhash import render
 from consilean.anonhash.render8 import _share, _soundness
 from consilean.anonhash.score import CAP
@@ -9,6 +11,7 @@ from consilean.anonhash.sprint9 import CHANCE, HINT_SHARE, RECALL, SHEET_MEMBERS
 
 GATES_COMMAND = "sh container/sprint7.sh gates9"
 MEASURE_COMMAND = "sh container/sprint7.sh measure9"
+EXPLORE_COMMAND = "sh container/sprint7.sh explore9"
 LABELS = ("twin worth having", "same shape only", "deliberate", "unclear")
 
 
@@ -145,6 +148,41 @@ def review(data: dict, meta: dict) -> str:
     for number, row in enumerate(data["sheet"], start=1):
         cell = "<br>".join(render._code(member["signature"]) for member in row["members"])
         lines.append(f"| {number} | | {row['size']} | {cell} |")
+    return "\n".join(lines) + "\n"
+
+
+def _fun_form(row: dict) -> bool:
+    """`A.fun_x` next to `A.x`: Mathlib states many lemmas for `fun i => f i * g i` as well as for `f * g`."""
+    left, right = (row[side].rpartition(".") for side in ("left", "right"))
+    return left[0] == right[0] and left[2] != right[2] and left[2].removeprefix("fun_") == right[2].removeprefix("fun_")
+
+
+def restatements(rows: list[dict], meta: dict) -> str:
+    """Exploratory. Pairs with one statement, by the filter that explains them."""
+    counts = Counter((row["statements"], row["reason"], row["reported"]) for row in rows)
+    open_ = [row for row in rows if row["reason"] == "none" and not row["reported"]]
+    kept = [row for row in open_ if not _fun_form(row)]
+    lines = render.header("Sprint 9 restatement pairs", _meta(meta, EXPLORE_COMMAND))
+    lines += [
+        f"Exploratory, made after scoring, from the recorded hashes. {len(rows)} pairs of theorems in unexplained classes have one statement "
+        "after the definitional rules. Lean compares the original statements again here.",
+        "",
+        "| original statements | filter that applies | reported by `Mathlib.Tactic.DuplicateDecls` | pairs |",
+        "|---|---|---|---:|",
+    ]
+    lines += [f"| {same} | {reason} | {'yes' if seen else 'no'} | {n} |" for (same, reason, seen), n in sorted(counts.items())]
+    lines += [
+        "",
+        "## No filter applies, and the tool does not report the pair",
+        "",
+        f"Pairs: {len(open_)}. Of these, {len(open_) - len(kept)} are a lemma `x` and its form `fun_x`, which Mathlib keeps on purpose. "
+        f"Left: {len(kept)}. Shown: {min(len(kept), CAP)}, in alphabetical order. Others are deliberate too, such as a lemma stated once for a "
+        "structure and once for its coercion. Nobody has reviewed them.",
+        "",
+        "| theorem | theorem | statement of the first |",
+        "|---|---|---|",
+    ]
+    lines += [f"| {render._code(r['left'])} | {render._code(r['right'])} | {render._code(r['signature'])} |" for r in kept[:CAP]]
     return "\n".join(lines) + "\n"
 
 

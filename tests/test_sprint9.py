@@ -141,6 +141,15 @@ def test_the_check_file_has_two_verdicts(tmp_path) -> None:
     assert not sound(data)
 
 
+def test_only_unfiltered_and_unreported_pairs_are_listed() -> None:
+    row = {"left": "a", "right": "b", "statements": "identical", "reason": "none", "signature": "a : p", "reported": False}
+    rows = [row, {**row, "left": "seen", "reported": True}, {**row, "left": "old", "reason": "deprecated"}]
+    rows.append({**row, "left": "A.fun_mul", "right": "A.mul"})
+    text = render9.restatements(rows, {"mathlib": "v0", "lean": "v0", "revision": "r", "seed": 0})
+    assert "Pairs: 2. Of these, 1 are" in text and "Left: 1. Shown: 1" in text
+    assert "| `a` | `b` | `a : p` |" in text and "`seen`" not in text and "`old`" not in text
+
+
 def test_tables_state_the_verdict_and_print_the_recipes() -> None:
     table = _table()
     row = score(table, GOLD, "")

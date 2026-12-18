@@ -55,6 +55,13 @@ sh container/sprint7.sh gates8
 sh container/sprint7.sh measure8
 ```
 
+Sprint 9 moves the rules into an editable recipe file and adds one on argument order, so that `Pow` and `SMul` meet. The preregistered prediction held: recall of at least 0.95, with chance matches under 0.005 and no failed soundness check. Like Sprint 8, this test is not blind. The result is [`docs/generated/sprint9-control.md`](docs/generated/sprint9-control.md), and [`docs/sprint-9.md`](docs/sprint-9.md) says how to write a recipe. A side result, not reviewed, is a list of theorems that Mathlib states twice: [`docs/generated/sprint9-restatements.md`](docs/generated/sprint9-restatements.md).
+
+```bash
+sh container/sprint7.sh gates9
+sh container/sprint7.sh measure9
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).

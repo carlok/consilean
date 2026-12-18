@@ -1,0 +1,131 @@
+{
+  "config": {
+    "mathlib": "v4.37.1",
+    "lean": "v4.37.1",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "seed": 0
+  },
+  "gained": 1717,
+  "lost": [],
+  "soundness": {
+    "kernel": {
+      "checked": 3434,
+      "verdicts": {
+        "equal": 2998,
+        "unchanged": 436
+      },
+      "rejected": [],
+      "undecided": []
+    },
+    "order": {
+      "declares an order": 4,
+      "restored": 707,
+      "unchanged": 2723
+    },
+    "order_failed": []
+  },
+  "hint": {
+    "added": 1715,
+    "again": 1715,
+    "share": 1.0,
+    "held": true
+  },
+  "recipes": {
+    "h5": {
+      "named": [],
+      "left_out": 0,
+      "chance": 0.00048028176530231066,
+      "non_reorder": {
+        "pairs": 18739,
+        "recovered": 4875,
+        "recall": 0.26015262287208496
+      },
+      "reorder": {
+        "pairs": 45,
+        "recovered": 2,
+        "recall": 0.044444444444444446
+      }
+    },
+    "h6": {
+      "named": [],
+      "left_out": 0,
+      "chance": 0.0008004696088371845,
+      "non_reorder": {
+        "pairs": 18739,
+        "recovered": 16757,
+        "recall": 0.8942312823523133
+      },
+      "reorder": {
+        "pairs": 45,
+        "recovered": 2,
+        "recall": 0.044444444444444446
+      }
+    },
+    "h7-hint": {
+      "named": [
+        "Pow"
+      ],
+      "left_out": 1,
+      "chance": 0.0009071988900154757,
+      "non_reorder": {
+        "pairs": 18739,
+        "recovered": 18472,
+        "recall": 0.9857516409626981
+      },
+      "reorder": {
+        "pairs": 44,
+        "recovered": 3,
+        "recall": 0.06818181818181818
+      }
+    },
+    "h7": {
+      "named": [],
+      "left_out": 0,
+      "chance": 0.0011740220929612039,
+      "non_reorder": {
+        "pairs": 18739,
+        "recovered": 18472,
+        "recall": 0.9857516409626981
+      },
+      "reorder": {
+        "pairs": 45,
+        "recovered": 4,
+        "recall": 0.08888888888888889
+      }
+    }
+  },
+  "held": true,
+  "operations": {
+    "classes": 269,
+    "moved": 85,
+    "groups": [
+      [
+        "Bracket",
+        "Pow",
+        "SMul",
+        "VAdd"
+      ],
+      [
+        "NPow",
+        "NSMul",
+        "NatPow"
+      ]
+    ],
+    "recursors": 170,
+    "over": []
+  },
+  "theorems": {
+    "classes": 8265,
+    "restatement": 6777,
+    "analogy": 1488,
+    "pairs": 10384,
+    "reported": 411,
+    "groups": 711
+  },
+  "texts": {
+    "h5": "",
+    "h6": "# The recipe of H6.\nunfold instances\nprefer parent paths\nerase hints\n",
+    "h7": "# The recipe of H7. It names no declaration.\nunfold instances\nerase hints\norder operations\n",
+    "h7-hint": "# H7 with one hint from a person in place of the general rule.\nunfold instances\nerase hints\norder Pow params 2 1 args 2 1\n"
+  }
+}
