@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from consilean.anonhash import lean
+from consilean.anonhash.ceiling import ceilings
 from consilean.anonhash.cli import SMOKE_MODULE
 from consilean.anonhash.score import (
     GoldEntry,
@@ -216,3 +217,33 @@ def test_report_states_a_miss() -> None:
     assert report["control"]["held"] is False
     assert report["classes"]["explained"] == 1
     assert report["missing_twins_total"] == 2
+
+
+def test_ceiling_needs_every_difference_on_the_path_removed() -> None:
+    table = Table()
+    rows = [
+        ("One.toOfNat1", "definition", 4, "one", ()),
+        ("Zero.toOfNat0", "definition", 4, "zero", ()),
+        ("Pow", "structure", 5, "pow", ()),
+        ("SMul", "structure", 5, "smul", ()),
+        ("one_mul", "theorem", 9, "a", (0,)),
+        ("zero_add", "theorem", 9, "b", (1,)),
+        ("pow_zero", "theorem", 9, "c", (0, 2)),
+        ("zero_nsmul", "theorem", 9, "d", (1, 3)),
+        ("longer", "theorem", 9, "e", (0,)),
+        ("shorter", "theorem", 8, "f", (1,)),
+    ]
+    for name, kind, size, digest, deps in rows:
+        table.add(name, "M", kind, False, size, digest, deps)
+    gold = [
+        GoldEntry("One.toOfNat1", "Zero.toOfNat0", "", False),
+        GoldEntry("Pow", "SMul", "1 2", False),
+        GoldEntry("one_mul", "zero_add", "", False),
+        GoldEntry("pow_zero", "zero_nsmul", "", False),
+        GoldEntry("longer", "shorter", "", False),
+    ]
+    kept = {tuple(row["removed"]): row["kept"] for row in ceilings(table, gold)["rows"]}
+    assert kept[()] == 0
+    assert kept[("numerals",)] == 2
+    assert kept[("argument order",)] == 0
+    assert kept[("numerals", "argument order")] == 3

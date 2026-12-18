@@ -11,6 +11,7 @@ import resource
 import time
 
 from consilean.anonhash import lean, render
+from consilean.anonhash.ceiling import ceilings
 from consilean.anonhash.score import SEED, build, load_gold, load_table
 from consilean.ingest.corpus import load_spec, repo_root
 
@@ -25,7 +26,7 @@ SMOKE_PAIRS = (
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("smoke", "measure"))
+    parser.add_argument("command", choices=("smoke", "measure", "ceiling"))
     args = parser.parse_args()
     if not lean.in_container():
         raise SystemExit("run this through container/sprint7.sh")
@@ -33,6 +34,8 @@ def main() -> None:
     lean.require_pin(spec)
     if args.command == "smoke":
         smoke()
+    elif args.command == "ceiling":
+        ceiling(spec)
     else:
         measure(spec)
 
@@ -51,6 +54,15 @@ def smoke() -> None:
         print(f"{a:12} {left}\n{b:12} {right}\n  {verdict}, expected to {'collide' if expected else 'differ'}")
     if failed:
         raise SystemExit("smoke test failed")
+
+
+def ceiling(spec) -> None:
+    """Upper bounds read off the recorded Sprint 7 hashes. Computes no hash."""
+    cache = lean.cache_dir()
+    data = ceilings(load_table(cache / "mathlib.tsv"), load_gold(cache / "gold.tsv"))
+    meta = {"mathlib": spec.mathlib, "lean": spec.lean, "revision": spec.revision, "seed": SEED}
+    (repo_root() / "docs" / "generated" / "sprint8-ceiling.md").write_text(render.ceiling(data, meta), encoding="utf-8")
+    print("wrote docs/generated/sprint8-ceiling.md")
 
 
 def measure(spec) -> None:

@@ -144,6 +144,81 @@ Written and committed before any gold pair is scored. The renaming test failed o
 
 The arguments of `max`, with nested `max` flattened, are now hashed in the order of their own hashes. This replaces "Universe levels are hashed as written, without normalization" in the H5 amendment. Nothing else about a level is normalized, and `imax` is hashed as written. The denominator, the prediction and the threshold are unchanged.
 
+## Amendment 2026-12-18 — H6: anonymous hash after unfolding
+
+Written before any hash with these rules is computed. H5 missed: its recall is in [`generated/sprint7-control.md`](generated/sprint7-control.md) and stays the result of Sprint 7. H6 asks whether the same hash, taken after a short list of name-free rewrite rules, puts more `to_additive` twins in one class without merging unrelated declarations. An equal hash is a pattern, not a claim.
+
+### What was seen before this was written
+
+The rules were chosen after looking at the H5 misses, so the main test below is not blind. [`generated/sprint8-ceiling.md`](generated/sprint8-ceiling.md) estimates, from the H5 hashes and the gold key, how far recall could rise if given differences between twins were removed. No single difference accounts for most of the misses. Numerals, argument order and parent links block each other. The rows that remove parent links are loose, and none of the rows is a prediction.
+
+Sorting the arguments of a constant was considered and rejected. `HPow` and `HSMul` have equal H5 hashes, so no order computed from the declaration can tell `a ^ n` from `n • a`. Unfolding can. At the pin, Lean accepts each of these by `rfl` at instance transparency:
+
+```lean
+example {M} [Monoid M] (a : M) (n : Nat) : a ^ n = NPow.npow n a := by with_reducible_and_instances rfl
+example {M} [AddMonoid M] (a : M) (n : Nat) : n • a = NSMul.nsmul n a := by with_reducible_and_instances rfl
+example {M} [One M] : (1 : M) = One.one := by with_reducible_and_instances rfl
+example {M} [Zero M] : (0 : M) = Zero.zero := by with_reducible_and_instances rfl
+```
+
+### Rules
+
+The H5 hash definition, with its universe amendment, is unchanged. It is applied to rewritten terms: the types, values and constructor types that H5 hashes. A reference is still replaced by the hash of the constant, which is now its H6 hash. Size and direct dependencies are those of the rewritten terms.
+
+- **U, unfold instances.** Take a projection of a class, as a projection function or a primitive projection, applied to an instance `s`. Reduce `s` to weak head normal form, unfolding only definitions whose reducibility status is `reducible` or `instance_reducible`. If the result is a constructor application, replace the projection by that field, apply the remaining arguments, beta-reduce, and repeat. If not, keep the projection and `s`, with the rules applied inside `s`.
+- **P, shortest parent path.** After U, take a maximal chain of parent projections from an instance `x` of a class `C` to a class `D`. Replace it by the shortest chain from `C` to `D` with the same arguments of `D`. The parents of a class are those Lean records for the structure, subobject or not. Between chains of equal length, take the one whose sequence of parent positions is lexicographically first.
+- **E, erase elaboration hints.** `optParam α v` and `autoParam α t` become `α`.
+
+Subterms are rewritten until no rule applies. Ordinary numerals stay: `(2 : ℕ)` becomes its literal, and `n + 0` and `n + 1` do not meet.
+
+Every rule replaces a term by one that should be definitionally equal. No rule may name a declaration, except `optParam` and `autoParam`, and no rule may pair two declarations. A rule that says `Mul` corresponds to `Add` would be the gold key read back. Names may be used to look up a definition, a reducibility status or a class parent. They do not enter the hash and do not break ties.
+
+A constant gets at most 100,000 unfolding steps. Past that it is hashed on its original terms and counted as over budget. The number is reported.
+
+The rules are a recipe: a list of letters passed to the hasher. The recipe of H6 is `U,P,E`.
+
+### Gates, before any gold pair is scored
+
+A gate that fails stops the sprint until the code is fixed. Fixing code to match the rules above is allowed here. Changing a rule needs a new dated amendment.
+
+- **Empty recipe.** With no rule, the hash table is byte-identical to the H5 table.
+- **Soundness.** 10,000 non-auxiliary declarations, drawn uniformly without replacement with seed `0`. The Lean kernel at the pin checks that the rewritten type, and the value of a definition, is definitionally equal to the original. One answer of "not equal" fails the gate. A check that exceeds 60 seconds is undecided and is counted.
+- **Renaming.** The H5 renaming test passes with the recipe on.
+- **Must differ.** Over a commutative ring: `a - b` and `b - a`, `a + b` and `a * b`, `a + 0 = a` and `a + 1 = a`. Over `ℕ`: `n + 0` and `n + 1`, and the instances of addition and multiplication. Over a preorder: `a ≤ b` and `b ≤ a`, with `a` bound first in both. Each is a pair of definitions in a fixture file.
+- **Must collide.** `Monoid` and `AddMonoid`, `MulOneClass` and `AddZeroClass`, and the four pairs of the H5 smoke test as they behaved there. These are the only gold pairs that may be looked at during development.
+
+The kernel check runs on Lean `v4.37.1`, inside the Sprint 7 container, and is not one of the project's bridge checks, which stay on `v4.34.0`.
+
+### Main test
+
+Same pin, gold key, exclusions, denominator, auxiliary rule and chance procedure as H5. The denominator is fixed by kinds and flags, not by hashes, so it is the same set of pairs. Sizes in the chance procedure are H6 sizes.
+
+H6 holds when both are true:
+
+- Exact-collision recall on non-reorder pairs is at least **0.70**. This is the H5 threshold, carried over and not fitted to the ceiling.
+- The chance rate is at most **0.005**.
+
+Reorder pairs are predicted to mostly fail, because a lemma about an arbitrary `Pow` or `SMul` has nothing to unfold. Their recall is reported without a threshold.
+
+After scoring, the soundness check runs on both sides of every pair that H6 recovers and H5 does not. One answer of "not equal" there means H6 does not hold, whatever the recall.
+
+### What each rule adds
+
+All eight recipes, from empty to `U,P,E`, are scored on the same pairs and reported in one table. Only `U,P,E` tests H6. Another recipe that scores higher does not replace it. Prediction: no recipe without U reaches 0.40.
+
+### Second tests
+
+- **Later twins, blind.** The gold pairs of the first stable Mathlib release after `v4.37.1`, less every pair with a side that is not new. A side is not new when its name is a constant of the `v4.37.1` environment, or when its H5 hash is that of a side of the `v4.37.1` key, which catches a rename. The code is frozen at the commit that scores the main test, apart from edits a new Lean version needs to compile, which are listed. Prediction: recall on non-reorder pairs at least **0.70**. With fewer than 100 such pairs, the recall is reported and the prediction is not tested. Until that release exists, this is written down as not measured.
+- **`to_dual`.** The table `Mathlib.Tactic.ToDual.translations` at the pin. Its source file was read for the format. Its entries were not. It stores a pair in both directions, so each unordered pair counts once. Exclusions are those of H5. No threshold. Recall is predicted to be low, because duality often swaps two arguments of one type, as in `a ≤ b`, and no rule here reorders arguments.
+
+### Descriptive tables, without a threshold
+
+- Pairs that H5 recovers and H6 does not.
+- Constants over budget, and undecided soundness checks.
+- The local and inherited misses, collision classes, unlabelled classes and missing-twin candidates of H5, with the same definitions and caps. The number of unexplained classes is shown next to the H5 number. Nothing is labelled as a finding.
+
+Score once. The rules, the denominator and the thresholds are not retuned after the tables exist. A miss is written down as the result. No model is called.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.

@@ -6,6 +6,7 @@
 #   sh container/sprint7.sh test       the whole test suite, with Lean and Mathlib
 #   sh container/sprint7.sh smoke      the checks before scale
 #   sh container/sprint7.sh measure    hash Mathlib and write docs/generated/sprint7-*
+#   sh container/sprint7.sh ceiling    write docs/generated/sprint8-ceiling.md from the recorded hashes
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 image=localhost/consilean-sprint7:v4.37.1
@@ -36,7 +37,8 @@ case "$command" in
         --deselect tests/test_corpus_build.py::test_endpoint_module_imports_from_the_read_only_corpus "$@" ;;
     smoke) set -- python -m consilean.anonhash.cli smoke ;;
     measure) set -- python -m consilean.anonhash.cli measure; source=rw ;;
-    *) echo "usage: sh container/sprint7.sh image|mathlib|test|smoke|measure" >&2; exit 2 ;;
+    ceiling) set -- python -m consilean.anonhash.cli ceiling; source=rw ;;
+    *) echo "usage: sh container/sprint7.sh image|mathlib|test|smoke|measure|ceiling" >&2; exit 2 ;;
 esac
 
 cache=$root/corpora/cache/sprint7
