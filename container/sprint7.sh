@@ -1,0 +1,56 @@
+#!/bin/sh
+# Sprint 7 entry point. The host runs Podman and nothing else.
+#
+#   sh container/sprint7.sh image      build the images (network)
+#   sh container/sprint7.sh mathlib    fill the Mathlib volume at the pin (network)
+#   sh container/sprint7.sh test       the whole test suite, with Lean and Mathlib
+#   sh container/sprint7.sh smoke      the checks before scale
+#   sh container/sprint7.sh measure    hash Mathlib and write docs/generated/sprint7-*
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd -P)
+image=localhost/consilean-sprint7:v4.37.1
+fetch=localhost/consilean-sprint7-fetch:v4.37.1
+volume=consilean-mathlib-v4.37.1
+pin=$root/corpora/mathlib-sprint7.toml
+command=${1:-}
+
+build() {
+    podman build --ignorefile "$root/container/sprint7.ignore" \
+        -f "$root/container/sprint7.Containerfile" "$@" "$root"
+}
+
+value() {
+    sed -n "s/^$1 = \"\(.*\)\"\$/\1/p" "$pin"
+}
+
+source=ro
+case "$command" in
+    image) build --target fetch -t "$fetch"; build -t "$image"; exit 0 ;;
+    mathlib)
+        podman volume create --ignore "$volume"
+        exec podman run --rm --cap-drop=ALL --security-opt=no-new-privileges \
+            --volume="$volume:/mathlib:rw" "$fetch" \
+            sh /opt/sprint7-mathlib.sh "$(value repo)" "$(value revision)" ;;
+    # The deselected test starts Podman itself, which a container cannot do.
+    test) shift; set -- python -m pytest -p no:cacheprovider \
+        --deselect tests/test_corpus_build.py::test_endpoint_module_imports_from_the_read_only_corpus "$@" ;;
+    smoke) set -- python -m consilean.anonhash.cli smoke ;;
+    measure) set -- python -m consilean.anonhash.cli measure; source=rw ;;
+    *) echo "usage: sh container/sprint7.sh image|mathlib|test|smoke|measure" >&2; exit 2 ;;
+esac
+
+cache=$root/corpora/cache/sprint7
+mkdir -p "$cache"
+memory=${CONSILEAN_SPRINT7_MEMORY:-16g}
+
+# Writable: the cache, /tmp, and for `measure` the generated tables.
+exec podman run --rm --network=none --read-only --read-only-tmpfs=false \
+    --tmpfs=/tmp:rw,size=1g,mode=1777 --cap-drop=ALL --security-opt=no-new-privileges \
+    --userns=keep-id --pids-limit=512 --cpus=4 --memory="$memory" --memory-swap="$memory" \
+    --volume="$root:/src:ro" \
+    --volume="$root/docs/generated:/src/docs/generated:$source" \
+    --volume="$cache:/cache:rw" \
+    --volume="$volume:/mathlib:ro" \
+    --env=PYTHONDONTWRITEBYTECODE=1 --env=PYTHONPATH=/src --env=HOME=/tmp \
+    --env=CONSILEAN_SPRINT7_MATHLIB=/mathlib --env=CONSILEAN_SPRINT7_CACHE=/cache \
+    "$image" "$@"
