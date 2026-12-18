@@ -1,0 +1,917 @@
+{
+  "config": {
+    "mathlib": "v4.37.1",
+    "lean": "v4.37.1",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "seed": 0,
+    "older": "v4.34.0"
+  },
+  "all": {
+    "twins": 73,
+    "listed": 0,
+    "filled": 0,
+    "share": 0.0,
+    "misses": {
+      "no theory pair fits its source": 62,
+      "a constant has no entry": 11
+    },
+    "rows": [
+      {
+        "source": "CategoryTheory.IsFiltered.isDirectedOrder",
+        "target": "CategoryTheory.IsCofiltered.isCodirectedOrder",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.IsSplitEqualizer.asFork_\u03b9",
+        "target": "CategoryTheory.IsSplitCoequalizer.asCofork_\u03b9",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.Fork.IsLimit.mk_lift",
+        "target": "CategoryTheory.Limits.Cofork.IsColimit.mk_desc",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.Fork.hom_comp_\u03b9",
+        "target": "CategoryTheory.Limits.Cofork.\u03c0_comp_hom",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.Fork.isoForkOf\u03b9_hom_hom",
+        "target": "CategoryTheory.Limits.Cofork.isoCoforkOf\u03c0_inv_hom",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.Fork.isoForkOf\u03b9_inv_hom",
+        "target": "CategoryTheory.Limits.Cofork.isoCoforkOf\u03c0_hom_hom",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.KernelFork.app_one",
+        "target": "CategoryTheory.Limits.CokernelCofork.app_zero",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_map_term",
+        "target": "CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_map_init",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_obj_none",
+        "target": "CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_obj_none",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_obj_some",
+        "target": "CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_obj_some",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.instIsSplitMonoDiag",
+        "target": "CategoryTheory.Limits.instIsSplitEpiCodiag",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.instPreservesLimitsOfShapeOppositeOfIsGroupoid",
+        "target": "CategoryTheory.Limits.instPreservesColimitsOfShapeOppositeOfIsGroupoid",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.isIso_limit_cone_parallelPair_of_epi",
+        "target": "CategoryTheory.Limits.isIso_colimit_cocone_parallelPair_of_mono",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.opCoproductIsoProduct'_hom_comp_proj",
+        "target": "CategoryTheory.Limits.inj_comp_opProductIsoCoproduct'_inv",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.opCoproductIsoProduct_hom_comp_\u03c0",
+        "target": "CategoryTheory.Limits.\u03b9_comp_opProductIsoCoproduct'_inv",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.prod.comp_diag",
+        "target": "CategoryTheory.Limits.coprod.codiag_comp",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.prod.leftUnitor_hom_naturality",
+        "target": "CategoryTheory.Limits.coprod.leftUnitor_inv_naturality",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.prod.leftUnitor_inv_naturality",
+        "target": "CategoryTheory.Limits.coprod.leftUnitor_hom_naturality",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.prod.rightUnitor_hom_naturality",
+        "target": "CategoryTheory.Limits.coprod.rightUnitor_inv_naturality",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.prodComparison_natural_of_natTrans",
+        "target": "CategoryTheory.Limits.coprodComparison_natural_of_natTrans",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Limits.pullbackComparison_comp",
+        "target": "CategoryTheory.Limits.pushoutComparison_comp",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Monad.algebra_epi_of_epi",
+        "target": "CategoryTheory.Comonad.coalgebra_mono_of_mono",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Monad.algebra_mono_of_mono",
+        "target": "CategoryTheory.Comonad.coalgebra_epi_of_epi",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.MonadHom.comp_toNatTrans",
+        "target": "CategoryTheory.ComonadHom.comp_toNatTrans",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Over.coe_hom",
+        "target": "CategoryTheory.Under.coe_hom",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Over.mapCongr_hom_app_left",
+        "target": "CategoryTheory.Under.mapCongr_inv_app_right",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Over.mapCongr_inv_app_left",
+        "target": "CategoryTheory.Under.mapCongr_hom_app_right",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.Over.mapCongr_rfl",
+        "target": "CategoryTheory.Under.mapCongr_rfl",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.StructuredArrow.instFaithfulObjCompPost",
+        "target": "CategoryTheory.CostructuredArrow.instFaithfulObjCompPost",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.StructuredArrow.instFullObjCompPostOfFaithful",
+        "target": "CategoryTheory.CostructuredArrow.instFullObjCompPostOfFaithful",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "CategoryTheory.WithTerminal.subsingleton_hom",
+        "target": "CategoryTheory.WithInitial.subsingleton_hom",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "ChainComplex.mkAux_eq_shortComplex_mk_d_comp_d",
+        "target": "CochainComplex.mkAux_eq_shortComplex_mk_d_comp_d",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "ChainComplex.mk_congr_succ_X\u2083",
+        "target": "CochainComplex.mk_congr_pred_X\u2083",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "DirectedOn.isCofinalFor_fst_image_prod_snd_image",
+        "target": "DirectedOn.isCoinitialFor_fst_image_prod_snd_image",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.Icc_filter_lt_of_lt_right",
+        "target": "Finset.Icc_filter_lt_of_right_lt",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.Ico_disjoint_Ico_consecutive",
+        "target": "Finset.Ioc_codisjoint_Ioc_consecutive",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.Ico_filter_le_left",
+        "target": "Finset.Ioc_filter_right_le",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.Ico_filter_le_of_le_left",
+        "target": "Finset.Ioc_filter_le_of_right_le",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.Ico_filter_le_of_left_le",
+        "target": "Finset.Ioc_filter_le_of_le_right",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.Ico_filter_le_of_right_le",
+        "target": "Finset.Ioc_filter_le_of_le_left",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.Ico_filter_lt_of_le_left",
+        "target": "Finset.Ioc_filter_lt_of_right_le",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.Ico_filter_lt_of_le_right",
+        "target": "Finset.Ioc_filter_lt_of_left_le",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.Ico_filter_lt_of_right_le",
+        "target": "Finset.Ioc_filter_lt_of_le_left",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.Iic_disjoint_Ioc",
+        "target": "Finset.Ici_codisjoint_Ico",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.Ioc_disjoint_Ioc_of_le",
+        "target": "Finset.Ico_codisjoint_Ico_of_le",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.Ioc_filter_lt_of_lt_right",
+        "target": "Finset.Ico_filter_lt_of_right_lt",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.disjoint_Ioi_Iio",
+        "target": "Finset.codisjoint_Iio_Ioi",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.exists_le",
+        "target": "Finset.exists_ge",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.image_subset_Iic_sup",
+        "target": "Finset.image_subset_Ici_inf",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.prod_add_ordered",
+        "target": "Finset.prod_add_ordered'",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.prod_one_add_ordered",
+        "target": "Finset.prod_one_add_ordered'",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.prod_one_sub_ordered",
+        "target": "Finset.prod_one_sub_ordered'",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.prod_sub_ordered",
+        "target": "Finset.prod_sub_ordered'",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Finset.subset_Iic_sup_id",
+        "target": "Finset.subset_Ici_inf_id",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "IsCoatom.sup_eq_top_of_ne",
+        "target": "IsAtom.inf_eq_bot_of_ne",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "IsMulTorsionFree.pow_right_inj",
+        "target": "IsAddTorsionFree.nsmul_left_inj",
+        "found": "a constant has no entry"
+      },
+      {
+        "source": "IsMulTorsionFree.pow_right_injective",
+        "target": "IsAddTorsionFree.nsmul_left_injective",
+        "found": "a constant has no entry"
+      },
+      {
+        "source": "IsSimpleOrder.bot_ne_top",
+        "target": "IsSimpleOrder.top_ne_bot",
+        "found": "a constant has no entry"
+      },
+      {
+        "source": "IsSimpleOrder.eq_bot_or_eq_top",
+        "target": "eq_top_or_eq_bot",
+        "found": "a constant has no entry"
+      },
+      {
+        "source": "IsStronglyAtomic.exists_covBy_le_of_lt",
+        "target": "IsStronglyCoatomic.exists_covBy_le_of_gt",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Monotone.upperBounds_image_of_directedOn_prod",
+        "target": "Monotone.lowerBounds_image_of_directedOn_prod",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "ProfiniteGrp.isIso_toLimit",
+        "target": "ProfiniteAddGrp.isIso_toLimit",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "ProfiniteGrp.toLimit_surjective",
+        "target": "ProfiniteAddGrp.toLimit_surjective",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "ULift.isScalarTower'",
+        "target": "ULift.vaddAssocClass'",
+        "found": "a constant has no entry"
+      },
+      {
+        "source": "ULift.isScalarTower''",
+        "target": "ULift.vaddAssocClass''",
+        "found": "a constant has no entry"
+      },
+      {
+        "source": "WithBot.lt_succ",
+        "target": "WithTop.pred_lt",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "WithConv.ofConv_smul",
+        "target": "WithConv.ofConv_vadd",
+        "found": "a constant has no entry"
+      },
+      {
+        "source": "WithConv.toConv_smul",
+        "target": "WithConv.toConv_vadd",
+        "found": "a constant has no entry"
+      },
+      {
+        "source": "exists_covBy_le_of_lt",
+        "target": "exists_covBy_le_of_gt",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "exists_le_covBy_of_lt",
+        "target": "exists_le_covBy_of_gt",
+        "found": "no theory pair fits its source"
+      },
+      {
+        "source": "instIsMulCommutativeQuotientSubgroupCommutator",
+        "target": "instIsAddCommutativeQuotientAddSubgroupAddCommutator",
+        "found": "a constant has no entry"
+      },
+      {
+        "source": "tprod_one_add_ordered",
+        "target": "tprod_one_add_ordered'",
+        "found": "a constant has no entry"
+      },
+      {
+        "source": "tprod_one_sub_ordered",
+        "target": "tprod_one_sub_ordered'",
+        "found": "a constant has no entry"
+      }
+    ]
+  },
+  "parts": {
+    "to_additive": {
+      "twins": 9,
+      "listed": 0,
+      "filled": 0,
+      "share": 0.0,
+      "misses": {
+        "a constant has no entry": 7,
+        "no theory pair fits its source": 2
+      },
+      "rows": [
+        {
+          "source": "IsMulTorsionFree.pow_right_inj",
+          "target": "IsAddTorsionFree.nsmul_left_inj",
+          "found": "a constant has no entry"
+        },
+        {
+          "source": "IsMulTorsionFree.pow_right_injective",
+          "target": "IsAddTorsionFree.nsmul_left_injective",
+          "found": "a constant has no entry"
+        },
+        {
+          "source": "ProfiniteGrp.isIso_toLimit",
+          "target": "ProfiniteAddGrp.isIso_toLimit",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "ProfiniteGrp.toLimit_surjective",
+          "target": "ProfiniteAddGrp.toLimit_surjective",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "ULift.isScalarTower'",
+          "target": "ULift.vaddAssocClass'",
+          "found": "a constant has no entry"
+        },
+        {
+          "source": "ULift.isScalarTower''",
+          "target": "ULift.vaddAssocClass''",
+          "found": "a constant has no entry"
+        },
+        {
+          "source": "WithConv.ofConv_smul",
+          "target": "WithConv.ofConv_vadd",
+          "found": "a constant has no entry"
+        },
+        {
+          "source": "WithConv.toConv_smul",
+          "target": "WithConv.toConv_vadd",
+          "found": "a constant has no entry"
+        },
+        {
+          "source": "instIsMulCommutativeQuotientSubgroupCommutator",
+          "target": "instIsAddCommutativeQuotientAddSubgroupAddCommutator",
+          "found": "a constant has no entry"
+        }
+      ]
+    },
+    "to_dual": {
+      "twins": 64,
+      "listed": 0,
+      "filled": 0,
+      "share": 0.0,
+      "misses": {
+        "no theory pair fits its source": 60,
+        "a constant has no entry": 4
+      },
+      "rows": [
+        {
+          "source": "CategoryTheory.IsFiltered.isDirectedOrder",
+          "target": "CategoryTheory.IsCofiltered.isCodirectedOrder",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.IsSplitEqualizer.asFork_\u03b9",
+          "target": "CategoryTheory.IsSplitCoequalizer.asCofork_\u03b9",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.Fork.IsLimit.mk_lift",
+          "target": "CategoryTheory.Limits.Cofork.IsColimit.mk_desc",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.Fork.hom_comp_\u03b9",
+          "target": "CategoryTheory.Limits.Cofork.\u03c0_comp_hom",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.Fork.isoForkOf\u03b9_hom_hom",
+          "target": "CategoryTheory.Limits.Cofork.isoCoforkOf\u03c0_inv_hom",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.Fork.isoForkOf\u03b9_inv_hom",
+          "target": "CategoryTheory.Limits.Cofork.isoCoforkOf\u03c0_hom_hom",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.KernelFork.app_one",
+          "target": "CategoryTheory.Limits.CokernelCofork.app_zero",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_map_term",
+          "target": "CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_map_init",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_obj_none",
+          "target": "CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_obj_none",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_obj_some",
+          "target": "CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_obj_some",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.instIsSplitMonoDiag",
+          "target": "CategoryTheory.Limits.instIsSplitEpiCodiag",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.instPreservesLimitsOfShapeOppositeOfIsGroupoid",
+          "target": "CategoryTheory.Limits.instPreservesColimitsOfShapeOppositeOfIsGroupoid",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.isIso_limit_cone_parallelPair_of_epi",
+          "target": "CategoryTheory.Limits.isIso_colimit_cocone_parallelPair_of_mono",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.opCoproductIsoProduct'_hom_comp_proj",
+          "target": "CategoryTheory.Limits.inj_comp_opProductIsoCoproduct'_inv",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.opCoproductIsoProduct_hom_comp_\u03c0",
+          "target": "CategoryTheory.Limits.\u03b9_comp_opProductIsoCoproduct'_inv",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.prod.comp_diag",
+          "target": "CategoryTheory.Limits.coprod.codiag_comp",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.prod.leftUnitor_hom_naturality",
+          "target": "CategoryTheory.Limits.coprod.leftUnitor_inv_naturality",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.prod.leftUnitor_inv_naturality",
+          "target": "CategoryTheory.Limits.coprod.leftUnitor_hom_naturality",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.prod.rightUnitor_hom_naturality",
+          "target": "CategoryTheory.Limits.coprod.rightUnitor_inv_naturality",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.prodComparison_natural_of_natTrans",
+          "target": "CategoryTheory.Limits.coprodComparison_natural_of_natTrans",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Limits.pullbackComparison_comp",
+          "target": "CategoryTheory.Limits.pushoutComparison_comp",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Monad.algebra_epi_of_epi",
+          "target": "CategoryTheory.Comonad.coalgebra_mono_of_mono",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Monad.algebra_mono_of_mono",
+          "target": "CategoryTheory.Comonad.coalgebra_epi_of_epi",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.MonadHom.comp_toNatTrans",
+          "target": "CategoryTheory.ComonadHom.comp_toNatTrans",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Over.coe_hom",
+          "target": "CategoryTheory.Under.coe_hom",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Over.mapCongr_hom_app_left",
+          "target": "CategoryTheory.Under.mapCongr_inv_app_right",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Over.mapCongr_inv_app_left",
+          "target": "CategoryTheory.Under.mapCongr_hom_app_right",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.Over.mapCongr_rfl",
+          "target": "CategoryTheory.Under.mapCongr_rfl",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.StructuredArrow.instFaithfulObjCompPost",
+          "target": "CategoryTheory.CostructuredArrow.instFaithfulObjCompPost",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.StructuredArrow.instFullObjCompPostOfFaithful",
+          "target": "CategoryTheory.CostructuredArrow.instFullObjCompPostOfFaithful",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "CategoryTheory.WithTerminal.subsingleton_hom",
+          "target": "CategoryTheory.WithInitial.subsingleton_hom",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "ChainComplex.mkAux_eq_shortComplex_mk_d_comp_d",
+          "target": "CochainComplex.mkAux_eq_shortComplex_mk_d_comp_d",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "ChainComplex.mk_congr_succ_X\u2083",
+          "target": "CochainComplex.mk_congr_pred_X\u2083",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "DirectedOn.isCofinalFor_fst_image_prod_snd_image",
+          "target": "DirectedOn.isCoinitialFor_fst_image_prod_snd_image",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.Icc_filter_lt_of_lt_right",
+          "target": "Finset.Icc_filter_lt_of_right_lt",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.Ico_disjoint_Ico_consecutive",
+          "target": "Finset.Ioc_codisjoint_Ioc_consecutive",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.Ico_filter_le_left",
+          "target": "Finset.Ioc_filter_right_le",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.Ico_filter_le_of_le_left",
+          "target": "Finset.Ioc_filter_le_of_right_le",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.Ico_filter_le_of_left_le",
+          "target": "Finset.Ioc_filter_le_of_le_right",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.Ico_filter_le_of_right_le",
+          "target": "Finset.Ioc_filter_le_of_le_left",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.Ico_filter_lt_of_le_left",
+          "target": "Finset.Ioc_filter_lt_of_right_le",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.Ico_filter_lt_of_le_right",
+          "target": "Finset.Ioc_filter_lt_of_left_le",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.Ico_filter_lt_of_right_le",
+          "target": "Finset.Ioc_filter_lt_of_le_left",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.Iic_disjoint_Ioc",
+          "target": "Finset.Ici_codisjoint_Ico",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.Ioc_disjoint_Ioc_of_le",
+          "target": "Finset.Ico_codisjoint_Ico_of_le",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.Ioc_filter_lt_of_lt_right",
+          "target": "Finset.Ico_filter_lt_of_right_lt",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.disjoint_Ioi_Iio",
+          "target": "Finset.codisjoint_Iio_Ioi",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.exists_le",
+          "target": "Finset.exists_ge",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.image_subset_Iic_sup",
+          "target": "Finset.image_subset_Ici_inf",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.prod_add_ordered",
+          "target": "Finset.prod_add_ordered'",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.prod_one_add_ordered",
+          "target": "Finset.prod_one_add_ordered'",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.prod_one_sub_ordered",
+          "target": "Finset.prod_one_sub_ordered'",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.prod_sub_ordered",
+          "target": "Finset.prod_sub_ordered'",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Finset.subset_Iic_sup_id",
+          "target": "Finset.subset_Ici_inf_id",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "IsCoatom.sup_eq_top_of_ne",
+          "target": "IsAtom.inf_eq_bot_of_ne",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "IsSimpleOrder.bot_ne_top",
+          "target": "IsSimpleOrder.top_ne_bot",
+          "found": "a constant has no entry"
+        },
+        {
+          "source": "IsSimpleOrder.eq_bot_or_eq_top",
+          "target": "eq_top_or_eq_bot",
+          "found": "a constant has no entry"
+        },
+        {
+          "source": "IsStronglyAtomic.exists_covBy_le_of_lt",
+          "target": "IsStronglyCoatomic.exists_covBy_le_of_gt",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Monotone.upperBounds_image_of_directedOn_prod",
+          "target": "Monotone.lowerBounds_image_of_directedOn_prod",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "WithBot.lt_succ",
+          "target": "WithTop.pred_lt",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "exists_covBy_le_of_lt",
+          "target": "exists_covBy_le_of_gt",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "exists_le_covBy_of_lt",
+          "target": "exists_le_covBy_of_gt",
+          "found": "no theory pair fits its source"
+        },
+        {
+          "source": "tprod_one_add_ordered",
+          "target": "tprod_one_add_ordered'",
+          "found": "a constant has no entry"
+        },
+        {
+          "source": "tprod_one_sub_ordered",
+          "target": "tprod_one_sub_ordered'",
+          "found": "a constant has no entry"
+        }
+      ]
+    }
+  },
+  "dropped": {
+    "to_additive": {
+      "the twin is older": 14539,
+      "the source is new": 949,
+      "the source changed": 6,
+      "the statement needs a newer constant": 148,
+      "an older theorem has the statement": 7
+    },
+    "to_dual": {
+      "the twin is older": 10829,
+      "the source is new": 618,
+      "the source changed": 31,
+      "an older theorem has the statement": 23,
+      "the statement needs a newer constant": 11
+    }
+  },
+  "interval": [
+    -3.296002329730133e-18,
+    0.04999200870496553
+  ],
+  "pointing": {
+    "tried": 86160,
+    "already_there": 26513,
+    "flagged": 448,
+    "flagged_gained": 0,
+    "others": 59199,
+    "others_gained": 9,
+    "flagged_share": 0.0,
+    "others_share": 0.00015202959509451173,
+    "ratio": 0.0
+  },
+  "held_listed": false,
+  "held_pointing": false,
+  "came_true": {
+    "counts": {
+      "linked": {
+        "filled": 445,
+        "there": 12,
+        "there, under a new name": 12,
+        "cannot be compared": 1
+      },
+      "other": {
+        "filled": 207
+      }
+    },
+    "rows": [
+      {
+        "source": "Abelianization.commutator_subset_ker",
+        "from": "Group",
+        "to": "AddGroup",
+        "theorem": "Abelianization.addCommutator_le_ker",
+        "new": true
+      },
+      {
+        "source": "MulOpposite.instIsCancelAdd",
+        "from": "Add",
+        "to": "Mul",
+        "theorem": "AddOpposite.instIsCancelMul",
+        "new": true
+      },
+      {
+        "source": "MulOpposite.instIsLeftCancelAdd",
+        "from": "Add",
+        "to": "Mul",
+        "theorem": "AddOpposite.instIsLeftCancelMul",
+        "new": true
+      },
+      {
+        "source": "MulOpposite.instIsRightCancelAdd",
+        "from": "Add",
+        "to": "Mul",
+        "theorem": "AddOpposite.instIsRightCancelMul",
+        "new": true
+      },
+      {
+        "source": "MulOpposite.isCancelAdd_iff",
+        "from": "Add",
+        "to": "Mul",
+        "theorem": "AddOpposite.isCancelMul_iff",
+        "new": true
+      },
+      {
+        "source": "MulOpposite.isLeftCancelAdd_iff",
+        "from": "Add",
+        "to": "Mul",
+        "theorem": "AddOpposite.isLeftCancelMul_iff",
+        "new": true
+      },
+      {
+        "source": "MulOpposite.isRightCancelAdd_iff",
+        "from": "Add",
+        "to": "Mul",
+        "theorem": "AddOpposite.isRightCancelMul_iff",
+        "new": true
+      },
+      {
+        "source": "Subgroup.normal_of_index_eq_two",
+        "from": "Group",
+        "to": "AddGroup",
+        "theorem": "AddSubgroup.normal_of_index_eq_two",
+        "new": true
+      },
+      {
+        "source": "Subgroup.normal_of_index_eq_one",
+        "from": "Group",
+        "to": "AddGroup",
+        "theorem": "AddSubgroup.normal_of_index_eq_zero",
+        "new": true
+      },
+      {
+        "source": "PresentedGroup.closure_rels_subset_ker",
+        "from": "Group",
+        "to": "AddGroup",
+        "theorem": "PresentedAddGroup.closure_rels_subset_ker",
+        "new": true
+      },
+      {
+        "source": "PresentedGroup.to_group_eq_one_of_mem_closure",
+        "from": "Group",
+        "to": "AddGroup",
+        "theorem": "PresentedAddGroup.to_addGroup_eq_zero_of_mem_closure",
+        "new": true
+      },
+      {
+        "source": "ULift.isScalarTower",
+        "from": "SMul",
+        "to": "VAdd",
+        "theorem": "ULift.vaddAssocClass",
+        "new": true
+      }
+    ]
+  },
+  "check": {
+    "declarations": 3331,
+    "filled": 993,
+    "refused": [],
+    "more_axioms": [],
+    "sorry": 0,
+    "passed": true
+  }
+}
