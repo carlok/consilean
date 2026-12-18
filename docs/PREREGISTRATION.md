@@ -421,6 +421,45 @@ What was seen during development: the planted fixture, and the holes of `Mathlib
 - **Linked pairs.** A statement counts as linked when a key links any theory pair that gives it.
 - **`exact?`.** If more than 1,000 statements are filled, it runs on 1,000 of them, in an order drawn with seed `0`, and the review sheet takes the first 100 it does not close. Unfolded instances would hide matches from it. So it gets a translation of the source statement as written, in the usual notation, when the kernel finds it equal to the hole by definition. In that translation, a definition without a counterpart is taken apart, and no other. Otherwise it gets the hole itself. The file with the translated proofs is never imported, so the search cannot find them.
 
+## Amendment 2026-12-18 — H9: holes that Mathlib later filled
+
+Written before the finder runs on any library other than v4.37.1. Sprint 10 could not say whether a hole is worth filling. This asks the maintainers' own record. The finder runs on an older Mathlib, and the test is whether it lists the twins that Mathlib added afterwards.
+
+**Versions.** Older: Mathlib v4.34.0 of 2026-09-15, the pin of Sprints 1 to 6, with its own Lean. Newer: v4.37.1, the pin of Sprint 7. Nothing is downloaded. An older start would give more twins, and none is built on this machine beyond one of August.
+
+**The finder is that of Sprint 10**, with the H7 recipe. Only export and comparison commands are added to its file. It sees nothing of the newer library, not even its keys.
+
+**Later twins.** An entry of the newer `to_additive` or `to_dual` key is a later twin when all of this holds:
+
+- it has no argument reorder, and both sides are theorems that are not auxiliary;
+- the source is such a theorem in the older library, with the same statement in both;
+- the older key has no entry for the source, and no older constant has the name of the target;
+- no older theorem has the statement of the target;
+- every constant in the target's statement exists in the older library, by name. Without this, nobody could have stated it there.
+
+"Same statement" is that of the H8 details. An older statement is read inside the newer library, so both go through the same rules. One with a constant that is gone, or that has another number of universe parameters, cannot be compared.
+
+**Predictions.**
+
+1. The finder lists at least **0.30** of the later twins. A twin is listed when a hole of the older library, filled or open, has its statement.
+2. It points at them. Take the older theorems that the finder tried in a theory pair that a key links, except those whose translation is already there for such a pair. Among the ones with a filled hole for such a pair, the share that gained a later twin is at least **5** times the share among the others. Links come from the older keys only.
+
+Both thresholds are guesses. If no theorem in the second group gained a twin, the second prediction is not decided.
+
+**Also reported, with no threshold.** Both counts for `to_additive` and `to_dual` apart. Twins that were listed and filled. The step that lost each twin that was not listed, as in Sprint 10. How many filled holes of the older library state a theorem of the newer one, for linked and other pairs, whether a key records it or not. A filled hole that is still missing is not an error: nobody may have looked.
+
+**Gates, before the finder runs on the older library.**
+
+1. The finder of this sprint reproduces the recorded Sprint 10 holes of v4.37.1 byte for byte.
+2. The planted theories of Sprint 10 give the same verdicts on the older Lean.
+3. Statements of the older library, written as text and read back into the same library, are all found there.
+
+**What was seen before writing this.** The code was compiled on the older Lean, and the older library was hashed. Its statements were compared with the newer ones: of 303,592 theorems with a name in both, 274,749 have the same statement, 17,702 use a constant that is gone, and 11,141 differ. By the definition above there are 80 later twins, 16 from `to_additive` and 64 from `to_dual`. About 30 of their names were read. The finder has not run on the older library.
+
+**Limits.** 80 twins are few, so a result near a threshold says little. The recipe was chosen on `to_additive` pairs of the newer library, the 16 included. It was never scored on `to_dual` pairs. Three months of additions follow what people worked on, not what is worth having. The others in the second prediction include theorems that can have no twin, such as many about rings, and that makes the ratio easier to reach.
+
+No language model is called. Nothing is proposed to Mathlib.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
