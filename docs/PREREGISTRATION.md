@@ -338,6 +338,60 @@ What was seen during development: the pairs the H7 amendment names, the hash gro
 
 The undo check found an error during development. The first version captured variables bound outside a constructor's function. Hashing ran without complaint, and the undo check failed. It was fixed before this paragraph, and `tests/fixtures/sprint9/Operations.lean` has the case.
 
+## Amendment 2026-12-18 — H8: holes between theories
+
+Written before any translation is computed. Two theories can have the same shape with different constants. When one has a theorem and the other has every piece of it but not the theorem, that is a hole. H8 asks whether holes can be found from the H7 hashes alone, and whether the proof can be carried over, so that the kernel accepts the missing theorem.
+
+A hole is a candidate. A filled hole is a true statement that the library does not have under this form. Neither is new mathematics, and neither says that the library should have it.
+
+### What was seen before this was written
+
+The H7 result in [`generated/sprint9-control.md`](generated/sprint9-control.md) and its tables, the exploratory list of theorems stated twice in [`generated/sprint9-restatements.md`](generated/sprint9-restatements.md), and an unrecorded count of what the remaining H7 misses depend on. The missing-twin candidates of H5, H6 and H7 are a weaker form of this idea: they list declarations without a partner and say nothing about what the partner would be. No translation has been computed, so the thresholds below are guesses.
+
+### Definitions
+
+Terms are those after the definitional rules of the H7 recipe. Pairs of terms are walked after rule O.
+
+- **Reading a pair.** Two theorems in one H7 class have statements that differ only in their constants. Walking both statements together gives a pair of constants at every position. The pair of theorems is *readable* when this is a one-to-one map.
+- **Theory pair.** Two different classes `K` and `L` of Mathlib with equal H7 hashes, where at least 5 readable pairs of theorems have `K` on one side only and `L` on the other side only. Each order of `K` and `L` is one theory pair.
+- **Dictionary.** For a theory pair, count every pair of constants over its readable pairs of theorems. Keep `c ↦ d` when it is seen at least twice, `d` is the most frequent partner of `c`, and `c` is the most frequent partner of `d`. A tie keeps neither. The gold key is never read.
+- **Translation.** Replace each constant of a term by its entry. A constant seen only with itself stays. A constant without an entry stops the translation.
+- **Hole.** A non-auxiliary theorem that mentions `K`, whose statement translates with at least one change, where the kernel accepts the translated statement as a proposition, and no theorem of the environment has that statement. Statements are compared as in the restatement count of H7, and once more with their hypotheses sorted as `Mathlib.Tactic.DuplicateDecls` sorts them.
+- **Filled hole.** A hole whose translated proof the kernel accepts. A proof may use other filled holes, filled first. A lemma in the proof without an entry is replaced by its own translation if that is a filled hole. Otherwise the hole stays open.
+
+Holes that arise from several theory pairs with one statement count once.
+
+### Gates, before anything is scored
+
+- **Planted hole.** A fixture with two small theories that match, where one lemma of the second is left out. The finder lists that lemma, filled, and nothing else.
+- **Planted trap.** A fixture where the second theory lacks an axiom of the first, so that one translated statement does not follow. It may be listed as open. It must not be listed as filled.
+- **Kernel.** Every filled hole is added to an environment by the kernel with its axioms listed. None may use an axiom that the source does not use, up to the dictionary. `sorryAx` is refused.
+- **Renaming.** The fixtures give the same holes, up to names, when every name is replaced by a random code.
+
+### Main test: hidden twins
+
+The finder never reads the gold key, and no hole has been looked at. The H7 recipe was chosen on these same pairs, so the test is blind for the translation step and not for the hash. Draw 1,000 of the non-reorder gold pairs whose sides are both theorems, uniformly without replacement with seed `0`. Hide the target of each, and every other theorem with the same statement, since Mathlib often states a theorem twice. A hidden theorem is removed from the classes, the dictionary counts and the list of known statements, and no proof may use it. Auxiliary declarations made from it are hidden too. Definitions and classes are not hidden. Run the finder once.
+
+- A hidden target is *found* when a hole has its statement. Prediction: at least **0.50** of the hidden targets.
+- Of the targets found, at least **0.80** are filled.
+
+The draw is made from all such pairs, not only those that H7 recovers. The hidden targets that are missed are split by the step that lost them.
+
+### The real run, without a threshold
+
+The finder then runs on the whole library with nothing hidden.
+
+- Holes and filled holes by theory pair. Pairs that the `to_additive` or `to_dual` key links are shown apart from the others. The others are the interesting part.
+- For filled holes: how many `exact?` closes within 60 seconds. Those are already in the library in another form.
+- A review sheet of 100 filled holes that `exact?` does not close, drawn with seed `0`, with the source theorem, the translated statement and an empty label column. Labels, by the operator only: *worth having*, *there in another form*, *trivial*, *wrong theory*, *unclear*.
+- Open holes are counted and listed with a cap of 200. Each says which constant stopped the proof.
+
+### Out of scope
+
+Sending anything to Mathlib. That is the operator's decision, after the sheet is read. Searching for new proofs. Dictionaries written by hand or by a model.
+
+Score once. The definitions and thresholds are not retuned after the tables exist. A miss is written down as the result. No model is called.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
