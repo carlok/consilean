@@ -42,6 +42,12 @@ Sprint 3 lists the section 5 controls and does not call a model. The budget in [
 uv run consilean-sprint3
 ```
 
+Sprint 7 hashes every declaration of Mathlib `v4.37.1` with all names removed, and asks whether `to_additive` twins get the same hash. The preregistered recall of 0.70 was missed. The result, with a chance baseline, is [`docs/generated/sprint7-control.md`](docs/generated/sprint7-control.md), and the reason is in [`docs/sprint-7.md`](docs/sprint-7.md). Classes the `to_additive` table does not explain are listed, unlabelled, in [`docs/generated/sprint7-unlabelled.md`](docs/generated/sprint7-unlabelled.md). Declarations that may lack a twin are in [`docs/generated/sprint7-missing-twins.md`](docs/generated/sprint7-missing-twins.md). An equal hash is a pattern, not a claim. This sprint runs in Podman and needs no Python on the host.
+
+```bash
+sh container/sprint7.sh measure
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).

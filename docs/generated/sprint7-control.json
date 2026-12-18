@@ -1,0 +1,185 @@
+{
+  "generating_command": "sh container/sprint7.sh measure",
+  "config": {
+    "mathlib": "v4.37.1",
+    "lean": "v4.37.1",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "seed": 0
+  },
+  "control": {
+    "non_reorder": {
+      "pairs": 18739,
+      "recovered": 4875,
+      "recall": 0.26015262287208496,
+      "by_kind": {
+        "theorem": {
+          "pairs": 15658,
+          "recovered": 3940
+        },
+        "definition": {
+          "pairs": 2834,
+          "recovered": 816
+        },
+        "structure": {
+          "pairs": 242,
+          "recovered": 114
+        },
+        "inductive": {
+          "pairs": 5,
+          "recovered": 5
+        }
+      },
+      "misses": {
+        "local": 3,
+        "inherited": 13861
+      },
+      "excluded": {
+        "a side is a constructor": 255,
+        "a side is auxiliary": 8438,
+        "a side is not a constant of the environment": 4,
+        "maps a name to itself": 4
+      },
+      "local_pairs": [
+        {
+          "source": "One.toOfNat1",
+          "target": "Zero.toOfNat0",
+          "used_by": 32971
+        },
+        {
+          "source": "One.ofOfNat1",
+          "target": "Zero.ofOfNat0",
+          "used_by": 100
+        },
+        {
+          "source": "WithOne.instRepr",
+          "target": "WithZero.instRepr",
+          "used_by": 0
+        }
+      ]
+    },
+    "reorder": {
+      "pairs": 45,
+      "recovered": 2,
+      "recall": 0.044444444444444446,
+      "by_kind": {
+        "theorem": {
+          "pairs": 33,
+          "recovered": 0
+        },
+        "definition": {
+          "pairs": 9,
+          "recovered": 1
+        },
+        "structure": {
+          "pairs": 3,
+          "recovered": 1
+        }
+      },
+      "misses": {
+        "local": 2,
+        "inherited": 41
+      },
+      "excluded": {
+        "a side is a constructor": 3,
+        "a side is auxiliary": 6
+      },
+      "local_pairs": [
+        {
+          "source": "Pow",
+          "target": "SMul",
+          "used_by": 719
+        },
+        {
+          "source": "CategoryTheory.IsModHom",
+          "target": "CategoryTheory.IsAddModHom",
+          "used_by": 35
+        }
+      ]
+    },
+    "entries": 27494,
+    "universe_only_reorder": 0,
+    "threshold": 0.7,
+    "held": false,
+    "chance": {
+      "seed": 0,
+      "pairs": 18739,
+      "collisions": 9,
+      "rate": 0.00048028176530231066,
+      "other_size": 90
+    }
+  },
+  "population": {
+    "constants": 832788,
+    "counted": 437849,
+    "by_kind": {
+      "axiom": 12,
+      "constructor": 10465,
+      "definition": 233707,
+      "inductive": 1130,
+      "opaque": 3579,
+      "quotient": 4,
+      "recursor": 7540,
+      "structure": 6264,
+      "theorem": 570087
+    },
+    "counted_by_kind": {
+      "axiom": 12,
+      "definition": 107250,
+      "inductive": 1012,
+      "opaque": 3354,
+      "structure": 6235,
+      "theorem": 319986
+    }
+  },
+  "classes": {
+    "total": 13565,
+    "members": 31409,
+    "sizes": {
+      "2": 12355,
+      "3": 462,
+      "4": 483,
+      "5": 78,
+      "6": 43,
+      "7": 20,
+      "8": 13,
+      "9": 11,
+      "10": 15,
+      "11": 9,
+      "12": 5,
+      "13": 2,
+      "14": 10,
+      "15": 5,
+      "16": 9,
+      "17": 2,
+      "18": 4,
+      "19": 2,
+      "20": 1,
+      "21": 8,
+      "23": 6,
+      "25": 2,
+      "28": 2,
+      "29": 1,
+      "30": 2,
+      "35": 1,
+      "36": 1,
+      "38": 1,
+      "39": 1,
+      "41": 1,
+      "43": 1,
+      "44": 1,
+      "45": 3,
+      "49": 1,
+      "60": 1,
+      "83": 1,
+      "87": 1,
+      "341": 1
+    },
+    "explained": 4169,
+    "explained_sizes": {
+      "2": 4124,
+      "3": 45
+    },
+    "unexplained": 9396
+  },
+  "missing_twins_total": 349
+}
