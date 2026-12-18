@@ -130,6 +130,14 @@ The same number of random pairs as the non-reorder denominator, seed `0`. For ea
 
 Score once. The hash, the denominator and the threshold are not retuned after the tables exist. A miss is written down as the result. No model is called.
 
+## Amendment 2026-12-18 — H5 pin
+
+Written and committed before any hash is computed. The operator asked for the latest Mathlib. H5 runs on Lean and Mathlib `v4.37.1`, the latest stable release on this date, at the pin in [`corpora/mathlib-sprint7.toml`](../corpora/mathlib-sprint7.toml). This replaces the pin named in the H5 amendment above. Earlier sprints and the kernel checks stay on `v4.34.0`.
+
+The gold key is the same extension, `Mathlib.Tactic.ToAdditive.translations`, declared in the same file. In this release `to_additive_do_translate` writes entries that map a name to itself. They are excluded by the rule above. The hash, the denominator, the prediction and the threshold are unchanged.
+
+Sprint 6 measured its control on `v4.34.0`, with a different denominator. Its recall and the H5 recall are not measured on the same set.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
