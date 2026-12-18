@@ -1,0 +1,289 @@
+{
+  "config": {
+    "mathlib": "v4.37.1",
+    "lean": "v4.37.1",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "seed": 0
+  },
+  "dual_h5": {
+    "non_reorder": {
+      "pairs": 6943,
+      "recovered": 477,
+      "recall": 0.06870229007633588,
+      "by_kind": {
+        "theorem": {
+          "pairs": 5788,
+          "recovered": 333
+        },
+        "definition": {
+          "pairs": 1072,
+          "recovered": 128
+        },
+        "structure": {
+          "pairs": 82,
+          "recovered": 15
+        },
+        "inductive": {
+          "pairs": 1,
+          "recovered": 1
+        }
+      },
+      "misses": {
+        "local": 501,
+        "inherited": 5965
+      },
+      "excluded": {
+        "a side is a constructor": 89,
+        "a side is auxiliary": 3904,
+        "a side is not a constant of the environment": 10,
+        "maps a name to itself": 47
+      }
+    },
+    "reorder": {
+      "pairs": 380,
+      "recovered": 1,
+      "recall": 0.002631578947368421,
+      "by_kind": {
+        "theorem": {
+          "pairs": 309,
+          "recovered": 0
+        },
+        "definition": {
+          "pairs": 56,
+          "recovered": 1
+        },
+        "structure": {
+          "pairs": 12,
+          "recovered": 0
+        },
+        "inductive": {
+          "pairs": 3,
+          "recovered": 0
+        }
+      },
+      "misses": {
+        "local": 53,
+        "inherited": 326
+      },
+      "excluded": {
+        "a side is a constructor": 27,
+        "a side is a recursor": 1,
+        "a side is auxiliary": 39,
+        "maps a name to itself": 797
+      }
+    }
+  },
+  "h5_classes": {
+    "total": 13565,
+    "members": 31409,
+    "sizes": {
+      "2": 12355,
+      "3": 462,
+      "4": 483,
+      "5": 78,
+      "6": 43,
+      "7": 20,
+      "8": 13,
+      "9": 11,
+      "10": 15,
+      "11": 9,
+      "12": 5,
+      "13": 2,
+      "14": 10,
+      "15": 5,
+      "16": 9,
+      "17": 2,
+      "18": 4,
+      "19": 2,
+      "20": 1,
+      "21": 8,
+      "23": 6,
+      "25": 2,
+      "28": 2,
+      "29": 1,
+      "30": 2,
+      "35": 1,
+      "36": 1,
+      "38": 1,
+      "39": 1,
+      "41": 1,
+      "43": 1,
+      "44": 1,
+      "45": 3,
+      "49": 1,
+      "60": 1,
+      "83": 1,
+      "87": 1,
+      "341": 1
+    },
+    "explained": 4169,
+    "explained_sizes": {
+      "2": 4124,
+      "3": 45
+    },
+    "unexplained": 9396
+  },
+  "dual_h6": {
+    "non_reorder": {
+      "pairs": 6943,
+      "recovered": 482,
+      "recall": 0.06942243986749244,
+      "by_kind": {
+        "theorem": {
+          "pairs": 5788,
+          "recovered": 338
+        },
+        "definition": {
+          "pairs": 1072,
+          "recovered": 128
+        },
+        "structure": {
+          "pairs": 82,
+          "recovered": 15
+        },
+        "inductive": {
+          "pairs": 1,
+          "recovered": 1
+        }
+      },
+      "misses": {
+        "local": 595,
+        "inherited": 5866
+      },
+      "excluded": {
+        "a side is a constructor": 89,
+        "a side is auxiliary": 3904,
+        "a side is not a constant of the environment": 10,
+        "maps a name to itself": 47
+      }
+    },
+    "reorder": {
+      "pairs": 380,
+      "recovered": 1,
+      "recall": 0.002631578947368421,
+      "by_kind": {
+        "theorem": {
+          "pairs": 309,
+          "recovered": 0
+        },
+        "definition": {
+          "pairs": 56,
+          "recovered": 1
+        },
+        "structure": {
+          "pairs": 12,
+          "recovered": 0
+        },
+        "inductive": {
+          "pairs": 3,
+          "recovered": 0
+        }
+      },
+      "misses": {
+        "local": 55,
+        "inherited": 324
+      },
+      "excluded": {
+        "a side is a constructor": 27,
+        "a side is a recursor": 1,
+        "a side is auxiliary": 39,
+        "maps a name to itself": 797
+      }
+    }
+  },
+  "over": [],
+  "gained": 11882,
+  "lost": [],
+  "soundness": {
+    "checked": 23716,
+    "verdicts": {
+      "equal": 20739,
+      "unchanged": 2977
+    },
+    "rejected": [],
+    "undecided": []
+  },
+  "recipes": [
+    {
+      "recipe": "",
+      "pairs": 18739,
+      "recovered": 4875,
+      "recall": 0.26015262287208496,
+      "reorder_pairs": 45,
+      "reorder_recovered": 2,
+      "chance": 0.00048028176530231066,
+      "over": 0
+    },
+    {
+      "recipe": "U",
+      "pairs": 18739,
+      "recovered": 16628,
+      "recall": 0.8873472437163136,
+      "reorder_pairs": 45,
+      "reorder_recovered": 2,
+      "chance": 0.0007471049682480389,
+      "over": 0
+    },
+    {
+      "recipe": "P",
+      "pairs": 18739,
+      "recovered": 4875,
+      "recall": 0.26015262287208496,
+      "reorder_pairs": 45,
+      "reorder_recovered": 2,
+      "chance": 0.00021345856235658253,
+      "over": 0
+    },
+    {
+      "recipe": "E",
+      "pairs": 18739,
+      "recovered": 4929,
+      "recall": 0.26303431346389883,
+      "reorder_pairs": 45,
+      "reorder_recovered": 2,
+      "chance": 0.00021345856235658253,
+      "over": 0
+    },
+    {
+      "recipe": "U,P",
+      "pairs": 18739,
+      "recovered": 16628,
+      "recall": 0.8873472437163136,
+      "reorder_pairs": 45,
+      "reorder_recovered": 2,
+      "chance": 0.0006403756870697476,
+      "over": 0
+    },
+    {
+      "recipe": "U,E",
+      "pairs": 18739,
+      "recovered": 16757,
+      "recall": 0.8942312823523133,
+      "reorder_pairs": 45,
+      "reorder_recovered": 2,
+      "chance": 0.0009071988900154757,
+      "over": 0
+    },
+    {
+      "recipe": "P,E",
+      "pairs": 18739,
+      "recovered": 4929,
+      "recall": 0.26303431346389883,
+      "reorder_pairs": 45,
+      "reorder_recovered": 2,
+      "chance": 0.00010672928117829126,
+      "over": 0
+    },
+    {
+      "recipe": "U,P,E",
+      "pairs": 18739,
+      "recovered": 16757,
+      "recall": 0.8942312823523133,
+      "reorder_pairs": 45,
+      "reorder_recovered": 2,
+      "chance": 0.0008004696088371845,
+      "over": 0
+    }
+  ],
+  "held": true
+}

@@ -48,6 +48,13 @@ Sprint 7 hashes every declaration of Mathlib `v4.37.1` with all names removed, a
 sh container/sprint7.sh measure
 ```
 
+Sprint 8 rewrites terms by three name-free rules before hashing, mainly by unfolding instances. The preregistered prediction held: recall of at least 0.70, with chance matches under 0.005 and no rewriting rejected by the kernel. The rules were chosen after seeing the Sprint 7 misses on the same pairs, so this test is not blind. The blind one waits for the next stable Mathlib. The result is [`docs/generated/sprint8-control.md`](docs/generated/sprint8-control.md), and the rules are in [`docs/sprint-8.md`](docs/sprint-8.md). An equal hash is still a pattern, not a claim.
+
+```bash
+sh container/sprint7.sh gates8
+sh container/sprint7.sh measure8
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).
