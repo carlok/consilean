@@ -73,19 +73,26 @@ def run(name: str, command: list[str], *, env: dict[str, str] | None = None, cwd
     return Step(name, time.monotonic() - started, usage.ru_maxrss * 1024)
 
 
-def build_hasher(root: Path) -> Path:
-    """Compile `lean/AnonymousHash.lean` to a native binary, cached by source digest."""
-    source = root / "lean" / "AnonymousHash.lean"
-    digest = hashlib.sha256(source.read_bytes()).hexdigest()[:16]
-    out = cache_dir() / f"anonymous-hash-{digest}"
-    binary = out / "anonymous-hash"
+def build(root: Path, main: str, *libraries: str) -> Path:
+    """Compile `lean/<main>.lean` and the files it imports to a native binary, cached by source digest."""
+    sources = [root / "lean" / f"{name}.lean" for name in (*libraries, main)]
+    digest = hashlib.sha256(b"\0".join(source.read_bytes() for source in sources)).hexdigest()[:16]
+    out = cache_dir() / f"{main.lower()}-{digest}"
+    binary = out / "program"
     if binary.is_file():
         return binary
     out.mkdir(parents=True, exist_ok=True)
-    run("compile-lean", ["lean", f"--root={source.parent}", "-c", str(out / "AnonymousHash.c"), str(source)])
-    run("compile-c", ["leanc", "-O3", "-o", str(out / "partial"), str(out / "AnonymousHash.c")])
+    for source in sources:
+        stem = out / source.stem
+        command = ["lean", f"--root={source.parent}", "-o", f"{stem}.olean", "-c", f"{stem}.c", str(source)]
+        run(f"compile-{source.stem}", command, env={"LEAN_PATH": str(out)})
+    run(f"compile-c-{main}", ["leanc", "-O3", "-o", str(out / "partial"), *(str(out / f"{s.stem}.c") for s in sources)])
     (out / "partial").rename(binary)
     return binary
+
+
+def build_hasher(root: Path) -> Path:
+    return build(root, "HashMain", "AnonymousHash")
 
 
 def hash_modules(
@@ -115,12 +122,39 @@ def _hasher(root: Path, name: str, recipe: str, arguments: list[str], extra: tup
     return run(name, [str(binary), "--recipe", str(path), *arguments], env=env)
 
 
-def script(root: Path, name: str, out: Path, *, names: Path | None = None) -> Step:
-    """Run `lean/<name>.lean` over Mathlib. It writes to `out`."""
-    env = {"LEAN_PATH": lean_path(), "CONSILEAN_OUT": str(out)}
+def threads() -> str:
+    return os.environ.get("CONSILEAN_THREADS", "4")
+
+
+def find_holes(
+    root: Path, modules: list[str], out: Path, *, recipe: str, table: Path, hide: Path | None = None, extra: tuple[Path, ...] = ()
+) -> Step:
+    """Holes between theories, from a recorded hash table. Writes `<out>.holes` and its companions."""
+    binary = build(root, "Holes", "AnonymousHash")
+    text = cache_dir() / f"{hashlib.sha256(recipe.encode()).hexdigest()[:16]}.recipe"
+    text.write_text(recipe, encoding="utf-8")
+    options = ["--recipe", str(text), "--table", str(table), "--threads", threads()]
+    if hide is not None:
+        options += ["--hide", str(hide)]
+    env = {"LEAN_PATH": lean_path(*extra), "LEAN_ABORT_ON_PANIC": "1"}
+    return run("holes", [str(binary), *options, str(out), *modules], env=env)
+
+
+def verify_holes(root: Path, modules: list[str], out: Path, report: Path, *, extra: tuple[Path, ...] = ()) -> Step:
+    """Give every proof that `find_holes` recorded to the kernel again, in a fresh environment."""
+    binary = build(root, "Holes", "AnonymousHash")
+    env = {"LEAN_PATH": lean_path(*extra), "LEAN_ABORT_ON_PANIC": "1"}
+    return run("verify-holes", [str(binary), "--verify", threads(), str(out), str(report), *modules], env=env)
+
+
+def script(
+    root: Path, name: str, out: Path, *, names: Path | None = None, label: str | None = None, env: dict[str, str] | None = None
+) -> Step:
+    """Run `lean/<name>.lean` over Mathlib. It writes to `out`. Runs at the same time need a label each."""
+    env = {**(env or {}), "LEAN_PATH": lean_path(), "CONSILEAN_OUT": str(out)}
     if names is not None:
         env["CONSILEAN_NAMES"] = str(names)
-    return run(name, ["lean", str(root / "lean" / f"{name}.lean")], env=env)
+    return run(label or name, ["lean", str(root / "lean" / f"{name}.lean")], env=env)
 
 
 def gold_key(root: Path, out: Path, *, source: str = "ToAdditiveKey") -> Step:

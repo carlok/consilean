@@ -1482,6 +1482,19 @@ where
     | .unknownConstant _ c => s!"unknown constant {c}"
     | _ => "other"
 
+/-- Gives every operation class its order. An order needs the hashes below its class, and
+nothing else is hashed. -/
+unsafe def orderAll (ctx : Ctx) (names : Array Name) : IO State := do
+  if !ctx.recipe.reorders then return {}
+  let ((), s) ← (do
+    validate ctx
+    let mut ops := #[]
+    for n in names do
+      if isClassStructure ctx.env n then
+        if (← ordered? ctx n).isSome then ops := ops.push n
+    hashAll ctx ops : StateT State IO Unit).run {}
+  return s
+
 /-- Checks constants on a few threads. One that runs too long is left behind, and the
 process ends without waiting for it. -/
 unsafe def check (recipe : Recipe) (list out : System.FilePath) (modules : List String) : IO Unit := do
@@ -1490,17 +1503,7 @@ unsafe def check (recipe : Recipe) (list out : System.FilePath) (modules : List 
   let wanted := Std.HashSet.ofList ((← IO.FS.lines list).toList.filter (· != ""))
   let todo := names.filter fun n => wanted.contains n.toString
   if todo.size != wanted.size then throw <| IO.userError s!"{wanted.size} names, {todo.size} found"
-  let mut s : State := {}
-  if recipe.reorders then
-    -- An order needs the hashes below its class, and nothing else.
-    let classes ← names.filterM fun n => return isClassStructure env n
-    let ((), s') ← (do
-      validate ctx
-      let mut ops := #[]
-      for n in classes do
-        if (← ordered? ctx n).isSome then ops := ops.push n
-      hashAll ctx ops : StateT State IO Unit).run s
-    s := s'
+  let mut s ← orderAll ctx names
   let orders := s.orders
   let mut running : Array (Name × Nat × Task (Except IO.Error String)) := #[]
   let mut lines : Array String := #[]
@@ -1542,10 +1545,8 @@ unsafe def check (recipe : Recipe) (list out : System.FilePath) (modules : List 
 where
   isPartOf (orders : Orders) (n : Name) : Bool := orders.contains n
 
-end Consilean.AnonymousHash
-
-open Consilean.AnonymousHash in
-unsafe def main (args : List String) : IO UInt32 := do
+/-- The program. `HashMain.lean` calls it. -/
+unsafe def cli (args : List String) : IO UInt32 := do
   let (recipe, args) ← match args with
     | "--recipe" :: file :: rest => match Recipe.parse (← IO.FS.readFile file) with
       | .ok recipe => pure (recipe, rest)
@@ -1564,3 +1565,5 @@ unsafe def main (args : List String) : IO UInt32 := do
   | _ =>
     IO.eprintln "usage: anonymous-hash [--recipe <file>] [--statements | --check <names.txt>] <out.tsv> <module> [<module> ...]"
     return 2
+
+end Consilean.AnonymousHash

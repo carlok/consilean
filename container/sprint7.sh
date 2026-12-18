@@ -1,5 +1,5 @@
 #!/bin/sh
-# Entry point of Sprints 7 to 9. The host runs Podman and nothing else.
+# Entry point of Sprints 7 to 10. The host runs Podman and nothing else.
 #
 #   sh container/sprint7.sh image      build the images (network)
 #   sh container/sprint7.sh mathlib    fill the Mathlib volume at the pin (network)
@@ -12,6 +12,9 @@
 #   sh container/sprint7.sh gates9     Sprint 9: the gates that come before scoring
 #   sh container/sprint7.sh measure9   Sprint 9: score the recipes in recipes/, once
 #   sh container/sprint7.sh explore9   Sprint 9: why restatement pairs agree, from the recorded hashes
+#   sh container/sprint7.sh gates10    Sprint 10: the gates that come before scoring
+#   sh container/sprint7.sh measure10  Sprint 10: hide 1,000 twins and look for them, once
+#   sh container/sprint7.sh holes10    Sprint 10: look for holes in the whole library
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 image=localhost/consilean-sprint7:v4.37.1
@@ -30,6 +33,8 @@ value() {
 }
 
 source=ro
+cpus=4
+memory=16g
 case "$command" in
     image) build --target fetch -t "$fetch"; build -t "$image"; exit 0 ;;
     mathlib)
@@ -44,21 +49,22 @@ case "$command" in
     measure) set -- python -m consilean.anonhash.cli measure; source=rw ;;
     ceiling) set -- python -m consilean.anonhash.cli ceiling; source=rw ;;
     gates8|measure8|gates9|measure9|explore9) set -- python -m consilean.anonhash.cli "$command"; source=rw ;;
-    *) echo "usage: sh container/sprint7.sh image|mathlib|test|smoke|measure|ceiling|gates8|measure8|gates9|measure9|explore9" >&2; exit 2 ;;
+    gates10|measure10|holes10) set -- python -m consilean.anonhash.cli "$command"; source=rw; cpus=8; memory=26g ;;
+    *) echo "usage: sh container/sprint7.sh image|mathlib|test|smoke|measure|ceiling|gates8|measure8|gates9|measure9|explore9|gates10|measure10|holes10" >&2; exit 2 ;;
 esac
 
 cache=$root/corpora/cache/sprint7
 mkdir -p "$cache"
-memory=${CONSILEAN_SPRINT7_MEMORY:-16g}
+memory=${CONSILEAN_SPRINT7_MEMORY:-$memory}
 
 # Writable: the cache, /tmp, and for `measure` the generated tables.
 exec podman run --rm --network=none --read-only --read-only-tmpfs=false \
     --tmpfs=/tmp:rw,size=1g,mode=1777 --cap-drop=ALL --security-opt=no-new-privileges \
-    --userns=keep-id --pids-limit=512 --cpus=4 --memory="$memory" --memory-swap="$memory" \
+    --userns=keep-id --pids-limit=512 --cpus="$cpus" --memory="$memory" --memory-swap="$memory" \
     --volume="$root:/src:ro" \
     --volume="$root/docs/generated:/src/docs/generated:$source" \
     --volume="$cache:/cache:rw" \
     --volume="$volume:/mathlib:ro" \
-    --env=PYTHONDONTWRITEBYTECODE=1 --env=PYTHONPATH=/src --env=HOME=/tmp \
+    --env=CONSILEAN_THREADS="$cpus" --env=PYTHONDONTWRITEBYTECODE=1 --env=PYTHONPATH=/src --env=HOME=/tmp \
     --env=CONSILEAN_SPRINT7_MATHLIB=/mathlib --env=CONSILEAN_SPRINT7_CACHE=/cache \
     "$image" "$@"

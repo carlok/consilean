@@ -30,7 +30,7 @@ container = pytest.mark.skipif(not lean.in_container(), reason="run through cont
 # Everything in the fixture that it does not declare itself.
 KEEP = set(
     "universe namespace end class structure inductive mutual def theorem axiom opaque instance private unsafe partial "
-    "extends where fun if then else rfl Type Nat List".split()
+    "extends where fun if then else rfl Type Nat List trans symm congrArg".split()
 )
 
 

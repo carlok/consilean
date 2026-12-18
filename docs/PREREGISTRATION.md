@@ -392,6 +392,35 @@ Sending anything to Mathlib. That is the operator's decision, after the sheet is
 
 Score once. The definitions and thresholds are not retuned after the tables exist. A miss is written down as the result. No model is called.
 
+## Amendment 2026-12-18 — H8 details of the translation
+
+Written before any twin is hidden. The H8 amendment leaves these points open, and one rule of it cannot work as written. The predictions, the thresholds, the draw and the gates are unchanged.
+
+What was seen during development: the planted fixture, and the holes of `Mathlib.Algebra.Group.Defs` and `Mathlib.Algebra.BigOperators.Group.Finset.Basic` with nothing hidden. `exact?` was tried on the 43 filled holes of the second, and closed 11. The finder also ran once on all of Mathlib with nothing hidden, to learn its time and memory. Its log gave two totals, 1,198 holes and 1,136 proofs, and nothing else of that run was read. No gold pair was looked at and no share was computed.
+
+**The rule that cannot work.** The H8 amendment stops a proof at every constant without an entry. Entries come from statements, so nothing that occurs only in proofs can have one, not even `congrArg`. Read literally, almost no hole could be filled. For constants of a proof, and only there, the following replaces that rule, in this order. The kernel still judges the result. Statements of holes are translated with the dictionary alone, as written.
+
+1. The dictionary entry, if there is one. If a constructor, recursor or field has an entry and its type has none, the type gets the matching one, unless its parts disagree.
+2. A constant stays when no constant that the dictionary changes is below it, following the dependencies in the hash table.
+3. A constructor, recursor or field goes to the same part of the image of its type, if the H7 hashes agree.
+4. A definition or a type goes to one with the same H7 hash whose terms are exactly the translated ones. A type needs a single candidate.
+5. An auxiliary definition without a counterpart is unfolded.
+6. A lemma goes to the theorem of the library with the translated statement, its hypotheses in the same order. If there is none, its own proof is translated by these rules. This includes lemmas that are not holes themselves, such as auxiliary ones.
+7. Anything else stops the proof.
+
+**Other details.**
+
+- **Counting.** A pair of theorems counts once for each pair of constants, however often it occurs in them.
+- **Order.** Statements and proofs are translated after rule O, then put back into the library's argument order, and the definitional rules run once more.
+- **Same statement.** Hypotheses sorted, binder kinds and universe levels ignored, as `Mathlib.Tactic.DuplicateDecls` does. Two statements that are equal in the sense of H7 are equal in this one, so one comparison is enough. It decides what is a hole and which theorems are hidden along with a target.
+- **Kernel limit.** Lean's default of 200,000 heartbeats for each declaration. It counts allocations, not seconds.
+- **Hidden theorems.** No proof uses one directly. A proof also does not count when a lemma it uses rests on the hidden target, or on a theorem with its statement, at any depth. Other hidden theorems may be at some depth, since most of the library rests on a few basic lemmas. A hidden theorem is not a source either.
+- **Main test.** Only holes with the statement of a hidden theorem are filled. The others are listed as not tried.
+- **Axioms.** A translated proof with an axiom that its source does not use stays open.
+- **Second check.** A second process gives every recorded proof to the kernel, without the finder.
+- **Linked pairs.** A statement counts as linked when a key links any theory pair that gives it.
+- **`exact?`.** If more than 1,000 statements are filled, it runs on 1,000 of them, in an order drawn with seed `0`, and the review sheet takes the first 100 it does not close. Unfolded instances would hide matches from it. So it gets a translation of the source statement as written, in the usual notation, when the kernel finds it equal to the hole by definition. In that translation, a definition without a counterpart is taken apart, and no other. Otherwise it gets the hole itself. The file with the translated proofs is never imported, so the search cannot find them.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
