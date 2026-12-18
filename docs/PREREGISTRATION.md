@@ -138,6 +138,12 @@ The gold key is the same extension, `Mathlib.Tactic.ToAdditive.translations`, de
 
 Sprint 6 measured its control on `v4.34.0`, with a different denominator. Its recall and the H5 recall are not measured on the same set.
 
+## Amendment 2026-12-18 — H5 universe levels
+
+Written and committed before any gold pair is scored. The renaming test failed on one structure of the test file, whose universe is `max u v`. Lean orders the arguments of `max` by parameter name, so a level hashed as written lets names into the hash. That contradicts the first rule of the hash definition.
+
+The arguments of `max`, with nested `max` flattened, are now hashed in the order of their own hashes. This replaces "Universe levels are hashed as written, without normalization" in the H5 amendment. Nothing else about a level is normalized, and `imax` is hashed as written. The denominator, the prediction and the threshold are unchanged.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
