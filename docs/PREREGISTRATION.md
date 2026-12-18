@@ -219,6 +219,23 @@ All eight recipes, from empty to `U,P,E`, are scored on the same pairs and repor
 
 Score once. The rules, the denominator and the thresholds are not retuned after the tables exist. A miss is written down as the result. No model is called.
 
+## Amendment 2026-12-18 — H6 rule P, and details of rule U
+
+Written before any gold pair is scored with a recipe, apart from the pairs the H6 amendment names for development. Rule E's two names aside, the code names only `Nat.zero` and `Nat.succ`, to read a literal as a constructor.
+
+Rules U and P as first written can undo each other without end. Some parents are stored in a class, and the projection reads them. Others are auxiliary: the projection builds the parent from fields. P could choose a shorter chain through an auxiliary parent, and under a further projection U unfolds that parent back to the longer chain.
+
+- **P, preferred parent path.** After U, take a maximal chain of parent projections from an instance `x` of a class `C` to a class `D`. Consider the chains from `C` to `D`, with the same universes and arguments of `D` after U, in which every auxiliary parent comes after every stored one. Those are the chains U leaves alone. Take the one with the fewest auxiliary parents, then the shortest, then the one whose sequence of parent positions is lexicographically first. This replaces "the shortest chain" in the H6 amendment. The comparison is made once per class and chain, on variables. If no such chain is found, the original stays.
+
+Details of U that the H6 amendment leaves open:
+
+- Weak head reduction includes beta, `let`, projections of any structure, and a recursor whose major premise reduces to a constructor. A natural-number literal counts as its constructor there. It does not include eta for structures, the K rule for a premise that is not a constructor, or arithmetic on literals.
+- One unfolding step is one definition unfolded, one projection reduced, or one recursor reduced. Equal subterms of a constant are rewritten once and counted once.
+
+Details of the soundness gate: the kernel also type-checks every rewritten term. A term it rejects counts as "not equal", unless it rejects the original term too. It does that for every term that mentions an `unsafe` constant. Such a declaration is undecided, and so is one with any other kernel error. Both are counted. A first run of this gate, before this paragraph, rejected three declarations of the sample. All three are `unsafe`, and the kernel rejects their original terms with the same error.
+
+The recipe, the gates, the denominator, the predictions and the thresholds are unchanged.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.

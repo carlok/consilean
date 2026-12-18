@@ -88,17 +88,27 @@ def build_hasher(root: Path) -> Path:
     return binary
 
 
-def hash_modules(root: Path, modules: list[str], out: Path, *, extra: tuple[Path, ...] = ()) -> Step:
+def hash_modules(root: Path, modules: list[str], out: Path, *, recipe: str = "", extra: tuple[Path, ...] = ()) -> Step:
+    """One row per constant. Constants over the step limit of a recipe are listed in `<out>.over`."""
+    return _hasher(root, "anonymous-hash", ["--recipe", recipe, str(out), *modules], extra)
+
+
+def check_rules(root: Path, modules: list[str], names: Path, out: Path, *, recipe: str, extra: tuple[Path, ...] = ()) -> Step:
+    """Ask the kernel whether the rewritten terms of the listed constants equal the originals."""
+    return _hasher(root, "check-rules", ["--recipe", recipe, "--check", str(names), str(out), *modules], extra)
+
+
+def _hasher(root: Path, name: str, arguments: list[str], extra: tuple[Path, ...]) -> Step:
     binary = build_hasher(root)
     # By default a Lean panic prints and goes on with a default value. Here it stops the run.
     env = {"LEAN_PATH": lean_path(*extra), "LEAN_ABORT_ON_PANIC": "1"}
-    return run("anonymous-hash", [str(binary), str(out), *modules], env=env)
+    return run(name, [str(binary), *arguments], env=env)
 
 
-def gold_key(root: Path, out: Path) -> Step:
+def gold_key(root: Path, out: Path, *, source: str = "ToAdditiveKey") -> Step:
     return run(
-        "to-additive-key",
-        ["lean", str(root / "lean" / "ToAdditiveKey.lean")],
+        "to-additive-key" if source == "ToAdditiveKey" else "to-dual-key",
+        ["lean", str(root / "lean" / f"{source}.lean")],
         env={"LEAN_PATH": lean_path(), "CONSILEAN_GOLD_OUT": str(out)},
     )
 
