@@ -236,6 +236,89 @@ Details of the soundness gate: the kernel also type-checks every rewritten term.
 
 The recipe, the gates, the denominator, the predictions and the thresholds are unchanged.
 
+## Amendment 2026-12-18 — H7: recipes in a file, and argument order
+
+Written before any hash with these rules is computed. H6 held, on pairs that had been looked at. Its result is in [`generated/sprint8-control.md`](generated/sprint8-control.md) and does not change. H7 asks two things. Can a recipe be written in a small language, with rules a user adds? Does one more name-free rule, on argument order, recover most of what H6 misses? An equal hash is a pattern, not a claim.
+
+### What was seen before this was written
+
+H6 misses were traced after scoring. Most of them depend on one pair, `Pow` and `SMul`, whose type parameters and arguments come in opposite orders. That trace was exploratory, and the rule below was chosen because of it. The main test is not blind.
+
+Earlier work covers parts of this. [Yatima](https://github.com/argumentcomputer/yatima) hashes Lean terms without names. [Gauthier and Kaliszyk](https://arxiv.org/abs/1405.3906) match constants across libraries by the shape of their theorems, and [Gauthier, Kaliszyk and Urban](https://ckaliszyk.github.io/d/16/tgckju-cicmwip16.pdf) adapt this to analogies within one library. [Leßmann, Henniger, Poesia and Amin](https://arxiv.org/abs/2611.29603) find duplicate Mathlib theorems modulo argument order and rewriting, with kernel-checked certificates. Mathlib has its own finder, `Mathlib.Tactic.DuplicateDecls`. The last two compare statements over the same constants. This project removes the constants' names, so it also groups statements about different ones.
+
+### The recipe language
+
+A recipe is a text file. One rule per line, applied as a set. `#` starts a comment. An unknown rule or an unknown declaration is an error, and nothing is hashed.
+
+| line | meaning | class |
+|---|---|---|
+| `unfold instances` | rule U of H6 | definitional |
+| `prefer parent paths` | rule P of H6 | definitional |
+| `erase hints` | rule E of H6 | definitional |
+| `unfold NAME` | unfold the definition `NAME` wherever it occurs, then beta-reduce | definitional, names a declaration |
+| `order operations` | rule O, below | reordering |
+| `order NAME params I J … args I J …` | one fixed reordering of the operation class `NAME` | reordering, a hint |
+
+A hint carries knowledge a person supplied. Every table made with a recipe prints the whole recipe and the number of lines that name a declaration. A gold pair with a side named in the recipe is left out of the score of that recipe and counted. No line can pair two declarations, and no line can say that one constant equals another.
+
+### Rule O, order of operations
+
+An *operation class* is a class with no parent and one field, which is not a proof, with at most four parameters and at most four explicit arguments in the field.
+
+For such a class, consider every reordering of its parameters together with every reordering of the field's explicit arguments that keeps the declaration well-formed. Arguments of the same type keep their relative order. Universe parameters are renumbered by first use in the new parameter order. Hash the class under each reordering and take the one with the smallest hash. On a tie, take the first in lexicographic order, with the original order first. The choice reads no name.
+
+The class, its constructor, its field and every application of them are rewritten to the chosen order, after the definitional rules. An application with too few arguments is eta-expanded first. Recursors keep their form. A constant that uses the recursor of a reordered class is counted.
+
+Rule O does not touch the order of the hypotheses of a theorem, or the arguments of any other definition.
+
+### Gates, before any gold pair is scored
+
+A gate that fails stops the sprint until the code is fixed. Changing a rule needs a new dated amendment.
+
+- **Same as before.** An empty file reproduces the H5 table, and `unfold instances`, `prefer parent paths`, `erase hints` reproduces the H6 table, both byte for byte.
+- **Soundness of the definitional rules.** The kernel check of H6, with the same sample, seed and verdicts, run before rule O is applied.
+- **Soundness of reordering.** The kernel cannot check this one, since a reordered term is not definitionally equal to the original. Instead, undoing the reordering must give back the term as it was before rule O, exactly, up to eta. One failure in the same sample fails the gate.
+- **Renaming.** The renaming tests of H5 and H6 pass with rule O on, and so does one with an operation class whose order changes.
+- **Must differ.** The H6 list. For one type with `Pow α α`, `a ^ b` and `b ^ a`. For one type with `SMul α α`, `a • b` and `b • a`.
+- **Must collide.** `Pow` and `SMul`, `Pow.pow` and `SMul.smul`. With the H6 development pairs, these are the only gold pairs that may be looked at during development.
+- **Bad recipes.** A misspelled rule, an unknown declaration, and a reordering that is not a permutation are each refused.
+
+### Main test
+
+The recipe is `unfold instances`, `erase hints`, `order operations`. Rule P added no pair in H6 and is left out. Same pin, gold key, exclusions, denominator, auxiliary rule and chance procedure as H5.
+
+H7 holds when all three are true:
+
+- Recall on non-reorder pairs is at least **0.95**.
+- The chance rate is at most **0.005**.
+- After scoring, both soundness checks run on both sides of every pair that H7 recovers and H6 does not, with no failure.
+
+Reorder pairs are reported without a threshold. Most are predicted to fail still, because their hypotheses are also in another order.
+
+### A hint against the rule
+
+A second recipe replaces `order operations` with one hint, `order Pow params 2 1 args 2 1`. Prediction: it recovers at least 95% of the non-reorder pairs that rule O adds to H6. This asks whether one line from a user can do the work of a general rule. It does not test H7.
+
+### What the classes contain
+
+Counts, without a threshold, for the H7 recipe:
+
+- Every group of operation classes that rule O makes equal and H6 did not, in full.
+- Unexplained classes of theorems, split in two. A *restatement* class has two members whose statements are the same Lean term after the definitional rules, names of constants included, binder names and universe names aside. Any other class is an *analogy*: the same shape over different constants.
+- How many restatement pairs `Mathlib.Tactic.DuplicateDecls` also reports at the pin, with its own filters.
+- A review sheet of 100 analogy classes drawn with seed `0`, with names, statements and an empty label column. No label is filled in by a program or a model. If the operator labels it, the labels are *twin worth having*, *same shape only*, *deliberate*, or *unclear*, and the share of each is reported.
+- The H5 tables of missing-twin candidates and unlabelled classes, with the same caps.
+
+### Blind test
+
+The test on later twins from the H6 amendment is unchanged and still not measured. When its release exists, the H7 recipe is scored on the same pairs next to H6, with the same exclusions. Prediction: recall at least **0.90**. The lower figure allows for classes that are new in that release.
+
+### Out of scope
+
+Rules backed by a proved equation, such as rewriting with a named theorem. Rules that reorder hypotheses. Any rule that pairs two declarations.
+
+Score once. The rules, the denominator and the thresholds are not retuned after the tables exist. A miss is written down as the result. No model is called.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
