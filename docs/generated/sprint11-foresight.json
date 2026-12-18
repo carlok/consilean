@@ -7,10 +7,10 @@
     "older": "v4.34.0"
   },
   "all": {
-    "twins": 73,
-    "listed": 0,
-    "filled": 0,
-    "share": 0.0,
+    "twins": 80,
+    "listed": 7,
+    "filled": 5,
+    "share": 0.0875,
     "misses": {
       "no theory pair fits its source": 62,
       "a constant has no entry": 11
@@ -287,6 +287,11 @@
         "found": "no theory pair fits its source"
       },
       {
+        "source": "Group.nilpotencyClass_le_one_of_isSimple_of_isNilpotent",
+        "target": "AddGroup.nilpotencyClass_le_one_of_isSimple_of_isNilpotent",
+        "found": "open"
+      },
+      {
         "source": "IsCoatom.sup_eq_top_of_ne",
         "target": "IsAtom.inf_eq_bot_of_ne",
         "found": "no theory pair fits its source"
@@ -322,6 +327,16 @@
         "found": "no theory pair fits its source"
       },
       {
+        "source": "PresentedGroup.closure_rels_subset_ker",
+        "target": "PresentedAddGroup.closure_rels_subset_ker",
+        "found": "filled"
+      },
+      {
+        "source": "PresentedGroup.to_group_eq_one_of_mem_closure",
+        "target": "PresentedAddGroup.to_addGroup_eq_zero_of_mem_closure",
+        "found": "filled"
+      },
+      {
         "source": "ProfiniteGrp.isIso_toLimit",
         "target": "ProfiniteAddGrp.isIso_toLimit",
         "found": "no theory pair fits its source"
@@ -330,6 +345,21 @@
         "source": "ProfiniteGrp.toLimit_surjective",
         "target": "ProfiniteAddGrp.toLimit_surjective",
         "found": "no theory pair fits its source"
+      },
+      {
+        "source": "Subgroup.normal_of_index_eq_one",
+        "target": "AddSubgroup.normal_of_index_eq_zero",
+        "found": "filled"
+      },
+      {
+        "source": "Subgroup.normal_of_index_eq_two",
+        "target": "AddSubgroup.normal_of_index_eq_two",
+        "found": "filled"
+      },
+      {
+        "source": "ULift.isScalarTower",
+        "target": "ULift.vaddAssocClass",
+        "found": "filled"
       },
       {
         "source": "ULift.isScalarTower'",
@@ -367,6 +397,11 @@
         "found": "no theory pair fits its source"
       },
       {
+        "source": "instIsCyclicOfIsSimpleGroupOfIsNilpotent",
+        "target": "instIsAddCyclicOfIsSimpleAddGroupOfIsNilpotent",
+        "found": "open"
+      },
+      {
         "source": "instIsMulCommutativeQuotientSubgroupCommutator",
         "target": "instIsAddCommutativeQuotientAddSubgroupAddCommutator",
         "found": "a constant has no entry"
@@ -385,15 +420,20 @@
   },
   "parts": {
     "to_additive": {
-      "twins": 9,
-      "listed": 0,
-      "filled": 0,
-      "share": 0.0,
+      "twins": 16,
+      "listed": 7,
+      "filled": 5,
+      "share": 0.4375,
       "misses": {
         "a constant has no entry": 7,
         "no theory pair fits its source": 2
       },
       "rows": [
+        {
+          "source": "Group.nilpotencyClass_le_one_of_isSimple_of_isNilpotent",
+          "target": "AddGroup.nilpotencyClass_le_one_of_isSimple_of_isNilpotent",
+          "found": "open"
+        },
         {
           "source": "IsMulTorsionFree.pow_right_inj",
           "target": "IsAddTorsionFree.nsmul_left_inj",
@@ -405,6 +445,16 @@
           "found": "a constant has no entry"
         },
         {
+          "source": "PresentedGroup.closure_rels_subset_ker",
+          "target": "PresentedAddGroup.closure_rels_subset_ker",
+          "found": "filled"
+        },
+        {
+          "source": "PresentedGroup.to_group_eq_one_of_mem_closure",
+          "target": "PresentedAddGroup.to_addGroup_eq_zero_of_mem_closure",
+          "found": "filled"
+        },
+        {
           "source": "ProfiniteGrp.isIso_toLimit",
           "target": "ProfiniteAddGrp.isIso_toLimit",
           "found": "no theory pair fits its source"
@@ -413,6 +463,21 @@
           "source": "ProfiniteGrp.toLimit_surjective",
           "target": "ProfiniteAddGrp.toLimit_surjective",
           "found": "no theory pair fits its source"
+        },
+        {
+          "source": "Subgroup.normal_of_index_eq_one",
+          "target": "AddSubgroup.normal_of_index_eq_zero",
+          "found": "filled"
+        },
+        {
+          "source": "Subgroup.normal_of_index_eq_two",
+          "target": "AddSubgroup.normal_of_index_eq_two",
+          "found": "filled"
+        },
+        {
+          "source": "ULift.isScalarTower",
+          "target": "ULift.vaddAssocClass",
+          "found": "filled"
         },
         {
           "source": "ULift.isScalarTower'",
@@ -433,6 +498,11 @@
           "source": "WithConv.toConv_smul",
           "target": "WithConv.toConv_vadd",
           "found": "a constant has no entry"
+        },
+        {
+          "source": "instIsCyclicOfIsSimpleGroupOfIsNilpotent",
+          "target": "instIsAddCyclicOfIsSimpleAddGroupOfIsNilpotent",
+          "found": "open"
         },
         {
           "source": "instIsMulCommutativeQuotientSubgroupCommutator",
@@ -779,8 +849,7 @@
       "the twin is older": 14539,
       "the source is new": 949,
       "the source changed": 6,
-      "the statement needs a newer constant": 148,
-      "an older theorem has the statement": 7
+      "the statement needs a newer constant": 148
     },
     "to_dual": {
       "the twin is older": 10829,
@@ -791,22 +860,22 @@
     }
   },
   "interval": [
-    -3.296002329730133e-18,
-    0.04999200870496553
+    0.04303200154719592,
+    0.16976795588861404
   ],
   "pointing": {
     "tried": 86160,
     "already_there": 26513,
     "flagged": 448,
-    "flagged_gained": 0,
+    "flagged_gained": 5,
     "others": 59199,
-    "others_gained": 9,
-    "flagged_share": 0.0,
-    "others_share": 0.00015202959509451173,
-    "ratio": 0.0
+    "others_gained": 11,
+    "flagged_share": 0.011160714285714286,
+    "others_share": 0.00018581394955995877,
+    "ratio": 60.06392045454546
   },
   "held_listed": false,
-  "held_pointing": false,
+  "held_pointing": true,
   "came_true": {
     "counts": {
       "linked": {

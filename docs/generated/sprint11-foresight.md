@@ -12,10 +12,10 @@ The finder ran once on the older library. Both thresholds were guesses.
 
 | | measured | prediction | result |
 |---|---:|---:|---|
-| later twins listed as holes | 0 of 73, 0.0000 | at least 0.30 | missed |
-| how much more often a theorem with a filled hole gained a twin | 0.0 | at least 5 | missed |
+| later twins listed as holes | 7 of 80, 0.0875 | at least 0.30 | missed |
+| how much more often a theorem with a filled hole gained a twin | 60.1 | at least 5 | held |
 
-95% interval for the first share, if the twins were a random sample: -0.00 to 0.05.
+95% interval for the first share, if the twins were a random sample: 0.04 to 0.17.
 
 A second process gave all 3331 recorded declarations to the kernel again. Refused: 0. Filled holes: 993. With an axiom their source does not use: 0. With `sorryAx`: 0.
 
@@ -23,14 +23,14 @@ A second process gave all 3331 recorded declarations to the kernel again. Refuse
 
 | key | later twins | listed | filled |
 |---|---:|---:|---:|
-| `to_additive` | 9 | 0 | 0 |
+| `to_additive` | 16 | 7 | 5 |
 | `to_dual` | 64 | 0 | 0 |
 
 Twins that the newer key has and this test leaves out.
 
 | reason | `to_additive` | `to_dual` |
 |---|---:|---:|
-| an older theorem has the statement | 7 | 23 |
+| an older theorem has the statement | 0 | 23 |
 | the source changed | 6 | 31 |
 | the source is new | 949 | 618 |
 | the statement needs a newer constant | 148 | 11 |
@@ -51,8 +51,8 @@ Older theorems tried in a linked theory pair: 86160. Left out, because such a pa
 
 | theorem | count | gained a later twin | share |
 |---|---:|---:|---:|
-| with a filled hole | 448 | 0 | 0.0000 |
-| the others | 59199 | 9 | 0.0002 |
+| with a filled hole | 448 | 5 | 0.0112 |
+| the others | 59199 | 11 | 0.0002 |
 
 ## Filled holes that the newer library states
 
@@ -121,6 +121,7 @@ With or without a key entry. A new name is one that the older library does not h
 | `Finset.prod_one_sub_ordered` | `Finset.prod_one_sub_ordered'` | no theory pair fits its source |
 | `Finset.prod_sub_ordered` | `Finset.prod_sub_ordered'` | no theory pair fits its source |
 | `Finset.subset_Iic_sup_id` | `Finset.subset_Ici_inf_id` | no theory pair fits its source |
+| `Group.nilpotencyClass_le_one_of_isSimple_of_isNilpotent` | `AddGroup.nilpotencyClass_le_one_of_isSimple_of_isNilpotent` | open |
 | `IsCoatom.sup_eq_top_of_ne` | `IsAtom.inf_eq_bot_of_ne` | no theory pair fits its source |
 | `IsMulTorsionFree.pow_right_inj` | `IsAddTorsionFree.nsmul_left_inj` | a constant has no entry |
 | `IsMulTorsionFree.pow_right_injective` | `IsAddTorsionFree.nsmul_left_injective` | a constant has no entry |
@@ -128,8 +129,13 @@ With or without a key entry. A new name is one that the older library does not h
 | `IsSimpleOrder.eq_bot_or_eq_top` | `eq_top_or_eq_bot` | a constant has no entry |
 | `IsStronglyAtomic.exists_covBy_le_of_lt` | `IsStronglyCoatomic.exists_covBy_le_of_gt` | no theory pair fits its source |
 | `Monotone.upperBounds_image_of_directedOn_prod` | `Monotone.lowerBounds_image_of_directedOn_prod` | no theory pair fits its source |
+| `PresentedGroup.closure_rels_subset_ker` | `PresentedAddGroup.closure_rels_subset_ker` | filled |
+| `PresentedGroup.to_group_eq_one_of_mem_closure` | `PresentedAddGroup.to_addGroup_eq_zero_of_mem_closure` | filled |
 | `ProfiniteGrp.isIso_toLimit` | `ProfiniteAddGrp.isIso_toLimit` | no theory pair fits its source |
 | `ProfiniteGrp.toLimit_surjective` | `ProfiniteAddGrp.toLimit_surjective` | no theory pair fits its source |
+| `Subgroup.normal_of_index_eq_one` | `AddSubgroup.normal_of_index_eq_zero` | filled |
+| `Subgroup.normal_of_index_eq_two` | `AddSubgroup.normal_of_index_eq_two` | filled |
+| `ULift.isScalarTower` | `ULift.vaddAssocClass` | filled |
 | `ULift.isScalarTower'` | `ULift.vaddAssocClass'` | a constant has no entry |
 | `ULift.isScalarTower''` | `ULift.vaddAssocClass''` | a constant has no entry |
 | `WithBot.lt_succ` | `WithTop.pred_lt` | no theory pair fits its source |
@@ -137,6 +143,7 @@ With or without a key entry. A new name is one that the older library does not h
 | `WithConv.toConv_smul` | `WithConv.toConv_vadd` | a constant has no entry |
 | `exists_covBy_le_of_lt` | `exists_covBy_le_of_gt` | no theory pair fits its source |
 | `exists_le_covBy_of_lt` | `exists_le_covBy_of_gt` | no theory pair fits its source |
+| `instIsCyclicOfIsSimpleGroupOfIsNilpotent` | `instIsAddCyclicOfIsSimpleAddGroupOfIsNilpotent` | open |
 | `instIsMulCommutativeQuotientSubgroupCommutator` | `instIsAddCommutativeQuotientAddSubgroupAddCommutator` | a constant has no entry |
 | `tprod_one_add_ordered` | `tprod_one_add_ordered'` | a constant has no entry |
 | `tprod_one_sub_ordered` | `tprod_one_sub_ordered'` | a constant has no entry |
@@ -150,4 +157,4 @@ Wall clock and peak resident memory, `.olean` files included. They change from r
 | holes | 165.4 | 7.54 |
 | verify-holes | 76.4 | 7.03 |
 | export-holes | 0.3 | 0.08 |
-| compare | 344.1 | 10.78 |
+| compare | 316.5 | 10.77 |

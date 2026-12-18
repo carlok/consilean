@@ -28,6 +28,8 @@ def test_a_later_twin_is_new_could_be_stated_and_has_an_unchanged_source() -> No
         "there": ("there", "kr", "there"),
         "x": ("there", "kx", "x"),
     }
+    # The finder's own hole for the twin `t` is in the same file. It must not hide the twin.
+    given["Consilean.Statement.0.0"] = ("there", "nt", "t")
     here = {name: (f"n{name}", "") for name in new.name}
     here |= {"s": ("ks", ""), "had": ("kh", ""), "there": ("kr", ""), "x": ("kx", ""), "t5": ("kt", ""), "t6": ("n6", "New")}
     pairs = [("s", "t"), ("had", "t2"), ("changed", "t3"), ("gone", "t4"), ("there", "t5"), ("x", "t6"), ("fresh", "t7"), ("s", "s")]

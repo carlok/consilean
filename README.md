@@ -70,6 +70,13 @@ sh container/sprint7.sh measure10
 sh container/sprint7.sh holes10
 ```
 
+Sprint 11 runs the same finder on the Mathlib of September 2026 and checks which twins Mathlib added by December. One preregistered prediction missed: it listed fewer than 0.30 of them, and none of the `to_dual` ones, which it cannot see. The other held, on few cases: theorems with a filled hole gained a twin more than 5 times as often as the rest. A bug in the first scoring was corrected, and [`docs/sprint-11.md`](docs/sprint-11.md) says how. The result is [`docs/generated/sprint11-foresight.md`](docs/generated/sprint11-foresight.md).
+
+```bash
+sh container/sprint11.sh gates
+sh container/sprint11.sh measure
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).

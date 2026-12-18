@@ -53,11 +53,12 @@ def later_twins(
 ) -> tuple[list[tuple[str, str]], dict[str, int]]:
     """Twins that the newer key adds and the older library could state. Also counts why the others are out.
 
-    `given` has outcome, statement and detail of every older theorem, read in the newer library.
+    `given` has outcome, statement and detail of every older theorem, read in the newer library. It
+    also has those of the holes. They are not theorems of the older library and must not count as such.
     `here` has the statement of every newer theorem and the first constant the older one lacks.
     """
     had = {entry.source for entry in old_gold if entry.source != entry.target}
-    stated = {statement for _, statement, _ in given.values() if statement}
+    stated = {statement for name, (_, statement, _) in given.items() if statement and name in old.index}
     twins, dropped = [], Counter()
     for entry in new_gold:
         s, t = entry.source, entry.target
@@ -168,7 +169,7 @@ def interval(k: int, n: int) -> tuple[float, float]:
         return 0.0, 1.0
     z, p = 1.959964, k / n
     middle, half = p + z * z / (2 * n), z * ((p * (1 - p) + z * z / (4 * n)) / n) ** 0.5
-    return (middle - half) / (1 + z * z / n), (middle + half) / (1 + z * z / n)
+    return max(0.0, (middle - half) / (1 + z * z / n)), min(1.0, (middle + half) / (1 + z * z / n))
 
 
 def all_attempts(path: Path) -> list[tuple[str, str, str, str, str]]:

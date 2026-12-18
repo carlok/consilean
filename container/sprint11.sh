@@ -5,6 +5,7 @@
 #   sh container/sprint11.sh prepare  hash the older library and write its statements
 #   sh container/sprint11.sh gates    the gates that come before the finder runs
 #   sh container/sprint11.sh measure  run the finder on the older library and score it, once
+#   sh container/sprint11.sh score    score the recorded holes again, without running the finder
 #
 # The older Mathlib is ../mathlib-v4.34.0-reuse, mounted read-only. The newer one, its image and
 # its recorded hashes are those of container/sprint7.sh.
@@ -52,5 +53,6 @@ case "${1:-}" in
     measure)
         run older 8 24g ro $main measure-older
         run newer 8 24g rw $main measure ;;
-    *) echo "usage: sh container/sprint11.sh image|prepare|gates|measure" >&2; exit 2 ;;
+    score) run newer 8 24g rw $main measure ;;
+    *) echo "usage: sh container/sprint11.sh image|prepare|gates|measure|score" >&2; exit 2 ;;
 esac
