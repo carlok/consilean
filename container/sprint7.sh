@@ -1,5 +1,5 @@
 #!/bin/sh
-# Entry point of Sprints 7 and 8. The host runs Podman and nothing else.
+# Entry point of Sprints 7 to 9. The host runs Podman and nothing else.
 #
 #   sh container/sprint7.sh image      build the images (network)
 #   sh container/sprint7.sh mathlib    fill the Mathlib volume at the pin (network)
@@ -9,6 +9,8 @@
 #   sh container/sprint7.sh ceiling    write docs/generated/sprint8-ceiling.md from the recorded hashes
 #   sh container/sprint7.sh gates8     Sprint 8: the gates that come before scoring
 #   sh container/sprint7.sh measure8   Sprint 8: score every recipe, once
+#   sh container/sprint7.sh gates9     Sprint 9: the gates that come before scoring
+#   sh container/sprint7.sh measure9   Sprint 9: score the recipes in recipes/, once
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 image=localhost/consilean-sprint7:v4.37.1
@@ -40,8 +42,8 @@ case "$command" in
     smoke) set -- python -m consilean.anonhash.cli smoke ;;
     measure) set -- python -m consilean.anonhash.cli measure; source=rw ;;
     ceiling) set -- python -m consilean.anonhash.cli ceiling; source=rw ;;
-    gates8|measure8) set -- python -m consilean.anonhash.cli "$command"; source=rw ;;
-    *) echo "usage: sh container/sprint7.sh image|mathlib|test|smoke|measure|ceiling|gates8|measure8" >&2; exit 2 ;;
+    gates8|measure8|gates9|measure9) set -- python -m consilean.anonhash.cli "$command"; source=rw ;;
+    *) echo "usage: sh container/sprint7.sh image|mathlib|test|smoke|measure|ceiling|gates8|measure8|gates9|measure9" >&2; exit 2 ;;
 esac
 
 cache=$root/corpora/cache/sprint7

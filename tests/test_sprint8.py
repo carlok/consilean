@@ -7,7 +7,7 @@ import pytest
 
 from consilean.anonhash import lean
 from consilean.anonhash.score import GoldEntry, load_table
-from consilean.anonhash.sprint8 import RECIPE, RECIPES, summarize, unordered
+from consilean.anonhash.sprint8 import RECIPE, RECIPES, recipe_text, summarize, unordered
 from tests.test_anonhash import FIXTURE, ROOT, container, own_rows, rename
 
 FIXTURES = ROOT / "tests" / "fixtures"
@@ -27,7 +27,7 @@ def test_renaming_keeps_every_hash_with_a_recipe(source, tmp_path) -> None:
         seen = []
         for module in ("Plain", "Coded"):
             out = tmp_path / f"{module}.tsv"
-            lean.hash_modules(ROOT, [module], out, recipe=recipe, extra=(tmp_path / "lib",))
+            lean.hash_modules(ROOT, [module], out, recipe=recipe_text(recipe), extra=(tmp_path / "lib",))
             table = load_table(out)
             seen.append(sorted((table.hash[r], table.kind[r], table.size[r], table.auxiliary[r]) for r in own_rows(table, module)))
         assert len(seen[0]) > 50

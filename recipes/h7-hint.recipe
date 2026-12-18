@@ -1,0 +1,4 @@
+# H7 with one hint from a person in place of the general rule.
+unfold instances
+erase hints
+order Pow params 2 1 args 2 1

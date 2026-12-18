@@ -3,18 +3,24 @@ import Lean
 /-!
 # Anonymous content hash
 
-    anonymous-hash [--recipe U,P,E] <out.tsv> <module> [<module> ...]
-    anonymous-hash [--recipe U,P,E] --check <names.txt> <out.tsv> <module> [<module> ...]
+    anonymous-hash [--recipe <file>] [--statements] <out.tsv> <module> [<module> ...]
+    anonymous-hash [--recipe <file>] --check <names.txt> <out.tsv> <module> [<module> ...]
 
 Imports the modules, hashes every constant of the environment over its elaborated
 terms, and writes one TSV row per constant. The definition is the H5 amendment in
 `docs/PREREGISTRATION.md`. No constant, namespace, field, or binder name enters a
 hash. Lean core only, so it compiles without Mathlib.
 
-With a recipe, terms are rewritten by the rules of the H6 amendments before they are
+With a recipe, terms are rewritten by the rules of the H6 and H7 amendments before they are
 hashed. Without one, the hash is that of H5. Constants over the step limit are listed in
-`<out.tsv>.over`. `--check` hashes nothing: it asks the kernel whether the rewritten terms
-of the listed constants are definitionally equal to the originals.
+`<out.tsv>.over`. With a rule that reorders, `<out.tsv>.orders` lists the operation classes
+with their order, and `<out.tsv>.recursors` the constants that use a recursor of a
+reordered class. `--statements` writes `<out.tsv>.statements`: for every theorem, a hash
+of its rewritten statement in which constants count by name.
+
+`--check` writes no hash. It asks the kernel whether the rewritten terms of the listed
+constants are definitionally equal to the originals, and whether undoing the reordering
+gives the rewritten terms back.
 
 Columns: name, module, kind, projection (0/1), auxiliary (0/1), size, hash, deps.
 `deps` are 0-based row numbers of the constants in the hashed terms.
@@ -132,6 +138,8 @@ structure Scope where
   /-- Position in the block being hashed. Empty outside a block. -/
   inBlock : List Name
   known : Std.HashMap Name R
+  /-- Constants count by name. Used to compare terms, never for the hash of a constant. -/
+  byName : Bool := false
 
 def H.lt (x y : H) : Bool := x.a < y.a || (x.a == y.a && x.b < y.b)
 
@@ -155,6 +163,7 @@ partial def hashLevel (ps : List Name) : Level → H
   | .mvar _ => panic! "universe metavariable in a compiled term"
 
 def hashConst (s : Scope) (n : Name) : H :=
+  if s.byName then ((start Tag.const).word n.hash).done else
   match s.inBlock.idxOf? n with
   | some i => ((start Tag.inBlock).word i.toUInt64).done
   | none => match s.known[n]? with
@@ -238,6 +247,13 @@ A recipe is a list of rules, applied to every term before it is hashed. The rule
 in the H6 amendments. None of them names a declaration, except `optParam` and
 `autoParam`. Names are used to look things up, never to compare or to order. -/
 
+/-- `order NAME params … args …`: for each new position, the old one, from 1. -/
+structure Hint where
+  cls : Name
+  params : List Nat
+  args : List Nat
+  deriving BEq
+
 structure Recipe where
   /-- `U`: a class projection of an instance that unfolds to a constructor becomes the field. -/
   unfold : Bool := false
@@ -245,17 +261,43 @@ structure Recipe where
   path : Bool := false
   /-- `E`: `optParam α v` and `autoParam α t` become `α`. -/
   erase : Bool := false
+  /-- Definitions that the recipe unfolds by name. -/
+  named : List Name := []
+  /-- `O`: every operation class gets the order with the smallest hash. -/
+  order : Bool := false
+  hints : List Hint := []
 
-def Recipe.isEmpty (r : Recipe) : Bool := !(r.unfold || r.path || r.erase)
+def Recipe.isEmpty (r : Recipe) : Bool :=
+  !(r.unfold || r.path || r.erase || r.order) && r.named.isEmpty && r.hints.isEmpty
 
-def Recipe.parse (s : String) : Except String Recipe := do
+def Recipe.reorders (r : Recipe) : Bool := r.order || !r.hints.isEmpty
+
+def Recipe.line (r : Recipe) (words : List String) : Except String Recipe := do
+  match words with
+  | [] => return r
+  | ["unfold", "instances"] => return { r with unfold := true }
+  | ["prefer", "parent", "paths"] => return { r with path := true }
+  | ["erase", "hints"] => return { r with erase := true }
+  | ["order", "operations"] => return { r with order := true }
+  | ["unfold", name] => return { r with named := if r.named.contains name.toName then r.named else r.named ++ [name.toName] }
+  | "order" :: name :: "params" :: rest =>
+    let some split := rest.idxOf? "args" | throw "`order` needs `params` and `args`"
+    let numbers (words : List String) : Except String (List Nat) := words.mapM fun w =>
+      match w.toNat? with
+      | some n => pure n
+      | none => throw s!"{w} is not a position"
+    let hint : Hint := ⟨name.toName, ← numbers (rest.take split), ← numbers (rest.drop (split + 1))⟩
+    if r.hints.contains hint then return r
+    if r.hints.any (·.cls == hint.cls) then throw s!"two orders for {name}"
+    return { r with hints := r.hints ++ [hint] }
+  | _ => throw s!"unknown rule: {" ".intercalate words}"
+
+/-- One rule per line. `#` starts a comment. -/
+def Recipe.parse (text : String) : Except String Recipe := do
   let mut r : Recipe := {}
-  for word in (s.splitOn ",").filter (· != "") do
-    match word with
-    | "U" => r := { r with unfold := true }
-    | "P" => r := { r with path := true }
-    | "E" => r := { r with erase := true }
-    | _ => throw s!"unknown rule {word}"
+  for line in text.splitOn "\n" do
+    let code := (line.splitOn "#").headD ""
+    r ← r.line ((code.split Char.isWhitespace).toList.map (·.toString) |>.filter (· != ""))
   return r
 
 /-- Unfolding steps one constant may take. -/
@@ -264,6 +306,8 @@ def stepLimit : Nat := 100000
 structure Ctx where
   env : Environment
   recipe : Recipe
+  /-- Also hash the statement of every theorem with constants by name. -/
+  statements : Bool := false
 
 /-- A position in the class hierarchy: a class, its universes and arguments, and the instance. -/
 structure Node where
@@ -421,13 +465,25 @@ def Route.better (x y : Route) : Bool :=
   if x.links.size != y.links.size then x.links.size < y.links.size
   else (x.positions.zip y.positions).findSome? (fun (i, j) => if i == j then none else some (i < j)) |>.getD false
 
+/-- The value of a definition that the recipe unfolds by name. -/
+def named? (ctx : Ctx) (n : Name) (us : List Level) : Option Expr :=
+  if !ctx.recipe.named.contains n then none
+  else match ctx.env.find? n with
+    | some (.defnInfo v) => some (v.value.instantiateLevelParams v.levelParams us)
+    | _ => none
+
 mutual
 
 /-- Rewrites every subterm until no rule applies. -/
 partial def rewrite (e : Expr) : RM Expr := do
   match e with
   | .mdata _ b => rewrite b
-  | .bvar _ | .sort _ | .lit _ | .fvar _ | .mvar _ | .const .. => return e
+  | .bvar _ | .sort _ | .lit _ | .fvar _ | .mvar _ => return e
+  | .const n us =>
+    let some value := named? (← read) n us | return e
+    if ← over then return e
+    tick
+    rewrite value
   | _ =>
     if ← over then return e
     if let some r := (← get).done[ExprStructEq.mk e]? then return r
@@ -443,10 +499,13 @@ partial def rewrite (e : Expr) : RM Expr := do
 
 /-- Rules `U` and `E` at the root. -/
 partial def atRoot (e : Expr) : RM (Option Expr) := do
-  let { env, recipe } ← read
+  let { env, recipe, .. } ← read
   let args := e.getAppArgs
   match e.getAppFn with
-  | .const n _ =>
+  | .const n us =>
+    if let some value := named? (← read) n us then
+      tick
+      return some (value.beta args)
     if recipe.erase && (n == ``optParam || n == ``autoParam) && args.size ≥ 2 then
       return some (mkAppN args[0]! (args.extract 2 args.size))
     if !recipe.unfold then return none
@@ -480,7 +539,7 @@ partial def inside (e : Expr) : RM Expr := do
 
 /-- Rule `P`. The chain with the same ends that is preferred, if it is another one. -/
 partial def preferred (e : Expr) : RM (Option Expr) := do
-  let { env, recipe } ← read
+  let { env, recipe, .. } ← read
   if !recipe.path then return none
   let mut links : List Name := []
   let mut x := e
@@ -587,6 +646,347 @@ def rewriteTerms (ctx : Ctx) (keep : RState) (es : List Expr) : Option (List Exp
   let (out, s) := (es.mapM rewrite).run ctx |>.run { chains := keep.chains, routes := keep.routes }
   (if s.steps > stepLimit then none else some out, { chains := s.chains, routes := s.routes })
 
+/-! ## Rule O of H7: one order for the parameters and arguments of an operation class
+
+It runs after the rules above. The order of a class is chosen by the hashes of its
+reorderings, or given by a hint. No name is read. -/
+
+/-- A class with no parent and one field, which is not a proof. The terms are those
+after the definitional rules. -/
+structure Operation where
+  cls : Name
+  ctor : Name
+  field : Name
+  levelParams : List Name
+  numParams : Nat
+  /-- Leading binders of the type of the field, and which of them are explicit. -/
+  numArgs : Nat
+  explicit : Array Nat
+  clsType : Expr
+  ctorType : Expr
+  fieldType : Expr
+  deriving Inhabited
+
+/-- For each new position, the old one, from 0. -/
+structure Order where
+  op : Operation
+  params : Array Nat
+  args : Array Nat
+  levels : Array Nat
+  deriving Inhabited
+
+inductive Part where
+  | cls | ctor | field
+  deriving BEq
+
+abbrev Orders := Std.HashMap Name (Part × Order)
+
+def move {α : Type} [Inhabited α] (p : Array Nat) (xs : Array α) : Array α := p.map (xs[·]!)
+
+def isIdentity (p : Array Nat) : Bool := p == Array.range p.size
+
+def Order.moves (o : Order) : Bool := !(isIdentity o.params && isIdentity o.args && isIdentity o.levels)
+
+def inversePermutation (p : Array Nat) : Array Nat := (Array.range p.size).map fun i => (p.idxOf? i).getD 0
+
+def Order.inverse (o : Order) : Order :=
+  { o with params := inversePermutation o.params, args := inversePermutation o.args, levels := inversePermutation o.levels }
+
+structure Binder where
+  name : Name
+  type : Expr
+  info : BinderInfo
+  var : Expr
+  deriving Inhabited
+
+/-- Opens `n` leading binders of a `∀` or a `fun`. Variables are numbered from `first`. -/
+def openBinders (n first : Nat) (e : Expr) : Option (Array Binder × Expr) := do
+  let mut e := e
+  let mut out : Array Binder := #[]
+  for i in [0:n] do
+    let var := Expr.fvar ⟨.num .anonymous (first + i)⟩
+    match e with
+    | .forallE name type body info | .lam name type body info =>
+      out := out.push ⟨name, type, info, var⟩
+      e := body.instantiate1 var
+    | _ => none
+  return (out, e)
+
+/-- Closes binders again. None when the type of one mentions a later one. -/
+def closeBinders (isPi : Bool) (xs : Array Binder) (body : Expr) : Option Expr :=
+  let closed := xs.foldr (init := body) fun x body =>
+    let body := body.abstract #[x.var]
+    if isPi then .forallE x.name x.type body x.info else .lam x.name x.type body x.info
+  -- A variable left over was used before it was bound.
+  if xs.any fun x => (closed.find? (· == x.var)).isSome then none else some closed
+
+/-- `e` applied to `k` new variables, under binders taken from its type. -/
+def etaExpand (k : Nat) (type e : Expr) : Expr :=
+  go k type
+where
+  go : Nat → Expr → Expr
+    | 0, _ => mkAppN (e.liftLooseBVars 0 k) ((Array.range k).map fun i => .bvar (k - 1 - i))
+    | j + 1, .forallE n t b i => .lam n t (go j b) i
+    | _, _ => panic! "an operation has fewer arguments than its type says"
+
+/-- A function with at least `k` leading `fun`s. Those it has are kept. -/
+def saturate : Nat → Expr → Expr → Expr
+  | 0, _, f => f
+  | k + 1, .forallE _ _ type _, .lam n t b i => .lam n t (saturate k type b) i
+  | k + 1, type, f => etaExpand (k + 1) type f
+
+/-- Puts the leading `fun`s of `f` in another order. `f` may mention variables bound
+outside it, so this works on indices. -/
+def reorderFun (p : Array Nat) (f : Expr) : Expr := Id.run do
+  if isIdentity p then return f
+  let mut old : Array (Name × Expr × BinderInfo) := #[]
+  let mut body := f
+  for _ in p do
+    let .lam n t b i := body | return panic! "an argument of a constructor is not a function"
+    old := old.push (n, t, i)
+    body := b
+  let place := inversePermutation p
+  let mut out := moved place p.size p.size body
+  for k in (List.range p.size).reverse do
+    let (n, t, i) := old[p[k]!]!
+    out := .lam n (moved place p[k]! k t) out i
+  return out
+where
+  /-- A term under the first `j` old binders, moved under the first `k` new ones. -/
+  moved (place : Array Nat) (j k : Nat) (e : Expr) : Expr :=
+    let vars := (Array.range j).map fun q =>
+      let at_ := place[j - 1 - q]!
+      if at_ < k then .bvar (k - 1 - at_)
+      else if e.hasLooseBVar q then panic! "a type mentions a later argument"
+      else .bvar 0
+    (e.liftLooseBVars j k).instantiate vars
+
+unsafe abbrev OM := ReaderT Orders (StateM (Std.HashMap Ptr Expr))
+
+mutual
+
+/-- Every application of an operation class, its constructor, or its field, in the new order. -/
+unsafe def arrange (e : Expr) : OM Expr := do
+  match e with
+  | .bvar _ | .sort _ | .lit _ | .fvar _ | .mvar _ => return e
+  | .mdata _ b => arrange b
+  | _ =>
+    if let some r := (← get)[Ptr.mk e]? then return r
+    let r ← arrangeNode e
+    modify (·.insert ⟨e⟩ r)
+    return r
+
+unsafe def arrangeNode (e : Expr) : OM Expr := do
+  match e.getAppFn with
+  | .const n us =>
+    if let some (part, o) := (← read)[n]? then return ← arrangeHead part o n us e
+  | .proj c _ s =>
+    if let some (_, o) := (← read)[c]? then
+      let args := e.getAppArgs
+      if args.size < o.op.numArgs then panic! s!"a primitive projection of {c} has too few arguments"
+      let args ← args.mapM arrange
+      return mkAppN (e.getAppFn.updateProj! (← arrange s)) (move o.args (args.extract 0 o.op.numArgs) ++ args.extract o.op.numArgs args.size)
+  | _ => pure ()
+  match e with
+  | .app f x => return e.updateApp! (← arrange f) (← arrange x)
+  | .lam _ t b _ => return e.updateLambdaE! (← arrange t) (← arrange b)
+  | .forallE _ t b _ => return e.updateForallE! (← arrange t) (← arrange b)
+  | .letE _ t v b _ => return e.updateLetE! (← arrange t) (← arrange v) (← arrange b)
+  | .proj _ _ s => return e.updateProj! (← arrange s)
+  | _ => return e
+
+unsafe def arrangeHead (part : Part) (o : Order) (n : Name) (us : List Level) (e : Expr) : OM Expr := do
+  let args := e.getAppArgs
+  let params := o.op.numParams
+  let (type, full) := match part with
+    | .cls => (o.op.clsType, params)
+    | .ctor => (o.op.ctorType, params + 1)
+    | .field => (o.op.fieldType, params + 1 + o.op.numArgs)
+  if args.size < full then
+    let mut type := type.instantiateLevelParams o.op.levelParams us
+    for _ in args do type := type.bindingBody!
+    return ← arrange (etaExpand (full - args.size) (type.instantiateRev args) e)
+  let head := Expr.const n (move o.levels us.toArray).toList
+  let rest ← (args.extract full args.size).mapM arrange
+  -- The parameters move the same way in all three.
+  let firsts := move o.params (← (args.extract 0 params).mapM arrange)
+  match part with
+  | .cls => return mkAppN head (firsts ++ rest)
+  | .ctor =>
+    let fieldType := (bodyAfter params (o.op.ctorType.instantiateLevelParams o.op.levelParams us)).bindingDomain!
+    let f := saturate o.op.numArgs (fieldType.instantiateRev (args.extract 0 params)) args[params]!
+    return mkAppN head (firsts.push (reorderFun o.args (← arrange f)) ++ rest)
+  | .field =>
+    let given ← (args.extract (params + 1) full).mapM arrange
+    return mkAppN head (firsts.push (← arrange args[params]!) ++ move o.args given ++ rest)
+where
+  bodyAfter : Nat → Expr → Expr
+    | 0, e => e
+    | k + 1, e => bodyAfter k e.bindingBody!
+
+end
+
+/-- Whether a primitive projection of an operation class has fewer arguments than its field. -/
+unsafe def hasShort (orders : Orders) (e : Expr) : StateM (Std.HashMap Ptr Bool) Bool := do
+  match e with
+  | .bvar _ | .sort _ | .lit _ | .fvar _ | .mvar _ | .const .. => return false
+  | _ =>
+    if let some r := (← get)[Ptr.mk e]? then return r
+    let r ← match e with
+      | .app .. =>
+        let args := e.getAppArgs
+        let f := e.getAppFn
+        let head ← match f with
+          | .proj c _ s => if args.size < needs c then pure true else hasShort orders s
+          | _ => hasShort orders f
+        pure head <||> args.anyM (hasShort orders)
+      | .proj c _ s => if needs c > 0 then pure true else hasShort orders s
+      | .lam _ t b _ | .forallE _ t b _ => hasShort orders t <||> hasShort orders b
+      | .letE _ t v b _ => hasShort orders t <||> hasShort orders v <||> hasShort orders b
+      | .mdata _ b => hasShort orders b
+      | _ => pure false
+    modify (·.insert ⟨e⟩ r)
+    return r
+where
+  needs (c : Name) : Nat := ((orders[c]?).map (·.2.op.numArgs)).getD 0
+
+/-- Eta-expands those projections. The kernel gives the class of the instance, in the
+context `outer` of binders, innermost first. -/
+unsafe def expandShort (env : Environment) (orders : Orders) (outer : List (Name × Expr × BinderInfo)) (e : Expr) :
+    StateM (Std.HashMap Ptr Bool) Expr := do
+  if !(← hasShort orders e) then return e
+  match e with
+  | .app .. | .proj .. =>
+    let args ← e.getAppArgs.mapM (expandShort env orders outer)
+    match e.getAppFn with
+    | .proj c i s =>
+      let s' ← expandShort env orders outer s
+      let some (_, o) := orders[c]? | return mkAppN (.proj c i s') args
+      let e' := mkAppN (.proj c i s') args
+      if args.size ≥ o.op.numArgs then return e'
+      let .const _ us := (classOf s).getAppFn | return panic! s!"no class for a projection of {c}"
+      let mut type := o.op.ctorType.instantiateLevelParams o.op.levelParams us
+      for _ in [0:o.op.numParams] do type := type.bindingBody!
+      type := type.bindingDomain!.instantiateRev (classOf s).getAppArgs
+      for _ in args do type := type.bindingBody!
+      return etaExpand (o.op.numArgs - args.size) (type.instantiateRev args) e'
+    | f => return mkAppN (← expandShort env orders outer f) args
+  | .lam n t b i => return .lam n (← expandShort env orders outer t) (← expandShort env orders ((n, t, i) :: outer) b) i
+  | .forallE n t b i => return .forallE n (← expandShort env orders outer t) (← expandShort env orders ((n, t, i) :: outer) b) i
+  | .letE _ _ v b _ => expandShort env orders outer (b.instantiate1 v)
+  | .mdata _ b => expandShort env orders outer b
+  | _ => return e
+where
+  classOf (s : Expr) : Expr := Id.run do
+    let closed := outer.foldl (fun b (n, t, i) => .lam n t b i) s
+    match Kernel.check env {} closed with
+    | .ok type =>
+      let mut type := type
+      for _ in outer do
+        let .forallE _ _ b _ := type | return panic! "the type of an instance is not under its binders"
+        type := b
+      return type
+    | .error _ => return panic! "the kernel gives no type for an instance"
+
+unsafe def arrangeTerms (env : Environment) (orders : Orders) (es : List Expr) : List Expr :=
+  let es := es.map fun e =>
+    if (e.find? fun | .proj c _ _ => orders.contains c | _ => false).isNone then e
+    else ((expandShort env orders [] e).run {}).1
+  ((es.mapM arrange).run orders |>.run {}).1
+
+/-- The universe parameters of an expression in the order of their first use. Those that
+first appear in one level keep the order of the declaration, since Lean sorts `max` by name. -/
+partial def levelsIn (all : List Name) (e : Expr) (seen : Array Nat) : Array Nat :=
+  match e with
+  | .sort l => level l seen
+  | .const _ us => us.foldl (fun seen l => level l seen) seen
+  | .app f x => levelsIn all x (levelsIn all f seen)
+  | .lam _ t b _ | .forallE _ t b _ => levelsIn all b (levelsIn all t seen)
+  | .letE _ t v b _ => levelsIn all b (levelsIn all v (levelsIn all t seen))
+  | .proj _ _ b | .mdata _ b => levelsIn all b seen
+  | _ => seen
+where
+  level (l : Level) (seen : Array Nat) : Array Nat :=
+    (List.range all.length).foldl (init := seen) fun seen i =>
+      if !seen.contains i && (Level.param all[i]!).occurs l then seen.push i else seen
+
+/-- The type of a class and of its constructor in another order, with the order of its
+universe parameters. None when the result is not well-formed. -/
+def arrangeClass (op : Operation) (clsType ctorType : Expr) (params args : Array Nat) : Option (Expr × Expr × Array Nat) := do
+  let (ps, result) ← openBinders op.numParams 0 clsType
+  let (qs, rest) ← openBinders op.numParams 0 ctorType
+  let .forallE fieldName fieldType _ fieldInfo := rest | none
+  let (xs, value) ← openBinders op.numArgs op.numParams fieldType
+  let ps := move params ps
+  let xs := move args xs
+  let levels := (ps.map (·.type) ++ xs.map (·.type) ++ #[value]).foldl (fun seen e => levelsIn op.levelParams e seen) #[]
+  let levels := levels ++ (Array.range op.levelParams.length).filter (!levels.contains ·)
+  let names := op.levelParams.toArray
+  let target := mkAppN (.const op.cls (levels.map fun i => .param names[i]!).toList) (ps.map (·.var))
+  let field ← closeBinders true xs value
+  return (← closeBinders true ps result, ← closeBinders true (move params qs) (.forallE fieldName field target fieldInfo), levels)
+
+/-- Permutations of `0 … n-1` in lexicographic order. -/
+def permutations (n : Nat) : List (List Nat) :=
+  go n (List.range n)
+where
+  go : Nat → List Nat → List (List Nat)
+    | 0, _ => [[]]
+    | k + 1, xs => xs.flatMap fun x => (go k (xs.erase x)).map (x :: ·)
+
+/-- Moves only the explicit arguments of the field. -/
+def Operation.fullArgs (op : Operation) (order : List Nat) : Array Nat :=
+  (Array.range op.numArgs).map fun i => match op.explicit.idxOf? i with
+    | some k => op.explicit[order[k]!]!
+    | none => i
+
+/-- Orders of the explicit arguments that keep arguments of one type in place relative to each other. -/
+def Operation.argOrders (op : Operation) : List (List Nat) :=
+  let types : Array Expr := Id.run do
+    let some (_, rest) := openBinders op.numParams 0 op.ctorType | return #[]
+    let some (xs, _) := openBinders op.numArgs op.numParams rest.bindingDomain! | return #[]
+    return op.explicit.map (xs[·]!.type)
+  (permutations op.explicit.size).filter fun order =>
+    (List.range order.length).all fun j => (List.range j).all fun i =>
+      order[i]! < order[j]! || types[order[i]!]! != types[order[j]!]!
+
+def readPermutation (n : Nat) (p : List Nat) : Option (List Nat) :=
+  if p.length == n && (List.range n).all (fun i => p.contains (i + 1)) then some (p.map (· - 1)) else none
+
+/-! ## Comparing terms by name -/
+
+/-- Eta-reduces every `fun`. Only used to compare. -/
+unsafe def etaReduce (e : Expr) : StateM (Std.HashMap Ptr Expr) Expr := do
+  match e with
+  | .bvar _ | .sort _ | .lit _ | .fvar _ | .mvar _ | .const .. => return e
+  | .mdata _ b => etaReduce b
+  | _ =>
+    if let some r := (← get)[Ptr.mk e]? then return r
+    let r ← match e with
+      | .app f x => return e.updateApp! (← etaReduce f) (← etaReduce x)
+      | .lam _ t b _ =>
+        let t ← etaReduce t
+        match ← etaReduce b with
+        | b@(.app f (.bvar 0)) => pure (if f.hasLooseBVar 0 then e.updateLambdaE! t b else f.lowerLooseBVars 1 1)
+        | b => pure (e.updateLambdaE! t b)
+      | .forallE _ t b _ => pure (e.updateForallE! (← etaReduce t) (← etaReduce b))
+      | .letE _ t v b _ => pure (e.updateLetE! (← etaReduce t) (← etaReduce v) (← etaReduce b))
+      | .proj _ _ s => pure (e.updateProj! (← etaReduce s))
+      | _ => pure e
+    modify (·.insert ⟨e⟩ r)
+    return r
+
+/-- A hash of terms in which constants count by name. Binder kinds count, binder names do not. -/
+unsafe def namedHash (levelParams : List Name) (es : List Expr) : H :=
+  (hashTerms ⟨levelParams, [], {}, true⟩ Tag.thm es).h
+
+/-- Whether the reordered terms give the terms back, up to eta, when the order is undone. -/
+unsafe def undoes (env : Environment) (orders : Orders) (levelParams : List Name) (before after : List Expr) : String :=
+  let reduced (es : List Expr) := namedHash levelParams ((es.mapM etaReduce).run {}).1
+  if namedHash levelParams before == namedHash levelParams after then "unchanged"
+  else if reduced before == reduced (arrangeTerms env (orders.map fun _ (part, o) => (part, o.inverse)) after) then "restored"
+  else "different"
+
 /-! ## Constants -/
 
 /-- What a constant is hashed as. -/
@@ -667,15 +1067,20 @@ structure State where
   rewriting : RState := {}
   /-- Constants over the step limit, hashed on their original terms. -/
   over : Std.HashSet Name := {}
+  /-- The chosen orders, under the names of the class, its constructor, and its field. -/
+  orders : Orders := {}
+  /-- For every theorem, its statement with constants by name. -/
+  statements : Std.HashMap Name H := {}
 
-/-- The terms that are hashed for a constant: after the recipe, if there is one. -/
+/-- The terms of a constant after the definitional rules, if there are any. -/
 def termsOf (ctx : Ctx) (n : Name) : StateT State IO (List Expr) := do
   let some ci := ctx.env.find? n | throw <| IO.userError s!"{n} is not in the environment"
   let es ← originalTerms ctx.env ci
   if ctx.recipe.isEmpty then return es
   if let some es := (← get).waiting[n]? then return es
   let (out, rewriting) := rewriteTerms ctx (← get).rewriting es
-  let result := out.getD es
+  -- Rule O reads the head of an application, so annotations go even when the budget is spent.
+  let result := out.getD <| if ctx.recipe.reorders then ((rewriteTerms { ctx with recipe := {} } {} es).1.getD es) else es
   modify fun s => { s with
     rewriting
     waiting := s.waiting.insert n result
@@ -690,6 +1095,64 @@ def usedIn (ctx : Ctx) (n : Name) : StateT State IO (Array Name) := do
   let used := usedConstants (← termsOf ctx n)
   modify fun s => { s with used := s.used.insert n used }
   return used
+
+/-- The operation class with this name, if it is one. -/
+def operation? (ctx : Ctx) (cls : Name) : StateT State IO (Option Operation) := do
+  let env := ctx.env
+  let some (.inductInfo v) := env.find? cls | return none
+  let some info := getStructureInfo? env cls | return none
+  let ([ctor], #[fieldName]) := (v.ctors, info.fieldNames) | return none
+  if v.all != [cls] || v.numIndices != 0 || v.numParams > 4 || !info.parentInfo.isEmpty || !isClassStructure env cls then return none
+  let some field := info.fieldInfo.findSome? fun f => if f.fieldName == fieldName then some f.projFn else none | return none
+  let [clsType, ctorType] ← termsOf ctx cls | return none
+  let mut inner := ctorType
+  for _ in [0:v.numParams] do
+    let .forallE _ _ b _ := inner | return none
+    inner := b
+  let .forallE _ type result _ := inner | return none
+  if type.getUsedConstants.contains cls then return none
+  let mut explicit := #[]
+  let mut numArgs := 0
+  let mut rest := type
+  while true do
+    let .forallE _ _ b i := rest | break
+    if i.isExplicit then explicit := explicit.push numArgs
+    numArgs := numArgs + 1
+    rest := b
+  if explicit.size > 4 then return none
+  let under (f : Expr) : Expr := go v.numParams ctorType f
+  -- The kernel gives the sort of the field's type under the parameters. Zero means a proof.
+  match Kernel.check env {} (under type) with
+  | .ok (.sort l) => if l.normalize.isZero then return none
+  | _ => return none
+  let self := result.lowerLooseBVars 1 1
+  let fieldType := under (.forallE fieldName self (type.liftLooseBVars 0 1) .instImplicit)
+  return some { cls, ctor, field, levelParams := v.levelParams, numParams := v.numParams, numArgs, explicit, clsType, ctorType, fieldType }
+where
+  go : Nat → Expr → Expr → Expr
+    | k + 1, .forallE n t b i, f => .forallE n t (go k b f) i
+    | _, _, f => f
+
+/-- Every hint must name an operation class and give two permutations that leave it
+well-formed, and every named definition must exist. Runs before anything is hashed. -/
+def validate (ctx : Ctx) : StateT State IO Unit := do
+  for n in ctx.recipe.named do
+    match ctx.env.find? n with
+    | some (.defnInfo _) => pure ()
+    | some _ => throw <| IO.userError s!"{n} is not a definition"
+    | none => throw <| IO.userError s!"unknown declaration {n}"
+  for hint in ctx.recipe.hints do
+    if !ctx.env.contains hint.cls then throw <| IO.userError s!"unknown declaration {hint.cls}"
+    let some op ← operation? ctx hint.cls | throw <| IO.userError s!"{hint.cls} is not an operation class"
+    let some params := readPermutation op.numParams hint.params
+      | throw <| IO.userError s!"`params` of {hint.cls} is not a permutation of 1 to {op.numParams}"
+    let some args := readPermutation op.explicit.size hint.args
+      | throw <| IO.userError s!"`args` of {hint.cls} is not a permutation of 1 to {op.explicit.size}"
+    if (arrangeClass op op.clsType op.ctorType params.toArray (op.fullArgs args)).isNone then
+      throw <| IO.userError s!"the order of {hint.cls} puts an argument before one that its type mentions"
+
+def Order.entries (o : Order) : List (Name × Part × Order) :=
+  [(o.op.cls, .cls, o), (o.op.ctor, .ctor, o), (o.op.field, .field, o)]
 
 def forget (names : List Name) : StateT State IO Unit :=
   modify fun s => { s with waiting := names.foldl (·.erase ·) s.waiting }
@@ -707,10 +1170,49 @@ def needs (ctx : Ctx) (n : Name) (role : Role) : StateT State IO (Array Name) :=
   | .unsafeGroup group _ =>
     return (← group.toArray.flatMapM (usedIn ctx)).filter (!group.contains ·)
 
+/-- The terms that are hashed for a constant. The classes they mention already have an order. -/
+unsafe def finalTerms (ctx : Ctx) (n : Name) : StateT State IO (List Expr) := do
+  let es ← termsOf ctx n
+  if !ctx.recipe.reorders then return es
+  let es := arrangeTerms ctx.env (← get).orders es
+  modify fun s => { s with used := s.used.insert n (usedConstants es) }
+  return es
+
+/-- Chooses the order of an operation class, and returns the terms and universe parameters
+to hash it with. Its dependencies are hashed. -/
+unsafe def chooseOrder (ctx : Ctx) (op : Operation) : StateT State IO (List Expr × List Name) := do
+  let [clsType, ctorType] ← finalTerms ctx op.cls | throw <| IO.userError s!"{op.cls} has no constructor"
+  let known := (← get).known
+  let hint := ctx.recipe.hints.find? (·.cls == op.cls)
+  let choices ← match hint with
+    | some h =>
+      let some params := readPermutation op.numParams h.params | throw <| IO.userError s!"bad hint for {op.cls}"
+      let some args := readPermutation op.explicit.size h.args | throw <| IO.userError s!"bad hint for {op.cls}"
+      pure [(params, args)]
+    | none => pure <| (permutations op.numParams).flatMap fun p => op.argOrders.map fun a => (p, a)
+  let mut best : Option (H × Order × Expr × Expr × List Name) := none
+  for (p, a) in choices do
+    let (params, args) := (p.toArray, op.fullArgs a)
+    let some (type, ctor, levels) := arrangeClass op clsType ctorType params args | continue
+    let names := (move levels op.levelParams.toArray).toList
+    let h := (hashTerms { levelParams := names, inBlock := [op.cls], known } Tag.roleType [type, ctor]).h
+    if best.all fun (g, _) => H.lt h g then best := some (h, { op, params, args, levels }, type, ctor, names)
+  let some (_, o, type, ctor, names) := best | throw <| IO.userError s!"{op.cls} has no well-formed order"
+  modify fun s => { s with orders := o.entries.foldl (fun m (n, x) => m.insert n x) s.orders }
+  return ([type, ctor], names)
+
+/-- Whether the recipe gives this class an order. -/
+def ordered? (ctx : Ctx) (cls : Name) : StateT State IO (Option Operation) := do
+  if ctx.recipe.order || ctx.recipe.hints.any (·.cls == cls) then operation? ctx cls else return none
+
 unsafe def compute (ctx : Ctx) (n : Name) (ci : ConstantInfo) (role : Role) : StateT State IO Unit := do
   let env := ctx.env
+  if ctx.statements then
+    if let .thmInfo v := ci then
+      let h := namedHash v.levelParams (← termsOf ctx n)
+      modify fun s => { s with statements := s.statements.insert n h }
   let known := (← get).known
-  let scope (names : List Name) : Scope := ⟨levelParamsOf env n, names, known⟩
+  let scope (names : List Name) : Scope := { levelParams := levelParamsOf env n, inBlock := names, known }
   match role with
   | .single =>
     let tag := match ci with
@@ -719,7 +1221,7 @@ unsafe def compute (ctx : Ctx) (n : Name) (ci : ConstantInfo) (role : Role) : St
       | .axiomInfo _ => Tag.ax
       | .opaqueInfo _ => Tag.opq
       | _ => Tag.quot
-    let r := hashTerms (scope []) tag (← termsOf ctx n)
+    let r := hashTerms (scope []) tag (← finalTerms ctx n)
     modify fun s => { s with known := s.known.insert n r }
     forget [n]
   | .indType block _ =>
@@ -727,7 +1229,10 @@ unsafe def compute (ctx : Ctx) (n : Name) (ci : ConstantInfo) (role : Role) : St
     let mut sizes : List Nat := []
     for m in block do
       let some (.inductInfo v) := env.find? m | throw <| IO.userError s!"{m} is not an inductive type"
-      let r := hashTerms (scope block) Tag.roleType (← termsOf ctx m)
+      let (es, levels) ← match ← ordered? ctx m with
+        | some op => chooseOrder ctx op
+        | none => pure (← finalTerms ctx m, levelParamsOf env n)
+      let r := hashTerms { scope block with levelParams := levels } Tag.roleType es
       h := (h.word v.numParams.toUInt64).add r.h
       sizes := sizes ++ [r.size]
     let whole := h.done
@@ -745,7 +1250,7 @@ unsafe def compute (ctx : Ctx) (n : Name) (ci : ConstantInfo) (role : Role) : St
     let mut h := start Tag.unsafeBlock
     let mut sizes : List Nat := []
     for m in group do
-      let r := hashTerms ⟨levelParamsOf env m, group, known⟩ Tag.defn (← termsOf ctx m)
+      let r := hashTerms { levelParams := levelParamsOf env m, inBlock := group, known } Tag.defn (← finalTerms ctx m)
       h := h.add r.h
       sizes := sizes ++ [r.size]
     let whole := h.done
@@ -885,11 +1390,16 @@ unsafe def load (modules : List String) : IO (Environment × Array Name) := do
   let names := env.constants.fold (init := #[]) fun acc n _ => acc.push (n.toString, n)
   return (env, (names.qsort fun x y => x.1 < y.1).map (·.2))
 
-unsafe def run (recipe : Recipe) (out : System.FilePath) (modules : List String) : IO Unit := do
+/-- The classes in `orders`, by name. -/
+def orderRows (orders : Orders) : Array Order :=
+  let found := orders.fold (init := #[]) fun acc _ (part, o) => if part == .cls then acc.push o else acc
+  found.qsort fun x y => x.op.cls.toString < y.op.cls.toString
+
+unsafe def run (recipe : Recipe) (statements : Bool) (out : System.FilePath) (modules : List String) : IO Unit := do
   let (env, names) ← load modules
-  let ctx : Ctx := { env, recipe }
+  let ctx : Ctx := { env, recipe, statements }
   IO.eprintln s!"constants {names.size}"
-  let (_, s) ← (hashAll ctx names).run {}
+  let (_, s) ← (do validate ctx; hashAll ctx names : StateT State IO Unit).run {}
   IO.eprintln s!"hashed {s.known.size}"
   let row : Std.HashMap Name Nat := Id.run do
     let mut m : Std.HashMap Name Nat := Std.HashMap.emptyWithCapacity names.size
@@ -906,6 +1416,9 @@ unsafe def run (recipe : Recipe) (out : System.FilePath) (modules : List String)
         | _ => false
       let proj := (env.getProjectionFnInfo? n).isSome
       let ((used, size), s') ← (do
+        -- A part is hashed through its block, so its own terms are put in order here. The
+        -- parts of an operation class itself stay: their declarations are the order.
+        if (proj || isPart) && !(isOperationPart (← get).orders ci n) then discard <| finalTerms ctx n
         let used ← usedIn ctx n
         let size ← if proj || isPart then return (used, sizeOfTerms (← termsOf ctx n)) else pure r.size
         return (used, size) : StateT State IO _).run s
@@ -918,8 +1431,26 @@ unsafe def run (recipe : Recipe) (out : System.FilePath) (modules : List String)
       let flag (b : Bool) := if b then "1" else "0"
       handle.putStrLn <| "\t".intercalate [n.toString, moduleOf env n, kindOf env n ci, flag proj,
         flag (isPart || isAutoDecl env n), toString size, r.h.hex, ",".intercalate (deps.toList.map toString)]
-    let over := names.filter s.over.contains
-    IO.FS.writeFile (out.toString ++ ".over") (over.foldl (fun t n => t ++ n.toString ++ "\n") "")
+    let lines (xs : Array String) := xs.foldl (fun t x => t ++ x ++ "\n") ""
+    IO.FS.writeFile (out.toString ++ ".over") (lines ((names.filter s.over.contains).map (·.toString)))
+    if recipe.reorders then
+      let list (p : Array Nat) := ",".intercalate (p.toList.map fun i => toString (i + 1))
+      IO.FS.writeFile (out.toString ++ ".orders") <| lines <| #["name\tmoved\tparams\targs\tuniverses"] ++
+        (orderRows s.orders).map fun o => "\t".intercalate
+          [o.op.cls.toString, if o.moves then "1" else "0", list o.params, list o.args, list o.levels]
+      let moved (n : Name) := match env.find? n with
+        | some (.recInfo v) => v.all.any fun c => (s.orders[c]?).any (·.2.moves)
+        | _ => false
+      let users := names.filter fun n => !(env.find? n matches some (.recInfo _)) && ((s.used[n]?).getD #[]).any moved
+      IO.FS.writeFile (out.toString ++ ".recursors") (lines (users.map (·.toString)))
+    if statements then
+      IO.FS.writeFile (out.toString ++ ".statements") <| lines <| names.filterMap fun n =>
+        (s.statements[n]?).map fun h => s!"{n}\t{h.hex}"
+where
+  isOperationPart (orders : Orders) (ci : ConstantInfo) (n : Name) : Bool :=
+    orders.contains n || match ci with
+      | .recInfo v => v.all.any orders.contains
+      | _ => false
 
 /-! ## The kernel check of the rules -/
 
@@ -960,6 +1491,17 @@ unsafe def check (recipe : Recipe) (list out : System.FilePath) (modules : List 
   let todo := names.filter fun n => wanted.contains n.toString
   if todo.size != wanted.size then throw <| IO.userError s!"{wanted.size} names, {todo.size} found"
   let mut s : State := {}
+  if recipe.reorders then
+    -- An order needs the hashes below its class, and nothing else.
+    let classes ← names.filterM fun n => return isClassStructure env n
+    let ((), s') ← (do
+      validate ctx
+      let mut ops := #[]
+      for n in classes do
+        if (← ordered? ctx n).isSome then ops := ops.push n
+      hashAll ctx ops : StateT State IO Unit).run s
+    s := s'
+  let orders := s.orders
   let mut running : Array (Name × Nat × Task (Except IO.Error String)) := #[]
   let mut lines : Array String := #[]
   let mut next := 0
@@ -972,7 +1514,8 @@ unsafe def check (recipe : Recipe) (list out : System.FilePath) (modules : List 
           | .ok v => v
           | .error e => s!"error: {e}"
         lines := lines.push s!"{n}\t{verdict}"
-      else if now - began > 1000 * checkSeconds then lines := lines.push s!"{n}\tundecided"
+      else if now - began > 1000 * checkSeconds then
+        lines := lines.push (s!"{n}\tundecided" ++ if recipe.reorders then "\tundecided" else "")
       else still := still.push (n, began, task)
     running := still
     if next < todo.size && running.size < 4 then
@@ -984,31 +1527,40 @@ unsafe def check (recipe : Recipe) (list out : System.FilePath) (modules : List 
       s := s'
       let task ← IO.asTask (prio := .dedicated) do
         let verdict := checkTerms env (before.zip after)
+        let verdict := if !recipe.reorders then verdict
+          else if isPartOf orders n then verdict ++ "\tdeclares an order"
+          else verdict ++ "\t" ++ undoes env orders ci.levelParams after (arrangeTerms env orders after)
         -- Forces the verdict on this thread.
         if verdict.isEmpty then throw <| IO.userError "no verdict"
         return verdict
       running := running.push (n, ← IO.monoMsNow, task)
     else IO.sleep 2
-  IO.FS.writeFile out ("\n".intercalate ("name\tverdict" :: lines.toList) ++ "\n")
+  let header := if recipe.reorders then "name\tverdict\torder" else "name\tverdict"
+  IO.FS.writeFile out ("\n".intercalate (header :: lines.toList) ++ "\n")
   (← IO.getStderr).flush
   IO.Process.exit 0
+where
+  isPartOf (orders : Orders) (n : Name) : Bool := orders.contains n
 
 end Consilean.AnonymousHash
 
 open Consilean.AnonymousHash in
 unsafe def main (args : List String) : IO UInt32 := do
   let (recipe, args) ← match args with
-    | "--recipe" :: r :: rest => match Recipe.parse r with
+    | "--recipe" :: file :: rest => match Recipe.parse (← IO.FS.readFile file) with
       | .ok recipe => pure (recipe, rest)
-      | .error e => throw <| IO.userError e
+      | .error e => throw <| IO.userError s!"{file}: {e}"
     | _ => pure ({}, args)
+  let (statements, args) := match args with
+    | "--statements" :: rest => (true, rest)
+    | _ => (false, args)
   match args with
   | "--check" :: list :: out :: m :: ms =>
     check recipe list out (m :: ms)
     return 0
   | out :: m :: ms =>
-    run recipe out (m :: ms)
+    run recipe statements out (m :: ms)
     return 0
   | _ =>
-    IO.eprintln "usage: anonymous-hash [--recipe U,P,E] [--check <names.txt>] <out.tsv> <module> [<module> ...]"
+    IO.eprintln "usage: anonymous-hash [--recipe <file>] [--statements | --check <names.txt>] <out.tsv> <module> [<module> ...]"
     return 2

@@ -26,7 +26,7 @@ SMOKE_PAIRS = (
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("smoke", "measure", "ceiling", "gates8", "measure8"))
+    parser.add_argument("command", choices=("smoke", "measure", "ceiling", "gates8", "measure8", "gates9", "measure9"))
     args = parser.parse_args()
     if not lean.in_container():
         raise SystemExit("run this through container/sprint7.sh")
@@ -40,6 +40,10 @@ def main() -> None:
         from consilean.anonhash import sprint8
 
         sprint8.write(args.command, spec)
+    elif args.command in ("gates9", "measure9"):
+        from consilean.anonhash import sprint9
+
+        sprint9.write(args.command, spec)
     else:
         measure(spec)
 

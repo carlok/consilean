@@ -88,21 +88,39 @@ def build_hasher(root: Path) -> Path:
     return binary
 
 
-def hash_modules(root: Path, modules: list[str], out: Path, *, recipe: str = "", extra: tuple[Path, ...] = ()) -> Step:
-    """One row per constant. Constants over the step limit of a recipe are listed in `<out>.over`."""
-    return _hasher(root, "anonymous-hash", ["--recipe", recipe, str(out), *modules], extra)
+def hash_modules(
+    root: Path, modules: list[str], out: Path, *, recipe: str = "", statements: bool = False, extra: tuple[Path, ...] = ()
+) -> Step:
+    """One row per constant. `recipe` is the text of a recipe file.
+
+    Constants over the step limit of a recipe are listed in `<out>.over`. A recipe that reorders
+    also writes `<out>.orders` and `<out>.recursors`, and `statements` writes `<out>.statements`.
+    """
+    options = ["--statements"] if statements else []
+    return _hasher(root, "anonymous-hash", recipe, [*options, str(out), *modules], extra)
 
 
 def check_rules(root: Path, modules: list[str], names: Path, out: Path, *, recipe: str, extra: tuple[Path, ...] = ()) -> Step:
     """Ask the kernel whether the rewritten terms of the listed constants equal the originals."""
-    return _hasher(root, "check-rules", ["--recipe", recipe, "--check", str(names), str(out), *modules], extra)
+    return _hasher(root, "check-rules", recipe, ["--check", str(names), str(out), *modules], extra)
 
 
-def _hasher(root: Path, name: str, arguments: list[str], extra: tuple[Path, ...]) -> Step:
+def _hasher(root: Path, name: str, recipe: str, arguments: list[str], extra: tuple[Path, ...]) -> Step:
     binary = build_hasher(root)
+    digest = hashlib.sha256(recipe.encode()).hexdigest()[:16]
+    path = cache_dir() / f"{digest}.recipe"
+    path.write_text(recipe, encoding="utf-8")
     # By default a Lean panic prints and goes on with a default value. Here it stops the run.
     env = {"LEAN_PATH": lean_path(*extra), "LEAN_ABORT_ON_PANIC": "1"}
-    return run(name, [str(binary), *arguments], env=env)
+    return run(name, [str(binary), "--recipe", str(path), *arguments], env=env)
+
+
+def script(root: Path, name: str, out: Path, *, names: Path | None = None) -> Step:
+    """Run `lean/<name>.lean` over Mathlib. It writes to `out`."""
+    env = {"LEAN_PATH": lean_path(), "CONSILEAN_OUT": str(out)}
+    if names is not None:
+        env["CONSILEAN_NAMES"] = str(names)
+    return run(name, ["lean", str(root / "lean" / f"{name}.lean")], env=env)
 
 
 def gold_key(root: Path, out: Path, *, source: str = "ToAdditiveKey") -> Step:

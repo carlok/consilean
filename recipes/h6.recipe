@@ -1,0 +1,4 @@
+# The recipe of H6.
+unfold instances
+prefer parent paths
+erase hints

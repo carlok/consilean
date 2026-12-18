@@ -21,6 +21,7 @@ from consilean.ingest.corpus import repo_root
 RULES = ("U", "P", "E")
 RECIPE = "U,P,E"
 RECIPES = [",".join(rules) for size in range(len(RULES) + 1) for rules in combinations(RULES, size)]
+LINES = {"U": "unfold instances", "P": "prefer parent paths", "E": "erase hints"}
 SAMPLE = 10_000
 RECALL = 0.70
 CHANCE = 0.005
@@ -28,6 +29,11 @@ MUST_COLLIDE = (("Monoid", "AddMonoid", True), ("MulOneClass", "AddZeroClass", T
 MUST_DIFFER = ("sub", "op", "unit", "nat", "le")
 # The kernel rejects the rewriting. Anything else that is not a pass is undecided.
 REJECTED = ("not equal", "ill-typed")
+
+
+def recipe_text(letters: str) -> str:
+    """The recipe file for a list of H6 rules."""
+    return "".join(LINES[letter] + "\n" for letter in letters.split(",") if letter)
 
 
 def verdicts(path: Path) -> dict[str, str]:
@@ -57,7 +63,7 @@ def check(names: list[str], label: str, modules: list[str]) -> dict:
     cache = lean.cache_dir()
     listed, out = cache / f"check-{label}.txt", cache / f"check-{label}.tsv"
     listed.write_text("\n".join(names) + "\n", encoding="utf-8")
-    lean.check_rules(repo_root(), modules, listed, out, recipe=RECIPE)
+    lean.check_rules(repo_root(), modules, listed, out, recipe=recipe_text(RECIPE))
     found = verdicts(out)
     if set(found) != set(names):
         raise RuntimeError("the kernel check did not answer for every name")
@@ -74,7 +80,7 @@ def gates(namespace: str) -> dict:
     empty.unlink()
 
     smoke = cache / "h6-smoke.tsv"
-    lean.hash_modules(root, [SMOKE_MODULE], smoke, recipe=RECIPE)
+    lean.hash_modules(root, [SMOKE_MODULE], smoke, recipe=recipe_text(RECIPE))
     table = load_table(smoke)
     pairs = [
         {"left": a, "right": b, "expected": expected, "collide": table.hash[table.index[a]] == table.hash[table.index[b]]}
@@ -84,7 +90,7 @@ def gates(namespace: str) -> dict:
     source = root / "tests" / "fixtures" / "sprint8" / "Rules.lean"
     lean.compile_module(source, "Rules", cache / "lib")
     rules = cache / "h6-rules.tsv"
-    lean.hash_modules(root, ["Rules"], rules, recipe=RECIPE, extra=(cache / "lib",))
+    lean.hash_modules(root, ["Rules"], rules, recipe=recipe_text(RECIPE), extra=(cache / "lib",))
     table = load_table(rules)
     for stem in MUST_DIFFER:
         a, b = f"Differ.{stem}₁", f"Differ.{stem}₂"
@@ -127,7 +133,7 @@ def measure(namespace: str) -> dict:
     result: dict = {}
     for recipe in RECIPES:
         out = cache / "h6-recipe.tsv"
-        step = lean.hash_modules(root, [namespace], out, recipe=recipe)
+        step = lean.hash_modules(root, [namespace], out, recipe=recipe_text(recipe))
         steps.append(lean.Step(f"hash, recipe {recipe or 'empty'}", step.seconds, step.peak_bytes))
         over = [line for line in Path(f"{out}.over").read_text(encoding="utf-8").splitlines() if line]
         table = load_table(out)

@@ -319,6 +319,25 @@ Rules backed by a proved equation, such as rewriting with a named theorem. Rules
 
 Score once. The rules, the denominator and the thresholds are not retuned after the tables exist. A miss is written down as the result. No model is called.
 
+## Amendment 2026-12-18 — H7 details of rule O
+
+Written before any gold pair is scored with rule O. The H7 amendment leaves these points open. The recipe, the predictions, the thresholds and the denominator are unchanged.
+
+What was seen during development: the pairs the H7 amendment names, the hash groups of the operation classes of `Mathlib.Algebra.Group.Defs`, and whether a hash of all of Mathlib runs to the end. Those groups include classes that are gold pairs, such as `Inv` and `Neg`. No recall was computed.
+
+- **Arguments of the field.** They are the leading binders of the type of the field, read after the definitional rules and without unfolding. Implicit and instance arguments keep their positions. Only explicit ones move, and only they count towards the limit of four.
+- **Not a proof.** The kernel gives the sort of the field's type. A class it refuses is not an operation class.
+- **Too few arguments.** Every operation class that gets an order has its class, constructor and field eta-expanded to all their arguments, whether or not its order changes. The function given to the constructor is expanded to all the arguments of the field in the same way. Without this, `⟨f⟩` on one side would never meet `⟨fun x n => f n x⟩` on the other.
+- **Primitive projections.** One of an operation class is treated as its field. If it has too few arguments, the kernel gives the type of the instance, and the projection is expanded first.
+- **Universe parameters.** They are numbered by first use in the types of the parameters in the new order, then in the type of the field. Parameters that first appear in the same level keep the order of the declaration, since Lean sorts the arguments of `max` by name.
+- **Own declarations.** The size and dependencies of an operation class's constructor, field and recursor are those of their terms after the definitional rules.
+- **Hints.** A hint gives an order to its own class only, and takes the place of rule O there. A number is an old position, counted from 1, listed in the new order. Two different orders for one class are an error.
+- **Undoing.** The reordered terms go through the inverse order. Both sides are then eta-reduced and compared with constants by name and binder kinds included. The check covers declarations other than the operation classes, their constructors and their fields.
+- **Same statement.** For the restatement count, two statements are equal when a 128-bit hash of them is equal, with constants counted by Lean's 64-bit hash of their names.
+- **Review sheet.** At most six members of a class are shown, with the size of the class.
+
+The undo check found an error during development. The first version captured variables bound outside a constructor's function. Hashing ran without complaint, and the undo check failed. It was fixed before this paragraph, and `tests/fixtures/sprint9/Operations.lean` has the case.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.

@@ -1,0 +1,4 @@
+# The recipe of H7. It names no declaration.
+unfold instances
+erase hints
+order operations
