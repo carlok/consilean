@@ -5,8 +5,8 @@
 #   sh container/sprint13.sh trial <seed> [--strict]
 #                                          hide entries of the older key and learn them back
 #   sh container/sprint13.sh gates         before either test
-#   sh container/sprint13.sh links         test 1, once
-#   sh container/sprint13.sh holes         test 2, once
+#   sh container/sprint13.sh tests         both tests, once, side by side
+#   sh container/sprint13.sh explain       exploratory: why links were missed
 #   sh container/sprint13.sh library       the real run on the newer library
 #   sh container/sprint13.sh tables        write the tables again from recorded results
 #
@@ -61,16 +61,18 @@ case "${1:-}" in
         wait $!
         run 5 15g ro $main gate-finder to_dual
         run 1 4g rw $main gates ;;
-    links)
-        old 8 24g $main links-older
-        run 2 8g ro $main links-score
-        old 8 24g $main twins-older
-        run 8 24g ro $main twins-score ;;
-    holes) run 8 24g ro $main holes; run 1 4g rw $main measure ;;
+    tests)
+        run 5 15g ro $main holes &
+        sleep 5
+        { old 5 15g $main links-older && run 2 8g ro $main links-score &&
+            old 5 15g $main twins-older && run 5 15g ro $main twins-score; } || { wait; exit 1; }
+        wait $!
+        run 1 4g rw $main measure ;;
+    explain) old 2 12g $main explain-older; run 2 12g rw $main explain ;;
     library)
         for key in to_additive to_dual; do run 8 26g ro $main library-links $key; done
         for key in to_additive to_dual; do run 8 26g ro $main library-exact $key; done
         run 1 4g rw $main library ;;
     tables) for part in gates measure library; do run 1 4g rw $main $part; done ;;
-    *) echo "usage: sh container/sprint13.sh planted|trial <seed>|gates|links|holes|library|tables" >&2; exit 2 ;;
+    *) echo "usage: sh container/sprint13.sh planted|trial <seed>|gates|tests|explain|library|tables" >&2; exit 2 ;;
 esac

@@ -2,7 +2,7 @@
 
 Definitions are the H11 amendments in `docs/PREREGISTRATION.md`. From the host:
 `sh container/sprint13.sh trial <seed>` as often as needed, then `gates`,
-then `links` and `holes`, once each, then `library`.
+then `tests`, once, then `library`.
 """
 
 from __future__ import annotations
@@ -375,6 +375,56 @@ def measure() -> dict:
     return {"links": links, "holes": holes, "twins": twins, "held": held, "all_held": all(held.values())}
 
 
+def signatures_of(names: list[str], out: Path) -> dict[str, str]:
+    """The signature of every definition of a list, in the library at hand."""
+    listed = out.with_suffix(".txt")
+    listed.write_text("\n".join(names) + "\n", encoding="utf-8")
+    lean.script(repo_root(), "Statements", out, names=listed)
+    return read_signatures(out)
+
+
+def read_signatures(path: Path) -> dict[str, str]:
+    return dict(line.split("\t", 1) for line in path.read_text(encoding="utf-8").splitlines() if line)
+
+
+def explain_older(_namespace: str) -> None:
+    """Exploratory: how the older library states both sides of every learned pair."""
+    cache = lean.cache_dir()
+    pairs = learned_pairs(load_library(cache / "h7.tsv"), links_paths(cache)[0])
+    signatures_of(sorted({name for pair in pairs for name in pair}), cache / "h11-signatures.tsv")
+
+
+def root_of(name: str, fate: dict[str, dict]) -> tuple[str, str]:
+    """The definition that a chain of missing counterparts ends at, and what happened to it."""
+    seen = {name}
+    while True:
+        row = fate.get(name, {"outcome": "stays", "detail": ""})
+        start, _, missing = row["detail"].partition("no counterpart ")
+        if row["outcome"] != "blocked" or start or not missing or missing in seen:
+            return name, row["outcome"]
+        name = missing
+        seen.add(name)
+
+
+def explain() -> dict:
+    """Exploratory: the wrong links of test 1 in both versions, and where the blocked pairs end."""
+    cache, older = lean.cache_dir(), sprint11.older_dir()
+    score = json.loads((cache / "h11-links-score.json").read_text(encoding="utf-8"))
+    old = read_signatures(older / "h11-signatures.tsv")
+    names = sorted({name for *pair, _ in score["wrong"] for name in pair})
+    table = load_table(cache / "h7.tsv")
+    new = signatures_of([name for name in names if name in table.index], cache / "h11-signatures.tsv")
+    key = {entry.source: entry.target for entry in load_gold(sprint12.key_path(KEY))}
+    wrong = [
+        {"pair": [a, b], "same_dual": key.get(a) == b or key.get(b) == a, "changed": [name for name in (a, b) if old.get(name) != new.get(name)]}
+        for a, b, _ in score["wrong"]
+    ]
+    fate = fates(links_paths(older)[0])
+    blocked = [row["pair"] for row in score["rows"] if "blocked" in row["outcomes"]]
+    roots = Counter(root_of(pair[0], fate) for pair in blocked)
+    return {"wrong": wrong, "blocked": len(blocked), "roots": [[*root, n] for root, n in roots.most_common()]}
+
+
 PLANTED = {
     "highest": ("lowest", ""), "highPair": ("lowPair", ""), "stepUp": ("stepDown", "3 4"), "High": ("Low", ""), "highPoint": ("lowPoint", ""),
     "joined": ("parted", ""),
@@ -437,9 +487,9 @@ def library() -> dict[str, dict]:
 def main() -> None:
     from consilean.anonhash import render13
 
-    on_older = {"links-older": links_older, "twins-older": twins_older}
+    on_older = {"links-older": links_older, "twins-older": twins_older, "explain-older": explain_older}
     on_newer = {"twins-score": twins_score, "holes": holes_test}
-    tables = ("gates", "measure", "library")
+    tables = ("gates", "measure", "explain", "library")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("planted", "trial", "gate-trial", "gate-finder", *on_older, "links-score", *on_newer, "library-links", "library-exact", *tables))
     parser.add_argument("what", nargs="?", help="a seed for trials, a key for the library")
@@ -477,9 +527,11 @@ def main() -> None:
             {"gate-finder": gate_finder, "library-links": library_links}[options.command](spec.namespace, options.what)
     else:
         meta = {"mathlib": spec.mathlib, "lean": spec.lean, "revision": spec.revision, "seed": SEED, "older": older.mathlib}
-        result = {"gates": gates, "measure": measure, "library": library}[options.command]()
+        result = {"gates": gates, "measure": measure, "explain": explain, "library": library}[options.command]()
         if options.command == "gates":
             files = {"sprint13-gates.md": render13.gates(result, meta)}
+        elif options.command == "explain":
+            files = {"sprint13-links-missed.md": render13.missed(result, meta)}
         elif options.command == "library":
             files = render13.library(result, meta)
         else:

@@ -128,6 +128,34 @@ def tests(data: dict, meta: dict) -> dict[str, str]:
     return {"sprint13-tests.md": "\n".join(lines) + "\n", "sprint13-links.md": "\n".join(listed) + "\n"}
 
 
+def missed(data: dict, meta: dict) -> str:
+    wrong, roots = data["wrong"], data["roots"]
+    same = [row for row in wrong if row["same_dual"]]
+    changed = [row for row in same if row["changed"]]
+    lines = _header("Sprint 13 later entries that were missed", meta, "explain")
+    lines += [
+        "Exploratory: made after test 1, from its recorded files. It changes no score.",
+        "",
+        "## Links counted as wrong",
+        "",
+        f"{len(wrong)} links. In {len(same)} the learner names the dual that Mathlib names, with other moves of arguments. "
+        f"In {len(changed)} of those, a side has another signature in the newer library than in the older one, where the kernel accepted the link.",
+        "",
+        "| definition | learned | dual that Mathlib names | signature changed |",
+        "|---|---|---|---|",
+        *(f"| `{r['pair'][0]}` | `{r['pair'][1]}` | {YES[r['same_dual']]} | {', '.join(f'`{name}`' for name in r['changed'])} |" for r in wrong),
+        "",
+        "## Where the blocked pairs end",
+        "",
+        f"{data['blocked']} pairs were never compared, because their definition uses another one that has no entry. Followed to its end from the first side, each chain stops at one of these.",
+        "",
+        "| definition | what happened to it | pairs |",
+        "|---|---|---:|",
+        *(f"| `{name}` | {outcome} | {n} |" for name, outcome, n in roots),
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def library(data: dict[str, dict], meta: dict) -> dict[str, str]:
     main = _header("Sprint 13 links and holes in Mathlib", meta, "library")
     main += [

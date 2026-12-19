@@ -112,3 +112,20 @@ def test_the_tables_can_be_written() -> None:
     exact = {"tried": 1, "answers": {"closed": 1}, "sheet": [], "links": [{"pair": ["a", "b"], "order": "", "signatures": ["x", "y"]}], "steps": []}
     part = {"pairs": [["a", "b", ""]], "turned": [], "outcomes": {"linked": 2}, "statements": 1, "filled": 1, "open": 0, "sources": ["t"], "check": check, "exact": exact, "steps": [step]}
     assert set(render13.library({"to_dual": part}, meta)) == {"sprint13-library.md", "sprint13-links-dual.md", "sprint13-review-dual.md"}
+
+
+def test_a_chain_of_blocked_definitions_is_followed_to_its_end() -> None:
+    fate = {
+        "a": {"outcome": "blocked", "detail": "no counterpart b"}, "b": {"outcome": "blocked", "detail": "no counterpart c"},
+        "c": {"outcome": "no equal", "detail": "1"}, "x": {"outcome": "blocked", "detail": "no counterpart y"}, "y": {"outcome": "blocked", "detail": "no counterpart x"},
+    }
+    assert sprint13.root_of("a", fate) == ("c", "no equal")
+    assert sprint13.root_of("x", fate) == ("y", "blocked")
+    assert sprint13.root_of("z", fate) == ("z", "stays")
+
+
+def test_the_table_of_missed_links_can_be_written() -> None:
+    meta = {"mathlib": "new", "lean": "l", "revision": "r" * 40, "seed": 0, "older": "old"}
+    wrong = [{"pair": ["a", "b"], "same_dual": True, "changed": ["a"]}, {"pair": ["c", "d"], "same_dual": False, "changed": []}]
+    text = render13.missed({"wrong": wrong, "blocked": 1, "roots": [["r", "no equal", 1]]}, meta)
+    assert "2 links. In 1 the learner" in text and "| `r` | no equal | 1 |" in text
