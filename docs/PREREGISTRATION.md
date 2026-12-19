@@ -681,6 +681,24 @@ The scored code runs on nothing else before both gates and code are committed. E
 
 The other agent's plan also asked for a patch to Mathlib. It is left out. The author of `to_dual` may say that some links are left out on purpose, and the patch would then be wasted.
 
+## Amendment 2026-12-19 — H13: a forecast for March 2027
+
+Written before either test of H12 was scored. It is not scored in Sprint 14.
+
+Files, as committed in `68fb95c`:
+
+- `docs/generated/sprint13-clean-dual.md`, SHA-256 `096c65b547999dc4dc5fdc99844775a643730b944dfc05115079e68953a5ab5e`
+- `docs/generated/sprint13-doubtful-dual.md`, SHA-256 `a72d291bd5c385118cd8fa03ac604f5a40e70846638c0ab46fbc3519e6456d04`
+
+Take the first stable Mathlib release dated 2027-03-01 or later, and export its `to_dual` key with `lean/ToDualKey.lean`. Of each list, keep the pairs with both names inside Mathlib `v4.37.1` and both names still in that release. A pair is *recorded* if the key links the two names, with any order of arguments.
+
+Prediction: the share of recorded pairs is larger for the clean list than for the doubtful one. If fewer than 20 pairs are recorded in both lists together, the test says nothing.
+
+**This is not a blind test.** The clean list was sent to the author of `to_dual` on 2026-12-19, and it is public. It was also described to two other people who work on dualities. Mathlib may record clean links because of that. So:
+
+- Links added by a change that names this project or its lists are counted apart, and the prediction is judged without them.
+- The doubtful list is public too, and was not recommended to anybody. Influence that nobody mentions would favour the prediction. A result in its favour is therefore weak evidence, and a result against it is strong.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
