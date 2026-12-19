@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,booktabs,amsmath,amssymb}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\input{numbers}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\hypersetup{pdftitle={Missing mirrors: finding unrecorded duals in Mathlib},pdfauthor={Carlo Perassi}}
+\title{Missing mirrors:\\finding unrecorded duals in Mathlib}
+\author{Carlo Perassi}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Mathlib keeps a dictionary that says which definition is the dual of which. Its attribute \lean{to\_dual} uses the dictionary to write the dual of a theorem. People fill it in by hand, and it has gaps. We ask whether a program can find the missing entries without comparing names, by translating each definition with the entries already there and letting Lean's kernel decide which other definition is equal to the result. Three predictions were fixed before scoring, and all three missed. From the Mathlib of September 2026 the program finds \nHit{} of the \nAnswers{} links between existing definitions that were added by December. The largest losses come from a few small diagrams whose dual is a matter of choice, which equality cannot see. Run on Mathlib v4.37.1, the program proposes \nLinksDual{} links that the dictionary does not have, among them left and right Kan extensions. They have not been reviewed. No new mathematics is claimed.
+\end{abstract}
+
+\section{The question}
+
+Many theorems come in pairs. Reverse every arrow, or every inequality, and a fact about products becomes a fact about coproducts. Mathlib~\cite{mathlib}, the mathematical library of Lean~4~\cite{lean4}, can write the second theorem from the first. The attribute \lean{to\_dual} replaces each constant by its dual and swaps arguments where needed. An older attribute, \lean{to\_additive}, does the same for multiplicative and additive notation.
+
+Both rely on a dictionary. If no entry says that \lean{Cofork} is the dual of \lean{Fork}, no theorem about forks can be translated. In an earlier experiment of this project, a program read the dictionary of September 2026 and tried to foresee which dual theorems Mathlib would add by December. It listed \nLaterListed{} of \nLaterTwins{}. The most common obstacle was a definition without an entry, although its dual was already in the library. Only the link was missing.
+
+Can a program supply such links? Names would often give them away, but names are conventions and sometimes mislead. The program described here never compares them.
+
+\section{Method}
+
+The input is a compiled library and its dictionary. Entries for theorems are never read, so that the answers cannot leak in. Definitions are then visited in order of dependency, each after everything it is built on. For a definition without an entry:
+
+\begin{enumerate}
+\item Translate its type and its value with the dictionary as it stands. For a structure, translate the types of its constructors.
+\item Look up other definitions with the same type as the translation. They may take their arguments in another order.
+\item Ask the kernel whether the translation and the candidate are equal by definition. Two propositions may also differ in the order of their hypotheses, and then the kernel checks a proof of both directions.
+\item If one candidate is left, record the link in both directions. It is then available to every definition above. If several are left, record nothing.
+\end{enumerate}
+
+A definition that equals its own translation is taken to be its own dual. This rule sounds harmless. Section~\ref{sec:why} shows what it costs.
+
+\section{Protocol}
+
+The question, the test sets and the thresholds were committed to the repository before the program was written. The rules were then tuned on the September library alone, by deleting a fifth of its links, whole files at a time, and learning them back. All finished trials are recorded. The rules were frozen in a second commit, and each test ran once. The thresholds were guesses.
+
+Before scoring, several checks had to pass. Planted definitions had to get the expected links, and definitions without a dual had to get none. Removing \nTheoremEntries{} theorem entries from the dictionary had to leave the output unchanged, byte for byte.
+
+\section{Results}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrl}
+\toprule
+Test & Measured & Predicted & Result\\
+\midrule
+Later links that were found & \nHit{} of \nAnswers{} (\nRecall) & at least 0.50 & missed\\
+Links that agree with Mathlib & \nRight{} of \nJudged{} (\nPrecision) & at least 0.90 & missed\\
+Hidden theorems that were found & \nFound{} of \nDrawn{} (\nFoundShare) & at least 0.50 & missed\\
+\bottomrule
+\end{tabular}
+\caption{The three preregistered tests.}
+\label{tab:tests}
+\end{table}
+
+\paragraph{Later links.} The program ran on Mathlib v4.34.0, of September. The answers are the pairs of definitions that exist in both versions and that only the dictionary of v4.37.1 links. The program learned \nLearned{} pairs in all. The later dictionary says nothing about \nUnjudged{} of them, so they are judged neither right nor wrong.
+
+\paragraph{Hidden theorems.} On v4.37.1, \nRemoved{} linked pairs of definitions lost their entries. Then \nDrawn{} theorems whose duals need those entries were chosen, and the duals were hidden. The program brought back \nBroughtBack{} of the \nRemoved{} links. With them, a second program that translates statements and proofs found \nFound{} of the hidden theorems and proved \nProved{}. Without them it found \nFoundBare{}.
+
+\section{Why the predictions missed}
+\label{sec:why}
+
+This section was worked out after scoring. It changes no result.
+
+\paragraph{Shapes that look like their own dual.} Of the \nNotLearned{} links that were not found, \nBlocked{} were never compared, because the definition uses another one that was itself lost. Following each chain down, \nBlockedParallel{} end at one helper of \lean{parallelPair}, the diagram under forks, equalizers and kernels. It lives on a category with two objects and two parallel arrows,
+\[
+  \mathsf{zero} \rightrightarrows \mathsf{one}.
+\]
+Reversing the arrows gives the same shape only if the two objects are exchanged as well, and this is what Mathlib records. The type that lists the two objects is equal to itself, so the program leaves each object where it is. Everything above then fails. The shapes under pullbacks and pushouts behave alike: they are two types built in the same way, and each passes for its own dual.
+
+So the missing information is small, and it is not an equality. Somebody has to choose which way round the duality goes on a few finite shapes. The rest could follow.
+
+\paragraph{Links that were right in September.} Of the \nWrong{} links counted as wrong, \nSameDual{} name the same dual as Mathlib and differ in how the arguments move. In all \nSameChanged{} of these, a signature had changed between the two versions. The kernel had accepted the link on the older one.
+
+\paragraph{A flaw in the third test.} The dictionary lists most pairs in both directions. With \nDrawn{} theorems drawn from \nPopulation{}, both directions of a pair were often drawn, and each hid the source of the other. This made \nSourceHidden{} of the theorems impossible to find. Among the other \nReachable{} the share is \nReachableShare{}. That figure was not preregistered, so the prediction remains missed.
+
+\paragraph{Optimistic trials.} The last trial reached \nLastTrial{}, and a stricter form of it \nStrictTrial{}. The test came out lower than both. The trials deleted the links of files drawn at random, while Mathlib adds links area by area, and then the basic shapes of the area are missing as well.
+
+\section{Links that Mathlib does not record}
+
+The program also ran on Mathlib v4.37.1 with its full dictionary. It proposes \nLinksDual{} links for \lean{to\_dual} and \nLinksAdd{} for \lean{to\_additive}. Table~\ref{tab:examples} has some of the first kind. The source files of these examples were read again on 19 December 2026, at Mathlib commit \lean{38b052b}. Both sides were there, and none of the files mentioned \lean{to\_dual}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Definition & Proposed dual\\
+\midrule
+\lean{Functor.LeftExtension} & \lean{Functor.RightExtension}\\
+\lean{Functor.IsLeftKanExtension} & \lean{Functor.IsRightKanExtension}\\
+\lean{Functor.leftKanExtension} & \lean{Functor.rightKanExtension}\\
+\lean{Functor.IsLeftDerivedFunctor} & \lean{Functor.IsRightDerivedFunctor}\\
+\lean{Functor.Final} & \lean{Functor.Initial}\\
+\lean{EnoughInjectives} & \lean{EnoughProjectives}\\
+\lean{AB5} & \lean{AB5Star}\\
+\lean{NormalEpi} & \lean{NormalMono}\\
+\lean{CreatesColimit} & \lean{CreatesLimit}\\
+\lean{Endofunctor.Algebra} & \lean{Endofunctor.Coalgebra}\\
+\bottomrule
+\end{tabular}
+\caption{Ten proposed links, all in the namespace \lean{CategoryTheory}. The full lists are in the repository.}
+\label{tab:examples}
+\end{table}
+
+With the new \lean{to\_dual} links, the second program proves \nFilledDual{} statements that it could not reach before. Lean's search tactic \lean{exact?} closes \nClosedDual{} of them, which means that the library has them in another form. For \lean{to\_additive} there are \nFilledAdd{}, and it closes \nClosedAdd{}.
+
+A link accepted by the kernel need not be a good one. In the namespace \lean{Algebra}, the program pairs \lean{HasGoingDown} with \lean{HasGoingUp}. The two definitions do mirror each other. But the ideals of a given ring cannot be turned upside down, so a theorem about one property need not hold for the other: every integral extension has going up, and not every one has going down. The lists are suggestions for a person to read, and nobody has done so yet.
+
+\section{Related work}
+
+Gauthier and Kaliszyk match concepts between the libraries of different proof assistants by comparing normalized properties, and find hundreds of pairs of isomorphic constants~\cite{gk14,gk19}. Their aim is to align two libraries, and their method scores similarity. Here both sides are in one library, a partial dictionary is given, and a kernel decides. Dehaye and Fröhlich ask for tools that show which symmetries a formal proof is missing, and name \lean{to\_dual} as the mechanism to build on~\cite{df26}. The search for earlier work was brief, so no priority is claimed.
+
+\section{What could come next}
+
+The obvious experiment is to let a person name the dual of the few shapes in Section~\ref{sec:why} and then measure how much the program finds alone. Before that, the proposed links need a reader who knows why Mathlib leaves some of them out.
+
+\section*{Availability}
+
+The code, the preregistration, every trial and every table are at \url{https://github.com/carlok/consilean}. The write-up of this experiment is \lean{docs/sprint-13.md}. The numbers in this report are read from the tables by a program, except the version numbers, the thresholds and the date.
+
+\section*{Acknowledgements and use of AI}
+
+The project began with a question from the GitHub user qazW12345. The attribute \lean{to\_dual} is the work of Jovan Gerbscheid and other Mathlib contributors. The code, the analysis and the text of this report were written by Claude, an AI system by Anthropic, at the author's direction. No language model takes part in the method. Lean's kernel checked every link and every proof counted here.
+
+\begin{thebibliography}{9}
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. \emph{CPP 2020}.
+\bibitem{lean4} L.~de Moura and S.~Ullrich. The Lean 4 theorem prover and programming language. \emph{CADE 28}, 2021.
+\bibitem{gk14} T.~Gauthier and C.~Kaliszyk. Matching concepts across HOL libraries. \emph{CICM 2014}. \href{https://arxiv.org/abs/1405.3906}{arXiv:1405.3906}.
+\bibitem{gk19} T.~Gauthier and C.~Kaliszyk. Aligning concepts across proof assistant libraries. \emph{Journal of Symbolic Computation}, 2019.
+\bibitem{df26} P.-O.~Dehaye and M.~Fröhlich. Normalizations and recursions in the Lean proof of GRH. 2026. \href{https://arxiv.org/abs/2612.04205}{arXiv:2612.04205}.
+\end{thebibliography}
+\end{document}

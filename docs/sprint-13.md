@@ -1,5 +1,7 @@
 # Sprint 13
 
+There is a short report for readers outside the project: [`paper/mirrors.pdf`](../paper/mirrors.pdf).
+
 Sprint 12 read Mathlib's dictionary of duals and missed most of the later ones. Their statements used definitions that had no entry yet, although the dual was already in the library. Sprint 13 asks whether a program can find those missing entries. It translates a definition with the entries there are, looks for another definition equal to the result, and lets the kernel decide. The definitions are the two H11 amendments of 19 December 2026 in [`PREREGISTRATION.md`](PREREGISTRATION.md). No claim of new mathematics is made.
 
 ## Result
@@ -22,7 +24,7 @@ This part was written after the tests and changes no score. The numbers are in [
 
 ## The trials promised too much
 
-The last trial before the freeze came out at the first threshold, and its stricter form below it. Test 1 came out lower than both. The trials removed entries at random from all of Mathlib. The entries that Mathlib adds next are not random. They are whole areas that nobody had linked, with their shapes at the bottom.
+The last trial before the freeze came out at the first threshold, and its stricter form below it. Test 1 came out lower than both. The trials removed the entries of modules drawn at random from all of Mathlib. The entries that Mathlib adds next are not random. They are whole areas that nobody had linked, with their shapes at the bottom.
 
 ## Links and holes in Mathlib itself
 
