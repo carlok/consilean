@@ -24,6 +24,7 @@ SHARE = 5  # One part in five of the linked pairs is hidden.
 KINDS = ("definition", "structure", "inductive")
 RECALL, PRECISION, FOUND = 0.50, 0.90, 0.50
 FIXTURE = "Linked"
+SOURCE_HIDDEN = "its source is hidden too"  # As `sprint10.score_hidden` words it.
 
 Pair = tuple[str, str]
 
@@ -422,7 +423,9 @@ def explain() -> dict:
     fate = fates(links_paths(older)[0])
     blocked = [row["pair"] for row in score["rows"] if "blocked" in row["outcomes"]]
     roots = Counter(root_of(pair[0], fate) for pair in blocked)
-    return {"wrong": wrong, "blocked": len(blocked), "roots": [[*root, n] for root, n in roots.most_common()]}
+    holes = json.loads((cache / "h11-holes.json").read_text(encoding="utf-8"))
+    reach = {name: {"pairs": holes[name]["pairs"], "found": holes[name]["found"], "source_hidden": holes[name]["misses"].get(SOURCE_HIDDEN, 0)} for name in ("with", "without")}
+    return {"wrong": wrong, "blocked": len(blocked), "roots": [[*root, n] for root, n in roots.most_common()], "reach": reach}
 
 
 PLANTED = {

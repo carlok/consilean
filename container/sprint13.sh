@@ -70,7 +70,11 @@ case "${1:-}" in
         run 1 4g rw $main measure ;;
     explain) old 2 12g $main explain-older; run 2 12g rw $main explain ;;
     library)
-        for key in to_additive to_dual; do run 8 26g ro $main library-links $key; done
+        run 5 15g ro $main library-links to_additive &
+        sleep 5
+        run 5 15g ro $main library-links to_dual || { wait; exit 1; }
+        wait $!
+        # Four searches at once for each key, so the keys take turns.
         for key in to_additive to_dual; do run 8 26g ro $main library-exact $key; done
         run 1 4g rw $main library ;;
     tables) for part in gates measure library; do run 1 4g rw $main $part; done ;;

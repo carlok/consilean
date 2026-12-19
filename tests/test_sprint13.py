@@ -127,5 +127,5 @@ def test_a_chain_of_blocked_definitions_is_followed_to_its_end() -> None:
 def test_the_table_of_missed_links_can_be_written() -> None:
     meta = {"mathlib": "new", "lean": "l", "revision": "r" * 40, "seed": 0, "older": "old"}
     wrong = [{"pair": ["a", "b"], "same_dual": True, "changed": ["a"]}, {"pair": ["c", "d"], "same_dual": False, "changed": []}]
-    text = render13.missed({"wrong": wrong, "blocked": 1, "roots": [["r", "no equal", 1]]}, meta)
-    assert "2 links. In 1 the learner" in text and "| `r` | no equal | 1 |" in text
+    text = render13.missed({"wrong": wrong, "blocked": 1, "roots": [["r", "no equal", 1]], "reach": {k: {"pairs": 10, "found": 4, "source_hidden": 2} for k in ("with", "without")}}, meta)
+    assert "2 links. In 1 the learner" in text and "| `r` | no equal | 1 |" in text and "| without | 10 | 2 | 4 | 0.5000 |" in text

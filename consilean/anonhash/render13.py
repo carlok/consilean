@@ -74,7 +74,7 @@ def tests(data: dict, meta: dict) -> dict[str, str]:
         "",
         "## Later entries",
         "",
-        f"The learner ran on Mathlib `{meta['older']}` with its own `to_dual` key. It learned {links['learned']} pairs in {links['rounds']} rounds. "
+        f"The learner ran on Mathlib `{meta['older']}` with its own `to_dual` key. It learned {links['learned']} pairs in {links['rounds']} round{'' if links['rounds'] == 1 else 's'}. "
         f"The newer key says nothing about {len(links['unjudged'])} of them. "
         f"{links['swapped']} of the {links['answers']} answers move arguments, and {links['swapped_hit']} of those were learned.",
         "",
@@ -129,12 +129,12 @@ def tests(data: dict, meta: dict) -> dict[str, str]:
 
 
 def missed(data: dict, meta: dict) -> str:
-    wrong, roots = data["wrong"], data["roots"]
+    wrong, roots, reach = data["wrong"], data["roots"], data["reach"]
     same = [row for row in wrong if row["same_dual"]]
     changed = [row for row in same if row["changed"]]
-    lines = _header("Sprint 13 later entries that were missed", meta, "explain")
+    lines = _header("Sprint 13, why links and twins were missed", meta, "explain")
     lines += [
-        "Exploratory: made after test 1, from its recorded files. It changes no score.",
+        "Exploratory: made after both tests, from their recorded files. It changes no score.",
         "",
         "## Links counted as wrong",
         "",
@@ -152,6 +152,18 @@ def missed(data: dict, meta: dict) -> str:
         "| definition | what happened to it | pairs |",
         "|---|---|---:|",
         *(f"| `{name}` | {outcome} | {n} |" for name, outcome, n in roots),
+        "",
+        "## Twins of test 2 that no finder could reach",
+        "",
+        "The key lists most pairs in both directions. The draw often took both, and then each hid the source of the other. "
+        "The last column leaves those out. It was not preregistered.",
+        "",
+        "| key | drawn | source hidden too | found | found, of the rest |",
+        "|---|---:|---:|---:|---:|",
+        *(
+            f"| {title} | {r['pairs']} | {r['source_hidden']} | {r['found']} | {r['found'] / (r['pairs'] - r['source_hidden']):.4f} |"
+            for title, r in (("with learned entries", reach["with"]), ("without", reach["without"]))
+        ),
     ]
     return "\n".join(lines) + "\n"
 
