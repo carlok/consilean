@@ -506,6 +506,20 @@ All five thresholds are guesses. H10 holds if every one is met, and each is repo
 
 No language model is called. Nothing is proposed to Mathlib.
 
+## Amendment 2026-12-19 — H10 details
+
+Written while building the keyed finder, before it ran on any library.
+
+**Fixed types.** The plan above said a constant stays, with its arguments, when its first argument contains no bound variable. That is wrong in two ways. In `∏ i : ℕ, f i` the first argument is the index type, and the product would stay. In `card (Ioc a b) ≤ n` the arguments hold terms that must change. The rule is now the one of Mathlib, as far as the key allows. A type is fixed when it contains a constant without arguments that has no entry, such as `ℕ`, or ends in `Prop`. A constant stays when it has type arguments and all of them are fixed. Its arguments are translated all the same. Mathlib looks at one chosen argument, and the key file does not say which.
+
+**Terms.** Statements and proofs are translated as they were written, not after the rules of H7. When a statement has a constant without an entry, it gets a second try with its instances unfolded. The literals `1` and `0` are read as `One.one` and `Zero.zero`, as in Sprint 10. The argument order of rule O is not used. Statements are compared after the other H7 rules, as before.
+
+**Constants of a proof.** One without an entry stays when nothing below its terms changes. Otherwise a theorem goes to the theorem with the translated statement, in any order of its variables, and if there is none its proof is translated. A constructor, recursor or field goes to the same part of the image of its type. Any other definition is replaced by its translated value.
+
+**Portions.** Theorems are taken in the order of the library, 2,000 at a time. A proof can use the new lemmas of its own portion only.
+
+**Trying it out.** Test 1 draws its pairs with seed `0`. To find faults, 200 pairs for each key are drawn from the rest with seed `1`, hidden and looked for, as often as needed. The pairs of the real draw are not looked at before the score. Scores on the trial pairs are recorded. The population is shared, so the test is not independent of the trials.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
