@@ -531,6 +531,59 @@ Written after three runs on the trial pairs and before any scored run. The trial
 
 A statement that needs a new lemma inside it is not listed as a hole.
 
+## Amendment 2026-12-19 — H11: learning the missing entries of the dictionary
+
+Written before any of it is built. In Sprint 12 the finder read Mathlib's dictionary and missed most of the later duals. In 23 cases the statement used one of 15 definitions that had no entry yet, such as `Fork`. All 15 had their dual in the library already, such as `Cofork`. Only the link was missing. This sprint asks whether the finder can work out such links from the entries that are there.
+
+**Learning an entry.** The input is a library and its key. As in H10, theorem entries are never read. For each definition or type without an entry:
+
+1. Its type and its value are translated with the dictionary as it stands, by the H10 rules. For a structure or an inductive type, the types of its constructors take the place of the value.
+2. A candidate is another constant of the library with the same type and value as the translation, compared as in H10. The arguments may come in the same order, or with two of them swapped.
+3. The kernel must accept that the translated value and the candidate are equal by definition, within the limit of the H8 details. For structures and inductive types, the comparison of constructors decides.
+4. With exactly one candidate left, the link becomes an entry in both directions. With more than one, it does not, and the case is recorded as ambiguous.
+
+Constructors, fields and recursors follow their type. The rounds repeat with the larger dictionary until one adds nothing. Names are never compared. A definition whose dual does not exist gets no entry, and none is created for it.
+
+**Test 1, later entries.** The learner runs on Mathlib v4.34.0 with its own `to_dual` key. The answers are the pairs that the v4.37.1 key links and the older one does not. Both sides are different constants that exist in both versions, and neither occurs in the older key. Theorems, auxiliary constants and projections do not count. There are 495 such pairs.
+
+- **Recall:** at least **0.50** of them are learned.
+- **Precision:** of the learned pairs with a side that the newer key links, at least **0.90** are linked the same way there.
+
+A pair counts as right when both constants and the order of arguments agree. Learned pairs on which the newer key says nothing are counted and listed, and judged neither way.
+
+**Test 2, holes through learned entries.** On v4.37.1 with the `to_dual` key. Modules are drawn with seed `0` until a fifth of the linked definition pairs lie in them, and the entries of those pairs are removed. Then up to 1,000 pairs of theorems are drawn and hidden as in H8. Their source statement must use a removed definition, and they must not be among the scored or trial pairs of H10. The learner completes the key, and the finder of Sprint 12 runs with the result.
+
+- At least **0.50** of the hidden twins are found.
+
+The same run without the learner is reported beside it.
+
+All three thresholds are guesses. H11 holds if every one is met, and each is reported on its own.
+
+**Also reported, with no threshold.**
+
+- The 80 later twins of H9, with the learned entries. They have been scored twice, and the reasons for each loss are known, so a third score is no evidence for H11.
+- For test 1: the number of rounds, how many pairs need a swap and how many of those are learned, and the step that lost each pair that was not.
+- In test 2, the share of found twins that are filled.
+
+**Real run, no threshold.** The learner on v4.37.1, once for each key. It gives two lists: links that Mathlib does not record, and holes that Sprint 12 did not list because an entry was missing. `exact?` on at most 1,000 of the new filled holes of each key, drawn with seed `0`. A review sheet of 100 links and 100 holes for each key, with empty labels.
+
+**Gates, before either test.**
+
+1. With learning off, the finder writes the recorded Sprint 12 files again, byte for byte.
+2. Planted definitions: one with a dual is linked, one that depends on it is linked in the next round, one that needs a swap is linked with it, one with two equal candidates is ambiguous, and one without a dual gets nothing.
+3. Removing all theorem entries from the key changes no byte of the learned entries. The older run has no access to files of the newer library.
+4. A second process gives every filled proof to the kernel again.
+
+**Trying it out.** Only on v4.34.0 and its own key. The entries of a fifth of its linked definition pairs are removed, module by module, with seeds from `1`, and learned back. Whole modules, because that is how Mathlib adds them. Every trial is recorded. The rules are frozen in a further amendment before test 1.
+
+**What was seen before writing this.** The keys of both versions were compared by program, and only counts were printed. For `to_dual` there are 495 pairs, 30 of them with swapped arguments. Of the 990 sides, 970 have an H7 hash that no other definition shares. Only 81 rest on nothing that still lacks an entry, so most need several rounds. For `to_additive` the same count gives one entry, which is why test 1 uses `to_dual` alone. The 15 definitions without an entry that stopped the later twins in Sprint 12 are known by name. All of them belong to the 495, so test 1 is not fully blind.
+
+**Limits.** Duals that Mathlib states in another form, equal only by a theorem, are out of reach. Test 2 shares its population with the trials, since most entries of the older key are in the newer one. Mathlib may leave a link out on purpose, so a learned link is a suggestion and not a defect.
+
+**Out of scope.** Creating the dual of a definition that has none. That would change what counts as a statement of the library.
+
+No language model is called. Nothing is proposed to Mathlib.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
