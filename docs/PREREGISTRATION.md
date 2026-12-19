@@ -618,6 +618,69 @@ Written after the trials and before either test. The learner is `--learn` in `le
 
 **Gate 3.** In runs on the older library an empty folder now covers the caches of the repository, which hold the files of the newer one. Trials before this change could have read them. The program does not.
 
+## Amendment 2026-12-19 — H12: does Mathlib's own `to_dual` take the links, and are they useful?
+
+Written before the scored code exists. Sprint 13 proposed 573 `to_dual` links that Mathlib does not record, and a later filter called 355 of them clean. Only consilean and the kernel have judged them. H12 asks the tool that would use them.
+
+### What was seen before this was written
+
+- All of Sprint 13, with both lists. The author read 20 clean pairs and Claude read the names of all 355.
+- The clean list was sent to the author of `to_dual` on 2026-12-19. Nothing has come back.
+- In the recorded Sprint 13 run the finder reaches 603 pairs of theorems with all 573 links that it did not reach before. 8 of them Mathlib already links. How many remain with clean links alone was not looked at.
+- A text scan of Mathlib master `5318d0d`, reported by another agent and not repeated here: 310 of the 355 clean pairs sit in files without `to_dual`, 38 in files that use it elsewhere, 2 may be tagged already, 5 are outside Mathlib.
+- A trial on development links, in a separate file that imports Mathlib `v4.37.1`. `to_dual existing` took all eight that were tried. `to_dual` on `Prefunctor.costar_apply` failed before the links and worked after them. On `CategoryTheory.Endofunctor.Algebra.Hom.ext` it failed both times. A planted link with other types was refused. A planted link with equal types and another value was accepted.
+- So acceptance compares types and never values. It is a weak test, and is never reported here as "correct".
+
+### Common rules
+
+- *Development links.* The four clean links in `Mathlib.Combinatorics.Quiver.Covering` and the six in `Mathlib.CategoryTheory.Endofunctor.Algebra`. They are in no population and are not given to any run.
+- *How links are applied.* A separate file imports all of Mathlib and runs the real attribute: `attribute [to_dual existing (reorder := …) Target] Source`. The order of arguments is the learned one. Without a learned order Mathlib guesses.
+- *Order of work.* By the later of the two names: position of its module among the imports, then line, then name.
+- *Support.* Some clean links rest on a definition that the learner linked to itself with two arguments exchanged. There are six. They are applied first as `to_dual self (reorder := …)`, counted in no score, and reported.
+- *Limits.* Each item is a command of its own, with Lean's default limit of 200,000 heartbeats. An item that fails leaves nothing behind.
+
+### Test A: acceptance
+
+Population: clean `to_dual` links with both names inside Mathlib, without the development links. A link is *accepted* if, after its turn, Mathlib's dictionary sends the source to the target with the learned order of arguments. It does not matter whether the command made the entry or an earlier structure did.
+
+Prediction: at least `0.80`. This is a guess. The trial on development links would suggest more, but these are simple ones.
+
+### Test B: use
+
+The finder of Sprint 12 runs again with Mathlib's key, the clean links without the development links, and the six supporting entries. Population: pairs of two different theorems inside Mathlib, where this run says `known`, the Sprint 12 run did not, and Mathlib's key has an entry for neither theorem. If both directions are there, the first name in alphabetical order is the source.
+
+All links of test A are applied first. Then every theorem of the population, and every theorem that this run calls a `hole` and the Sprint 12 run did not, is taken in the order of work. `to_dual` makes its dual under a fresh name.
+
+- A pair is *regenerated* if `to_dual` succeeds and the new statement and the second theorem give each other: each follows by applying the other to its own variables and hypotheses, with nothing unfolded but reducible definitions and instances.
+- After its turn a pair is linked with `to_dual existing` if Mathlib accepts it, as an author would, so that later proofs can use it. A generated dual of a hole stays too.
+
+Prediction: at least `0.50` of the pairs are regenerated. This is a guess.
+
+Proofs are the risk. `to_dual` translates the proof, and fails if it uses a theorem or an auxiliary definition whose dual has no entry.
+
+### Controls, without a threshold
+
+- *Doubtful links.* The 218 doubtful ones, inside Mathlib, applied after the clean ones and their own supporting entries. Test A as above. For test B the population is what the recorded Sprint 13 run reaches with all links, and neither the new run nor Sprint 12 does.
+- *No links.* Test B on the same population with no learned link and no support.
+- *Definitions alone.* Test B where each theorem starts from the links of test A only, and no earlier theorem helps.
+- *Random links.* Pairs of definitions without an entry, neither in the 573, where Mathlib's translation of the first type is the second type, up to the names of universe levels. The kernel's definitional equality must not find the translated first value equal to the second within the limit. Seed `0`, no name used twice, as many as there are up to 340. Their types match by choice, so most should be accepted. The number shows how little acceptance proves, and is not a fair opponent for test A.
+
+### Also reported, without a threshold
+
+Refusals by reason. Links where Mathlib finds another order. Holes whose dual `to_dual` generates: these are statements the library lacks, found by this route. Nothing says that anybody wants them.
+
+### Gates, before either test
+
+1. Planted cases: a good link is accepted, a theorem about it is regenerated, a link with other types is refused, a link with another value is accepted, a twin that says something else is not counted as regenerated, and a failing item does not stop or change the next one.
+2. Two runs on the planted cases and the development links give the same output.
+3. A second process gives every generated declaration of the planted cases to the kernel again and compares its axioms with those of the source. The same check runs after the score on all generated declarations. If it fails there, test B is void.
+
+The scored code runs on nothing else before both gates and code are committed. Each test is scored once.
+
+### Not in this sprint
+
+The other agent's plan also asked for a patch to Mathlib. It is left out. The author of `to_dual` may say that some links are left out on purpose, and the patch would then be wasted.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
