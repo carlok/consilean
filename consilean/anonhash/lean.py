@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -82,12 +83,15 @@ def build(root: Path, main: str, *libraries: str) -> Path:
     if binary.is_file():
         return binary
     out.mkdir(parents=True, exist_ok=True)
-    for source in sources:
-        stem = out / source.stem
-        command = ["lean", f"--root={source.parent}", "-o", f"{stem}.olean", "-c", f"{stem}.c", str(source)]
-        run(f"compile-{source.stem}", command, env={"LEAN_PATH": str(out)})
-    run(f"compile-c-{main}", ["leanc", "-O3", "-o", str(out / "partial"), *(str(out / f"{s.stem}.c") for s in sources)])
-    (out / "partial").rename(binary)
+    # Two containers can share a cache, so each builds in a folder of its own.
+    with tempfile.TemporaryDirectory(dir=out) as folder:
+        work = Path(folder)
+        for source in sources:
+            stem = work / source.stem
+            command = ["lean", f"--root={source.parent}", "-o", f"{stem}.olean", "-c", f"{stem}.c", str(source)]
+            run(f"compile-{source.stem}", command, env={"LEAN_PATH": str(work)})
+        run(f"compile-c-{main}", ["leanc", "-O3", "-o", str(work / "program"), *(str(work / f"{s.stem}.c") for s in sources)])
+        (work / "program").replace(binary)
     return binary
 
 

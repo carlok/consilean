@@ -1,7 +1,8 @@
 """H10: holes by Mathlib's own dictionary. No model calls.
 
 Definitions are the H10 amendments in `docs/PREREGISTRATION.md`. From the host:
-`sh container/sprint12.sh gates`, then `trial` as often as needed, then `measure`, then `library`.
+`sh container/sprint12.sh gates`, then `trial` as often as needed,
+then `hidden` and `later`, then `library`.
 """
 
 from __future__ import annotations

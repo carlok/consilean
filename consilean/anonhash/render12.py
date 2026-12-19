@@ -59,7 +59,7 @@ def gates(data: dict, meta: dict) -> str:
 
 def tests(data: dict, meta: dict) -> str:
     later = data["later"]
-    lines = _header("Sprint 12 tests", meta, "measure")
+    lines = _header("Sprint 12 tests", meta, "later")
     lines += [
         f"Each test ran once. The thresholds were guesses. **H10 {WORD[data['held']]}**: it holds only if all five do.",
         "",

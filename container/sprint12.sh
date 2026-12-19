@@ -5,7 +5,8 @@
 #   sh container/sprint12.sh planted      the planted theories
 #   sh container/sprint12.sh trial [key]  look for faults on pairs that are not scored
 #   sh container/sprint12.sh gates        the gates that come before scoring
-#   sh container/sprint12.sh measure      both tests, once
+#   sh container/sprint12.sh hidden       the first test, once
+#   sh container/sprint12.sh later        the second test, once, and the tables of both
 #   sh container/sprint12.sh library      the holes of the whole library, with no threshold
 #   sh container/sprint12.sh tables       write the tables again from the recorded results
 #
@@ -69,8 +70,8 @@ case "${1:-}" in
         run 5 15g ro $main gate-learned || { wait; exit 1; }
         wait $!
         run 1 4g rw $main gates ;;
-    measure)
-        both measure-key
+    hidden) both measure-key ;;
+    later)
         old 5 15g $main later-older to_additive &
         sleep 5
         old 5 15g $main later-older to_dual || { wait; exit 1; }
@@ -84,5 +85,5 @@ case "${1:-}" in
         run 8 26g ro $main library-exact to_dual
         run 1 4g rw $main library ;;
     tables) run 1 4g rw $main gates; run 1 4g rw $main measure ;;
-    *) echo "usage: sh container/sprint12.sh extras|planted|trial|gates|measure|library|tables" >&2; exit 2 ;;
+    *) echo "usage: sh container/sprint12.sh extras|planted|trial|gates|hidden|later|library|tables" >&2; exit 2 ;;
 esac

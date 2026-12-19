@@ -1,0 +1,1494 @@
+{
+ "config": {
+  "mathlib": "v4.37.1",
+  "lean": "v4.37.1",
+  "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "seed": 0,
+  "older": "v4.34.0"
+ },
+ "hidden": {
+  "to_additive": {
+   "pairs": 1000,
+   "found": 979,
+   "found_share": 0.979,
+   "filled": 967,
+   "filled_share": 0.9877425944841676,
+   "reasons": {
+    "application type mismatch": 11,
+    "no counterpart": 1
+   },
+   "misses": {
+    "a constant has no entry": 11,
+    "the kernel refused its translation": 6,
+    "its translation is another statement the library does not have": 2,
+    "its translation is another theorem of the library": 2
+   },
+   "blockers": [
+    [
+     "AlgEquiv",
+     2
+    ],
+    [
+     "Group.IsNilpotent",
+     2
+    ],
+    [
+     "MeasureTheory.Measure.instMulActionOfIsScalarTowerENNReal",
+     2
+    ],
+    [
+     "RingEquiv",
+     2
+    ],
+    [
+     "CommSemiring.toCommMonoid",
+     1
+    ],
+    [
+     "MeasureTheory.Measure.instSMul",
+     1
+    ],
+    [
+     "Subgroup.IsSubnormal",
+     1
+    ]
+   ],
+   "missed": [
+    [
+     "CategoryTheory.IsMonHom.monoidHom_comp",
+     "CategoryTheory.IsAddMonHom.addMonoidHom_comp",
+     "not a statement",
+     "unknown constant Consilean.Hole.19.13"
+    ],
+    [
+     "Con.quotientKerEquivOfRightInverse_apply",
+     "AddCon.quotientKerEquivOfRightInverse_apply",
+     "hole",
+     "941f730a76cd4eafa86dac69644e84b0"
+    ],
+    [
+     "Fintype.prod_extend_by_one",
+     "Fintype.sum_extend_by_zero",
+     "known",
+     "Fintype.sum_ite_mem"
+    ],
+    [
+     "Group.nilpotencyClass_eq_quotient_center_add_one",
+     "AddGroup.nilpotencyClass_eq_quotient_center_add_one",
+     "no entry",
+     "Group.IsNilpotent"
+    ],
+    [
+     "GroupSeminorm.smul_sup",
+     "AddGroupSeminorm.smul_sup",
+     "not a statement",
+     "application type mismatch"
+    ],
+    [
+     "MeasureTheory.Measure.isMulLeftInvariant_eq_smul_of_innerRegular",
+     "MeasureTheory.Measure.isAddLeftInvariant_eq_smul_of_innerRegular",
+     "no entry",
+     "MeasureTheory.Measure.instMulActionOfIsScalarTowerENNReal"
+    ],
+    [
+     "MeasureTheory.SMulInvariantMeasure.smul",
+     "MeasureTheory.VAddInvariantMeasure.vadd",
+     "no entry",
+     "MeasureTheory.Measure.instSMul"
+    ],
+    [
+     "MeasureTheory.isMulRightInvariant_smul_nnreal",
+     "MeasureTheory.isAddRightInvariant_smul_nnreal",
+     "no entry",
+     "MeasureTheory.Measure.instMulActionOfIsScalarTowerENNReal"
+    ],
+    [
+     "MonoidAlgebra.coeff_mul",
+     "AddMonoidAlgebra.coeff_mul",
+     "not a statement",
+     "application type mismatch"
+    ],
+    [
+     "MonoidAlgebra.coeff_mul_ofNat",
+     "AddMonoidAlgebra.coeff_mul_ofNat",
+     "not a statement",
+     "application type mismatch"
+    ],
+    [
+     "MonoidAlgebra.isScalarTower_monoidAlgebra",
+     "AddMonoidAlgebra.vaddAssocClass_addMonoidAlgebra",
+     "not a statement",
+     "application type mismatch"
+    ],
+    [
+     "MonoidAlgebra.lTensorAlgEquiv_symm_single",
+     "AddMonoidAlgebra.lTensorAlgEquiv_symm_single",
+     "no entry",
+     "AlgEquiv"
+    ],
+    [
+     "MonoidAlgebra.mapAlgEquiv_apply",
+     "AddMonoidAlgebra.mapAlgEquiv_apply",
+     "no entry",
+     "AlgEquiv"
+    ],
+    [
+     "MonoidAlgebra.mapRingEquiv_trans",
+     "AddMonoidAlgebra.mapRingEquiv_trans",
+     "no entry",
+     "RingEquiv"
+    ],
+    [
+     "MonoidAlgebra.ringEquivOfClass_symm_uniqueAlgEquiv",
+     "AddMonoidAlgebra.ringEquivOfClass_symm_uniqueAlgEquiv",
+     "no entry",
+     "RingEquiv"
+    ],
+    [
+     "MonoidAlgebra.single_commute_single",
+     "AddMonoidAlgebra.single_commute_single",
+     "not a statement",
+     "application type mismatch"
+    ],
+    [
+     "MulEquiv.coprodCongr_apply",
+     "AddEquiv.coprodCongr_apply",
+     "hole",
+     "63c649ca17c892e3dfc83467a5c8a381"
+    ],
+    [
+     "Subgroup.IsSubnormal.trans'",
+     "AddSubgroup.IsSubnormal.trans'",
+     "no entry",
+     "Subgroup.IsSubnormal"
+    ],
+    [
+     "Subgroup.isNilpotent_of_lowerCentralSeries_eq_bot",
+     "AddSubgroup.isNilpotent_of_lowerCentralSeries_eq_bot",
+     "no entry",
+     "Group.IsNilpotent"
+    ],
+    [
+     "TotalMonoidAlgebra.finsuppProd_single",
+     "TotalAddMonoidAlgebra.finsuppProd_single",
+     "no entry",
+     "CommSemiring.toCommMonoid"
+    ],
+    [
+     "mul_inv_lt_one_iff",
+     "add_neg_neg_iff",
+     "known",
+     "neg_add_neg_iff_lt"
+    ]
+   ],
+   "hidden": 1191,
+   "step": null,
+   "population": 15658,
+   "check": {
+    "declarations": 5419,
+    "filled": 1009,
+    "refused": [],
+    "more_axioms": [],
+    "sorry": 0,
+    "passed": true
+   },
+   "steps": [
+    {
+     "name": "find holes, `to_additive`, twins hidden",
+     "seconds": 173.52804272199864,
+     "peak_bytes": 8723480576
+    },
+    {
+     "name": "verify-holes",
+     "seconds": 34.961043137998786,
+     "peak_bytes": 8098705408
+    }
+   ],
+   "held": {
+    "found": true,
+    "filled": true
+   }
+  },
+  "to_dual": {
+   "pairs": 1000,
+   "found": 882,
+   "found_share": 0.882,
+   "filled": 785,
+   "filled_share": 0.8900226757369615,
+   "reasons": {
+    "application type mismatch": 52,
+    "the proof proves something else": 35,
+    "another axiom": 7,
+    "already there": 2,
+    "moves arguments too deep": 1
+   },
+   "misses": {
+    "its source is hidden too": 83,
+    "its translation is another statement the library does not have": 18,
+    "its translation is another theorem of the library": 8,
+    "the kernel refused its translation": 6,
+    "a constant has no entry": 3
+   },
+   "blockers": [
+    [
+     "WithBot.add",
+     1
+    ],
+    [
+     "WithBot.instNatCast",
+     1
+    ],
+    [
+     "WithTop.addCommMonoid",
+     1
+    ]
+   ],
+   "missed": [
+    [
+     "AddEquiv.coe_withBotCongr",
+     "AddEquiv.coe_withTopCongr",
+     "no entry",
+     "WithBot.add"
+    ],
+    [
+     "Antitone.le_rightLim",
+     "Antitone.leftLim_le",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Antitone.leftLim_le",
+     "Antitone.le_rightLim",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Comma.mapLeftIso_functor_obj_left",
+     "CategoryTheory.Comma.mapRightIso_functor_obj_right",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Comma.mapRightIso_functor_obj_right",
+     "CategoryTheory.Comma.mapLeftIso_functor_obj_left",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Comonad.right_counit",
+     "CategoryTheory.Monad.right_unit",
+     "hole",
+     "3ec2c6aff8a3cb70e6eafbe7bd14bdf9"
+    ],
+    [
+     "CategoryTheory.CostructuredArrow.homMk'_mk_comp",
+     "CategoryTheory.StructuredArrow.homMk'_mk_comp",
+     "not a statement",
+     "unknown constant Consilean.Hole.16.51"
+    ],
+    [
+     "CategoryTheory.CostructuredArrow.ofDiagEquivalence'_unitIso_hom_app_left",
+     "CategoryTheory.StructuredArrow.ofDiagEquivalence'_unitIso_inv_app_right",
+     "hole",
+     "ec76776a3d0962f6a6e2f195e25a1a37"
+    ],
+    [
+     "CategoryTheory.Functor.postcomposeWhiskerLeftMapCone_inv_hom",
+     "CategoryTheory.Functor.precomposeWhiskerLeftMapCocone_hom_hom",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Functor.precomposeWhiskerLeftMapCocone_hom_hom",
+     "CategoryTheory.Functor.postcomposeWhiskerLeftMapCone_inv_hom",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Functor.reflectsEpimorphisms_of_preserves_of_reflects",
+     "CategoryTheory.Functor.reflectsMonomorphisms_of_preserves_of_reflects",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Functor.reflectsMonomorphisms_of_preserves_of_reflects",
+     "CategoryTheory.Functor.reflectsEpimorphisms_of_preserves_of_reflects",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.IsIso.epi_of_iso",
+     "CategoryTheory.IsIso.mono_of_iso",
+     "known",
+     "CategoryTheory.Limits.image.compIso._proof_1"
+    ],
+    [
+     "CategoryTheory.IsIso.of_epi_section",
+     "CategoryTheory.IsIso.of_mono_retraction",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.IsIso.of_mono_retraction",
+     "CategoryTheory.IsIso.of_epi_section",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.Cocone.equivalenceOfReindexing_counitIso",
+     "CategoryTheory.Limits.Cone.equivalenceOfReindexing_counitIso",
+     "not a statement",
+     "unknown constant Consilean.Hole.20.30"
+    ],
+    [
+     "CategoryTheory.Limits.Cocone.equivalenceOfReindexing_unitIso",
+     "CategoryTheory.Limits.Cone.equivalenceOfReindexing_unitIso",
+     "not a statement",
+     "unknown constant Consilean.Hole.20.32"
+    ],
+    [
+     "CategoryTheory.Limits.Cocone.ofPushoutCocone_\u03b9",
+     "CategoryTheory.Limits.Cone.ofPullbackCone_\u03c0",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.Cone.ofPullbackCone_\u03c0",
+     "CategoryTheory.Limits.Cocone.ofPushoutCocone_\u03b9",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.coconeLeftOpOfCone_\u03b9_app",
+     "CategoryTheory.Limits.coneLeftOpOfCocone_\u03c0_app",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.coconeRightOpOfConeEquiv_functor_obj",
+     "CategoryTheory.Limits.coneRightOpOfCoconeEquiv_functor_obj",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.coconeUnopOfConeEquiv_counitIso",
+     "CategoryTheory.Limits.coneUnopOfCoconeEquiv_counitIso",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.coequalizerComparison_map_desc",
+     "CategoryTheory.Limits.map_lift_equalizerComparison",
+     "hole",
+     "7e9ba175e8896118fb09aa90bb793e89"
+    ],
+    [
+     "CategoryTheory.Limits.cokernelCompIsIso_hom",
+     "CategoryTheory.Limits.kernelIsIsoComp_inv",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.coneLeftOpOfCocone_\u03c0_app",
+     "CategoryTheory.Limits.coconeLeftOpOfCone_\u03b9_app",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.coneRightOpOfCoconeEquiv_functor_obj",
+     "CategoryTheory.Limits.coconeRightOpOfConeEquiv_functor_obj",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.coneUnopOfCoconeEquiv_counitIso",
+     "CategoryTheory.Limits.coconeUnopOfConeEquiv_counitIso",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.hasProducts_shrink",
+     "CategoryTheory.Limits.hasCoproducts_shrink",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.has_smallest_coproducts_of_hasCoproducts",
+     "CategoryTheory.Limits.has_smallest_products_of_hasProducts",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.instEpiSnd",
+     "CategoryTheory.Limits.instMonoInr",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.instMonoInr",
+     "CategoryTheory.Limits.instEpiSnd",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.kernelIsIsoComp_inv",
+     "CategoryTheory.Limits.cokernelCompIsIso_hom",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.kernelMap_comp_preservesKernelIso_inv",
+     "CategoryTheory.Limits.preservesCokernelIso_comp_cokernelMap",
+     "hole",
+     "a525a6b9a4741b684c38cb489cc126aa"
+    ],
+    [
+     "CategoryTheory.Limits.limitConeOfUnique_isLimit_lift",
+     "CategoryTheory.Limits.colimitCoconeOfUnique_isColimit_desc",
+     "hole",
+     "cf542296cd902b0955caac9bd112035b"
+    ],
+    [
+     "CategoryTheory.Limits.pullbackSymmetry_of_mono_eq",
+     "CategoryTheory.Limits.pushoutSymmetry_of_epi_eq",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.pushout.map_comp",
+     "CategoryTheory.Limits.pullback.map_comp",
+     "hole",
+     "a8a5a51ce1c378e57c4157346782c7c2"
+    ],
+    [
+     "CategoryTheory.Limits.pushoutSymmetry_of_epi_eq",
+     "CategoryTheory.Limits.pullbackSymmetry_of_mono_eq",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.walkingCospanOpEquiv_functor_obj",
+     "CategoryTheory.Limits.walkingSpanOpEquiv_functor_obj",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.walkingSpanOpEquiv_functor_obj",
+     "CategoryTheory.Limits.walkingCospanOpEquiv_functor_obj",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.Limits.\u03b9_coproductUniqueIso_hom",
+     "CategoryTheory.Limits.productUniqueIso_inv_\u03c0",
+     "hole",
+     "e65c710f77a3430950f46cca40052b70"
+    ],
+    [
+     "CategoryTheory.Monad.Algebra.Hom.ext'",
+     "CategoryTheory.Comonad.Coalgebra.Hom.ext'",
+     "known",
+     "CategoryTheory.Comonad.Coalgebra.Hom.ext"
+    ],
+    [
+     "CategoryTheory.Under.postEquiv_unitIso",
+     "CategoryTheory.Over.postEquiv_unitIso",
+     "not a statement",
+     "unknown constant Consilean.Hole.29.15"
+    ],
+    [
+     "CategoryTheory.WithInitial.opEquiv_unitIso_hom_app",
+     "CategoryTheory.WithTerminal.opEquiv_unitIso_inv_app",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.WithTerminal.opEquiv_unitIso_inv_app",
+     "CategoryTheory.WithInitial.opEquiv_unitIso_hom_app",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.eq_of_comp_left_eq'",
+     "CategoryTheory.eq_of_comp_right_eq'",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CategoryTheory.eq_of_comp_right_eq'",
+     "CategoryTheory.eq_of_comp_left_eq'",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "ComplexShape.Embedding.next_f_of_not_boundaryLE",
+     "ComplexShape.Embedding.prev_f_of_not_boundaryGE",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "ComplexShape.Embedding.prev_f_of_not_boundaryGE",
+     "ComplexShape.Embedding.next_f_of_not_boundaryLE",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "ConcaveOn.right_le_of_le_left'",
+     "ConvexOn.le_right_of_left_le'",
+     "hole",
+     "c272d658b5207af394415514e388b2bf"
+    ],
+    [
+     "ConditionallyCompletePartialOrderSup.isLUB_csSup_of_directed",
+     "ConditionallyCompletePartialOrderInf.isGLB_csInf_of_directed",
+     "known",
+     "DirectedOn.isGLB_csInf"
+    ],
+    [
+     "ConvexOn.le_left_of_right_le''",
+     "ConcaveOn.left_le_of_le_right''",
+     "known",
+     "ConcaveOn.right_le_of_le_left''"
+    ],
+    [
+     "ConvexOn.le_max_of_mem_Icc",
+     "ConcaveOn.min_le_of_mem_Icc",
+     "hole",
+     "82f777e27efc84e4963c3fb20a91b32c"
+    ],
+    [
+     "CovBy.isAtom",
+     "CovBy.isCoatom",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CovBy.isCoatom",
+     "CovBy.isAtom",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "CovBy.succ_eq",
+     "CovBy.pred_eq",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Finset.Ici_codisjoint_Ico",
+     "Finset.Iic_disjoint_Ioc",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Finset.Iic_disjoint_Ioc",
+     "Finset.Ici_codisjoint_Ico",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Finset.exists_maximal",
+     "Finset.exists_minimal",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Finset.exists_minimal",
+     "Finset.exists_maximal",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Function.not_argmax_lt",
+     "Function.not_lt_argmin",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Function.not_lt_argmin",
+     "Function.not_argmax_lt",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Icc_mem_nhdsGE",
+     "Icc_mem_nhdsLE",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Icc_mem_nhdsLE",
+     "Icc_mem_nhdsGE",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "IsLeftContinuous.fun_add",
+     "IsRightContinuous.fun_add",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "IsLeftContinuousOn.fun_inv",
+     "IsRightContinuousOn.fun_inv",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "IsLowerSet.inter",
+     "IsUpperSet.inter",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "IsMaxOn.isLocalMaxOn",
+     "IsMinOn.isLocalMinOn",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "IsMinOn.isLocalMinOn",
+     "IsMaxOn.isLocalMaxOn",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "IsRightContinuous.fun_add",
+     "IsLeftContinuous.fun_add",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "IsRightContinuousOn.fun_inv",
+     "IsLeftContinuousOn.fun_inv",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "IsUpperSet.inter",
+     "IsLowerSet.inter",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "LE.le.antisymm'",
+     "LE.le.antisymm",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "LinearOrder.strictConcaveOn_of_lt",
+     "LinearOrder.strictConvexOn_of_lt",
+     "hole",
+     "d946bd8e52c6eda3283ac9d4976608c0"
+    ],
+    [
+     "List.argmax_cons",
+     "List.argmin_cons",
+     "not a statement",
+     "application type mismatch"
+    ],
+    [
+     "List.argmin_concat",
+     "List.argmax_concat",
+     "not a statement",
+     "application type mismatch"
+    ],
+    [
+     "MaxTropical.untrop_injective",
+     "MinTropical.untrop_injective",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "MaxTropical.untrop_zero",
+     "MinTropical.untrop_zero",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "MinTropical.injective_untrop",
+     "MaxTropical.injective_untrop",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "MinTropical.untrop_zero",
+     "MaxTropical.untrop_zero",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "MonotoneOn.quasiconcaveOn",
+     "MonotoneOn.quasiconvexOn",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "MonotoneOn.quasiconvexOn",
+     "MonotoneOn.quasiconcaveOn",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Order.Ioc_pred_left_of_not_isMin",
+     "Order.Ico_succ_right_of_not_isMax",
+     "known",
+     "Set.Ico_succ_right_eq_Icc_of_not_isMax"
+    ],
+    [
+     "Order.Ioo_succ_right",
+     "Order.Ioo_pred_left",
+     "known",
+     "Set.Ioo_pred_left_eq_Ico"
+    ],
+    [
+     "Order.IsPredPrelimit.lt_iff_nonempty_Ioo",
+     "Order.IsSuccPrelimit.lt_iff_nonempty_Ioo",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Order.IsSuccPrelimit.lt_iff_exists_lt",
+     "Order.IsPredPrelimit.lt_iff_exists_lt",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Order.lt_succ_iff_ne_top",
+     "Order.pred_lt_iff_ne_bot",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Order.pred_eq_of_covBy",
+     "Order.succ_eq_of_covBy",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Order.pred_lt_iff_ne_bot",
+     "Order.lt_succ_iff_ne_top",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "OrderDual.instIsAtomic",
+     "OrderDual.instIsCoatomic",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "OrderDual.instIsCoatomic",
+     "OrderDual.instIsAtomic",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "PredOrder.nhdsGE_eq_nhds",
+     "SuccOrder.nhdsLE_eq_nhds",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Set.Finite.exists_minimal",
+     "Set.Finite.exists_maximal",
+     "hole",
+     "e39a927a95d99b95809a089477b31a8a"
+    ],
+    [
+     "Set.insert_Ico_succ_left_eq_Ico",
+     "Set.insert_Ioc_pred_right_eq_Ioc",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "Set.insert_Ioc_pred_right_eq_Ioc",
+     "Set.insert_Ico_succ_left_eq_Ico",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "StrictConcaveOn.lt_map_sum_iff_of_nonneg",
+     "StrictConvexOn.map_sum_lt_iff_of_nonneg",
+     "hole",
+     "b64554fde23896099e162231b3dfa989"
+    ],
+    [
+     "StrictConcaveOn.lt_map_sum_iff_of_pos'",
+     "StrictConvexOn.map_sum_lt_iff_of_pos'",
+     "hole",
+     "44e92421d485b984e8c3180bc4446deb"
+    ],
+    [
+     "StrictConvexOn.map_sum_lt",
+     "StrictConcaveOn.lt_map_sum",
+     "hole",
+     "b042c727d69745e02f8418e6c9206806"
+    ],
+    [
+     "SuccOrder.nhdsLE_eq_nhds",
+     "PredOrder.nhdsGE_eq_nhds",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "WithBot.unbotD_ofNat",
+     "WithTop.untopD_ofNat",
+     "no entry",
+     "WithBot.instNatCast"
+    ],
+    [
+     "WithTop.instIsOrderedAddMonoid",
+     "WithBot.instIsOrderedAddMonoid",
+     "no entry",
+     "WithTop.addCommMonoid"
+    ],
+    [
+     "bddAbove_lowerClosure",
+     "bddBelow_upperClosure",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "bddBelow_upperClosure",
+     "bddAbove_lowerClosure",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "biInf_le_eq_iInf",
+     "biSup_le_eq_iSup",
+     "hole",
+     "8f297882576ca4c7d6a2ab2174a07628"
+    ],
+    [
+     "cbiInf_eq_of_forall_not",
+     "cbiSup_eq_of_forall_not",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "cbiSup_eq_of_forall_not",
+     "cbiInf_eq_of_forall_not",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "ciInf_pos",
+     "ciSup_pos",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "ciSup_pos",
+     "ciInf_pos",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "concaveOn_iff_pairwise_pos",
+     "convexOn_iff_pairwise_pos",
+     "hole",
+     "199b92aba73f4b68435ae6788e82fd40"
+    ],
+    [
+     "convexOn_iff_div",
+     "concaveOn_iff_div",
+     "hole",
+     "bde056f12f01f5992bfe2cb32c1c3fef"
+    ],
+    [
+     "exists_isGLB_iff_isGLB_sInf",
+     "exists_isLUB_iff_isLUB_sSup",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "exists_isLUB_iff_isLUB_sSup",
+     "exists_isGLB_iff_isGLB_sInf",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "exists_pred_iterate_or",
+     "exists_succ_iterate_or",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "exists_succ_iterate_or",
+     "exists_pred_iterate_or",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "inf_le_iff",
+     "le_sup_iff",
+     "known",
+     "le_max_iff"
+    ],
+    [
+     "instClosedIciTopologyOrderDual",
+     "instClosedIicTopologyOrderDual",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "instClosedIicTopologyOrderDual",
+     "instClosedIciTopologyOrderDual",
+     "hidden or unchanged",
+     ""
+    ],
+    [
+     "le_of_le_of_eq",
+     "le_of_le_of_eq''",
+     "known",
+     "Mathlib.Tactic.IntervalCases.of_le_left"
+    ],
+    [
+     "smul_pos",
+     "smul_neg_of_pos_of_neg",
+     "hole",
+     "03f1f5420318873ba2584470cccc81b2"
+    ]
+   ],
+   "hidden": 1256,
+   "step": null,
+   "population": 11576,
+   "check": {
+    "declarations": 20885,
+    "filled": 813,
+    "refused": [],
+    "more_axioms": [],
+    "sorry": 0,
+    "passed": true
+   },
+   "steps": [
+    {
+     "name": "find holes, `to_dual`, twins hidden",
+     "seconds": 176.4865662260272,
+     "peak_bytes": 8826392576
+    },
+    {
+     "name": "verify-holes",
+     "seconds": 33.77256929501891,
+     "peak_bytes": 8154390528
+    }
+   ],
+   "held": {
+    "found": true,
+    "filled": true
+   }
+  }
+ },
+ "later": {
+  "parts": {
+   "to_additive": {
+    "twins": 16,
+    "listed": 14,
+    "filled": 14,
+    "share": 0.875,
+    "misses": {
+     "a constant has no entry": 2
+    },
+    "rows": [
+     {
+      "source": "Group.nilpotencyClass_le_one_of_isSimple_of_isNilpotent",
+      "target": "AddGroup.nilpotencyClass_le_one_of_isSimple_of_isNilpotent",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "IsMulTorsionFree.pow_right_inj",
+      "target": "IsAddTorsionFree.nsmul_left_inj",
+      "found": "filled"
+     },
+     {
+      "source": "IsMulTorsionFree.pow_right_injective",
+      "target": "IsAddTorsionFree.nsmul_left_injective",
+      "found": "filled"
+     },
+     {
+      "source": "PresentedGroup.closure_rels_subset_ker",
+      "target": "PresentedAddGroup.closure_rels_subset_ker",
+      "found": "filled"
+     },
+     {
+      "source": "PresentedGroup.to_group_eq_one_of_mem_closure",
+      "target": "PresentedAddGroup.to_addGroup_eq_zero_of_mem_closure",
+      "found": "filled"
+     },
+     {
+      "source": "ProfiniteGrp.isIso_toLimit",
+      "target": "ProfiniteAddGrp.isIso_toLimit",
+      "found": "filled"
+     },
+     {
+      "source": "ProfiniteGrp.toLimit_surjective",
+      "target": "ProfiniteAddGrp.toLimit_surjective",
+      "found": "filled"
+     },
+     {
+      "source": "Subgroup.normal_of_index_eq_one",
+      "target": "AddSubgroup.normal_of_index_eq_zero",
+      "found": "filled"
+     },
+     {
+      "source": "Subgroup.normal_of_index_eq_two",
+      "target": "AddSubgroup.normal_of_index_eq_two",
+      "found": "filled"
+     },
+     {
+      "source": "ULift.isScalarTower",
+      "target": "ULift.vaddAssocClass",
+      "found": "filled"
+     },
+     {
+      "source": "ULift.isScalarTower'",
+      "target": "ULift.vaddAssocClass'",
+      "found": "filled"
+     },
+     {
+      "source": "ULift.isScalarTower''",
+      "target": "ULift.vaddAssocClass''",
+      "found": "filled"
+     },
+     {
+      "source": "WithConv.ofConv_smul",
+      "target": "WithConv.ofConv_vadd",
+      "found": "filled"
+     },
+     {
+      "source": "WithConv.toConv_smul",
+      "target": "WithConv.toConv_vadd",
+      "found": "filled"
+     },
+     {
+      "source": "instIsCyclicOfIsSimpleGroupOfIsNilpotent",
+      "target": "instIsAddCyclicOfIsSimpleAddGroupOfIsNilpotent",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "instIsMulCommutativeQuotientSubgroupCommutator",
+      "target": "instIsAddCommutativeQuotientAddSubgroupAddCommutator",
+      "found": "filled"
+     }
+    ]
+   },
+   "to_dual": {
+    "twins": 64,
+    "listed": 19,
+    "filled": 17,
+    "share": 0.296875,
+    "misses": {
+     "a constant has no entry": 23,
+     "the kernel refused its translation": 14,
+     "no theory pair fits its source": 6,
+     "its translation is another statement the library does not have": 2
+    },
+    "rows": [
+     {
+      "source": "CategoryTheory.IsFiltered.isDirectedOrder",
+      "target": "CategoryTheory.IsCofiltered.isCodirectedOrder",
+      "found": "its translation is another statement the library does not have"
+     },
+     {
+      "source": "CategoryTheory.IsSplitEqualizer.asFork_\u03b9",
+      "target": "CategoryTheory.IsSplitCoequalizer.asCofork_\u03b9",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.Fork.IsLimit.mk_lift",
+      "target": "CategoryTheory.Limits.Cofork.IsColimit.mk_desc",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.Fork.hom_comp_\u03b9",
+      "target": "CategoryTheory.Limits.Cofork.\u03c0_comp_hom",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.Fork.isoForkOf\u03b9_hom_hom",
+      "target": "CategoryTheory.Limits.Cofork.isoCoforkOf\u03c0_inv_hom",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.Fork.isoForkOf\u03b9_inv_hom",
+      "target": "CategoryTheory.Limits.Cofork.isoCoforkOf\u03c0_hom_hom",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.KernelFork.app_one",
+      "target": "CategoryTheory.Limits.CokernelCofork.app_zero",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_map_term",
+      "target": "CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_map_init",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_obj_none",
+      "target": "CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_obj_none",
+      "found": "no theory pair fits its source"
+     },
+     {
+      "source": "CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_obj_some",
+      "target": "CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_obj_some",
+      "found": "no theory pair fits its source"
+     },
+     {
+      "source": "CategoryTheory.Limits.instIsSplitMonoDiag",
+      "target": "CategoryTheory.Limits.instIsSplitEpiCodiag",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.instPreservesLimitsOfShapeOppositeOfIsGroupoid",
+      "target": "CategoryTheory.Limits.instPreservesColimitsOfShapeOppositeOfIsGroupoid",
+      "found": "no theory pair fits its source"
+     },
+     {
+      "source": "CategoryTheory.Limits.isIso_limit_cone_parallelPair_of_epi",
+      "target": "CategoryTheory.Limits.isIso_colimit_cocone_parallelPair_of_mono",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.opCoproductIsoProduct'_hom_comp_proj",
+      "target": "CategoryTheory.Limits.inj_comp_opProductIsoCoproduct'_inv",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.opCoproductIsoProduct_hom_comp_\u03c0",
+      "target": "CategoryTheory.Limits.\u03b9_comp_opProductIsoCoproduct'_inv",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.prod.comp_diag",
+      "target": "CategoryTheory.Limits.coprod.codiag_comp",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.prod.leftUnitor_hom_naturality",
+      "target": "CategoryTheory.Limits.coprod.leftUnitor_inv_naturality",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.prod.leftUnitor_inv_naturality",
+      "target": "CategoryTheory.Limits.coprod.leftUnitor_hom_naturality",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.prod.rightUnitor_hom_naturality",
+      "target": "CategoryTheory.Limits.coprod.rightUnitor_inv_naturality",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.prodComparison_natural_of_natTrans",
+      "target": "CategoryTheory.Limits.coprodComparison_natural_of_natTrans",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Limits.pullbackComparison_comp",
+      "target": "CategoryTheory.Limits.pushoutComparison_comp",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Monad.algebra_epi_of_epi",
+      "target": "CategoryTheory.Comonad.coalgebra_mono_of_mono",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "CategoryTheory.Monad.algebra_mono_of_mono",
+      "target": "CategoryTheory.Comonad.coalgebra_epi_of_epi",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "CategoryTheory.MonadHom.comp_toNatTrans",
+      "target": "CategoryTheory.ComonadHom.comp_toNatTrans",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "CategoryTheory.Over.coe_hom",
+      "target": "CategoryTheory.Under.coe_hom",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Over.mapCongr_hom_app_left",
+      "target": "CategoryTheory.Under.mapCongr_inv_app_right",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Over.mapCongr_inv_app_left",
+      "target": "CategoryTheory.Under.mapCongr_hom_app_right",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.Over.mapCongr_rfl",
+      "target": "CategoryTheory.Under.mapCongr_rfl",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "CategoryTheory.StructuredArrow.instFaithfulObjCompPost",
+      "target": "CategoryTheory.CostructuredArrow.instFaithfulObjCompPost",
+      "found": "no theory pair fits its source"
+     },
+     {
+      "source": "CategoryTheory.StructuredArrow.instFullObjCompPostOfFaithful",
+      "target": "CategoryTheory.CostructuredArrow.instFullObjCompPostOfFaithful",
+      "found": "no theory pair fits its source"
+     },
+     {
+      "source": "CategoryTheory.WithTerminal.subsingleton_hom",
+      "target": "CategoryTheory.WithInitial.subsingleton_hom",
+      "found": "no theory pair fits its source"
+     },
+     {
+      "source": "ChainComplex.mkAux_eq_shortComplex_mk_d_comp_d",
+      "target": "CochainComplex.mkAux_eq_shortComplex_mk_d_comp_d",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "ChainComplex.mk_congr_succ_X\u2083",
+      "target": "CochainComplex.mk_congr_pred_X\u2083",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "DirectedOn.isCofinalFor_fst_image_prod_snd_image",
+      "target": "DirectedOn.isCoinitialFor_fst_image_prod_snd_image",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.Icc_filter_lt_of_lt_right",
+      "target": "Finset.Icc_filter_lt_of_right_lt",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.Ico_disjoint_Ico_consecutive",
+      "target": "Finset.Ioc_codisjoint_Ioc_consecutive",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.Ico_filter_le_left",
+      "target": "Finset.Ioc_filter_right_le",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.Ico_filter_le_of_le_left",
+      "target": "Finset.Ioc_filter_le_of_right_le",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.Ico_filter_le_of_left_le",
+      "target": "Finset.Ioc_filter_le_of_le_right",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.Ico_filter_le_of_right_le",
+      "target": "Finset.Ioc_filter_le_of_le_left",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.Ico_filter_lt_of_le_left",
+      "target": "Finset.Ioc_filter_lt_of_right_le",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.Ico_filter_lt_of_le_right",
+      "target": "Finset.Ioc_filter_lt_of_left_le",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.Ico_filter_lt_of_right_le",
+      "target": "Finset.Ioc_filter_lt_of_le_left",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.Iic_disjoint_Ioc",
+      "target": "Finset.Ici_codisjoint_Ico",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.Ioc_disjoint_Ioc_of_le",
+      "target": "Finset.Ico_codisjoint_Ico_of_le",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.Ioc_filter_lt_of_lt_right",
+      "target": "Finset.Ico_filter_lt_of_right_lt",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.disjoint_Ioi_Iio",
+      "target": "Finset.codisjoint_Iio_Ioi",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.exists_le",
+      "target": "Finset.exists_ge",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.image_subset_Iic_sup",
+      "target": "Finset.image_subset_Ici_inf",
+      "found": "filled"
+     },
+     {
+      "source": "Finset.prod_add_ordered",
+      "target": "Finset.prod_add_ordered'",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "Finset.prod_one_add_ordered",
+      "target": "Finset.prod_one_add_ordered'",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "Finset.prod_one_sub_ordered",
+      "target": "Finset.prod_one_sub_ordered'",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "Finset.prod_sub_ordered",
+      "target": "Finset.prod_sub_ordered'",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "Finset.subset_Iic_sup_id",
+      "target": "Finset.subset_Ici_inf_id",
+      "found": "filled"
+     },
+     {
+      "source": "IsCoatom.sup_eq_top_of_ne",
+      "target": "IsAtom.inf_eq_bot_of_ne",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "IsSimpleOrder.bot_ne_top",
+      "target": "IsSimpleOrder.top_ne_bot",
+      "found": "open"
+     },
+     {
+      "source": "IsSimpleOrder.eq_bot_or_eq_top",
+      "target": "eq_top_or_eq_bot",
+      "found": "open"
+     },
+     {
+      "source": "IsStronglyAtomic.exists_covBy_le_of_lt",
+      "target": "IsStronglyCoatomic.exists_covBy_le_of_gt",
+      "found": "its translation is another statement the library does not have"
+     },
+     {
+      "source": "Monotone.upperBounds_image_of_directedOn_prod",
+      "target": "Monotone.lowerBounds_image_of_directedOn_prod",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "WithBot.lt_succ",
+      "target": "WithTop.pred_lt",
+      "found": "a constant has no entry"
+     },
+     {
+      "source": "exists_covBy_le_of_lt",
+      "target": "exists_covBy_le_of_gt",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "exists_le_covBy_of_lt",
+      "target": "exists_le_covBy_of_gt",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "tprod_one_add_ordered",
+      "target": "tprod_one_add_ordered'",
+      "found": "the kernel refused its translation"
+     },
+     {
+      "source": "tprod_one_sub_ordered",
+      "target": "tprod_one_sub_ordered'",
+      "found": "the kernel refused its translation"
+     }
+    ]
+   }
+  },
+  "dropped": {
+   "to_additive": {
+    "the twin is older": 14539,
+    "the source is new": 949,
+    "the source changed": 6,
+    "the statement needs a newer constant": 148
+   },
+   "to_dual": {
+    "the twin is older": 10829,
+    "the source is new": 618,
+    "the source changed": 31,
+    "an older theorem has the statement": 23,
+    "the statement needs a newer constant": 11
+   }
+  },
+  "checks": {
+   "to_additive": {
+    "declarations": 4646,
+    "filled": 876,
+    "refused": [],
+    "more_axioms": [],
+    "sorry": 0,
+    "passed": true
+   },
+   "to_dual": {
+    "declarations": 10558,
+    "filled": 1079,
+    "refused": [],
+    "more_axioms": [],
+    "sorry": 0,
+    "passed": true
+   }
+  },
+  "steps": [
+   {
+    "name": "holes",
+    "seconds": 286.8939994050015,
+    "peak_bytes": 8028315648
+   },
+   {
+    "name": "verify-holes",
+    "seconds": 158.39165112900082,
+    "peak_bytes": 7232581632
+   },
+   {
+    "name": "export-holes",
+    "seconds": 0.37808778099133633,
+    "peak_bytes": 94044160
+   },
+   {
+    "name": "compare",
+    "seconds": 348.60890627800836,
+    "peak_bytes": 11607617536
+   },
+   {
+    "name": "holes",
+    "seconds": 396.71845384902554,
+    "peak_bytes": 9788571648
+   },
+   {
+    "name": "verify-holes",
+    "seconds": 100.58134381999844,
+    "peak_bytes": 7485734912
+   },
+   {
+    "name": "export-holes",
+    "seconds": 0.5612879020045511,
+    "peak_bytes": 137752576
+   },
+   {
+    "name": "compare",
+    "seconds": 339.7700207150192,
+    "peak_bytes": 11627585536
+   }
+  ],
+  "twins": 80,
+  "listed": 33,
+  "share": 0.4125,
+  "held": false
+ },
+ "held": false
+}
