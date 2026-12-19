@@ -6,6 +6,7 @@
 #   sh container/sprint12.sh trial [key]  look for faults on pairs that are not scored
 #   sh container/sprint12.sh gates        the gates that come before scoring
 #   sh container/sprint12.sh measure      both tests, once
+#   sh container/sprint12.sh library      the holes of the whole library, with no threshold
 #   sh container/sprint12.sh tables       write the tables again from the recorded results
 #
 # The library, its image and its recorded hashes are those of container/sprint7.sh.
@@ -76,6 +77,12 @@ case "${1:-}" in
         wait $!
         run 8 24g ro $main later-newer
         run 1 4g rw $main measure ;;
+    library)
+        both library-key
+        # Four searches at once for each key, so the keys take turns.
+        run 8 26g ro $main library-exact to_additive
+        run 8 26g ro $main library-exact to_dual
+        run 1 4g rw $main library ;;
     tables) run 1 4g rw $main gates; run 1 4g rw $main measure ;;
-    *) echo "usage: sh container/sprint12.sh extras|planted|trial|gates|measure|tables" >&2; exit 2 ;;
+    *) echo "usage: sh container/sprint12.sh extras|planted|trial|gates|measure|library|tables" >&2; exit 2 ;;
 esac

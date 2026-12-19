@@ -285,6 +285,39 @@ def filled_in_order(holes: list[dict]) -> list[dict]:
     return first
 
 
+def ask_exact(out: Path, tried: list[dict], prefix: str) -> tuple[dict[str, dict[str, str]], list[lean.Step]]:
+    """The answer of `exact?` for each filled hole, by the name of its statement."""
+    root, cache = repo_root(), lean.cache_dir()
+
+    def search(part: int) -> tuple[lean.Step, Path]:
+        names, answers = cache / f"{prefix}-exact-{part}.txt", cache / f"{prefix}-exact-{part}.tsv"
+        names.write_text("".join(f"{row['name']}\n" for row in tried[part::SEARCHERS]), encoding="utf-8")
+        env = {"CONSILEAN_PROOFS": f"{out}.olean"}
+        return lean.script(root, "ExactHoles", answers, names=names, label=f"exact-{part}", env=env), answers
+
+    with ThreadPoolExecutor(SEARCHERS) as pool:
+        found = list(pool.map(search, range(SEARCHERS)))
+    answers = {row["name"]: row for _, path in found for row in rows_of(path)}
+    if set(answers) != {row["name"] for row in tried}:
+        raise RuntimeError("`exact?` did not answer for every hole")
+    return answers, [step for step, _ in found]
+
+
+def review_rows(tried: list[dict], answers: dict[str, dict[str, str]], prefix: str) -> tuple[list[dict], lean.Step]:
+    """The first filled holes that `exact?` did not close, with the theorem each comes from."""
+    cache = lean.cache_dir()
+    sheet = [row for row in tried if answers[row["name"]]["answer"] != "closed"][:SHEET]
+    listed, signatures = cache / f"{prefix}-sheet.txt", cache / f"{prefix}-sheet.tsv"
+    listed.write_text("\n".join(sorted({row["source"] for row in sheet})) + "\n", encoding="utf-8")
+    step = lean.script(repo_root(), "Statements", signatures, names=listed)
+    signature = dict(line.split("\t", 1) for line in signatures.read_text(encoding="utf-8").splitlines() if line)
+    rows = [
+        {**{k: row[k] for k in ("source", "from", "to")}, "signature": signature[row["source"]], "statement": answers[row["name"]]["statement"]}
+        for row in sheet
+    ]
+    return rows, step
+
+
 def library(namespace: str) -> dict:
     root, cache = repo_root(), lean.cache_dir()
     out = cache / "h8-library"
@@ -299,32 +332,15 @@ def library(namespace: str) -> dict:
 
     tried = filled_in_order(holes)[:TRIED]
 
-    def search(part: int) -> tuple[lean.Step, Path]:
-        names, answers = cache / f"h8-exact-{part}.txt", cache / f"h8-exact-{part}.tsv"
-        names.write_text("".join(f"{row['name']}\n" for row in tried[part::SEARCHERS]), encoding="utf-8")
-        env = {"CONSILEAN_PROOFS": f"{out}.olean"}
-        return lean.script(root, "ExactHoles", answers, names=names, label=f"exact-{part}", env=env), answers
-
-    with ThreadPoolExecutor(SEARCHERS) as pool:
-        found = list(pool.map(search, range(SEARCHERS)))
-    steps += [step for step, _ in found]
-    answers = {row["name"]: row for _, path in found for row in rows_of(path)}
-    if set(answers) != {row["name"] for row in tried}:
-        raise RuntimeError("`exact?` did not answer for every hole")
+    answers, found = ask_exact(out, tried, "h8")
+    steps += found
     result["exact"] = {
         "filled": sum(c["filled"] for c in result["counts"].values()),
         "tried": len(tried),
         "answers": dict(Counter(answers[row["name"]]["answer"] for row in tried).most_common()),
     }
-    sheet = [row for row in tried if answers[row["name"]]["answer"] != "closed"][:SHEET]
-    listed, signatures = cache / "h8-sheet.txt", cache / "h8-sheet.tsv"
-    listed.write_text("\n".join(sorted({row["source"] for row in sheet})) + "\n", encoding="utf-8")
-    steps.append(lean.script(root, "Statements", signatures, names=listed))
-    signature = dict(line.split("\t", 1) for line in signatures.read_text(encoding="utf-8").splitlines() if line)
-    result["sheet"] = [
-        {**{k: row[k] for k in ("source", "from", "to")}, "signature": signature[row["source"]], "statement": answers[row["name"]]["statement"]}
-        for row in sheet
-    ]
+    result["sheet"], step = review_rows(tried, answers, "h8")
+    steps.append(step)
     result["steps"] = steps
     return result
 

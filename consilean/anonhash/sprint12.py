@@ -219,13 +219,71 @@ def measure() -> dict:
     return {"hidden": hidden, "later": later, "held": all(held)}
 
 
+def library_key(namespace: str, key: str) -> None:
+    """The holes of the whole library under one key, and what `exact?` says of some."""
+    root, cache = repo_root(), lean.cache_dir()
+    out = cache / f"h10-library-{key}"
+    steps = [lean.find_holes(root, [namespace], out, recipe=recipe("h7"), table=cache / "h7.tsv", key=key_path(key), extras=extras_path(key))]
+    check = sprint10.verify(out, [namespace])
+    steps.append(check.pop("step"))
+    sprint11.save(cache / f"h10-library-{key}.json", {"check": check, "steps": steps})
+
+
+def library_exact(key: str) -> None:
+    """`exact?` on some filled holes of the recorded library run, and the review sheet."""
+    cache = lean.cache_dir()
+    out = cache / f"h10-library-{key}"
+    tried = sprint10.filled_in_order(sprint10.load_holes(out))[: sprint10.TRIED]
+    answers, steps = sprint10.ask_exact(out, tried, f"h10-{key}")
+    sheet, step = sprint10.review_rows(tried, answers, f"h10-{key}")
+    counts = dict(Counter(answers[row["name"]]["answer"] for row in tried).most_common())
+    sprint11.save(cache / f"h10-exact-{key}.json", {"tried": len(tried), "answers": counts, "sheet": sheet, "steps": [*steps, step]})
+
+
+def by_module(sources: list[str], module: dict[str, str]) -> list[tuple[str, list[str]]]:
+    """Sources of filled holes under the module each is in. Modules with the most come first."""
+    found: dict[str, list[str]] = {}
+    for source in sorted(sources):
+        found.setdefault(module[source], []).append(source)
+    return sorted(found.items(), key=lambda item: (-len(item[1]), item[0]))
+
+
+def library() -> dict[str, dict]:
+    """Puts the recorded library runs together. Runs nothing."""
+    cache = lean.cache_dir()
+    table = load_table(cache / "h7.tsv")
+    module = dict(zip(table.name, table.module, strict=True))
+    result = {}
+    for key in KEYS:
+        out = cache / f"h10-library-{key}"
+        groups = [rows[0] for rows in sprint10.by_statement(sprint10.load_holes(out))]
+        filled = [row for row in groups if row["verdict"] == "filled"]
+        still = [row for row in groups if row["verdict"] != "filled"]
+        blockers = Counter((row["reason"], row["constant"]) for row in still)
+        run, exact = (json.loads((cache / f"h10-{part}-{key}.json").read_text(encoding="utf-8")) for part in ("library", "exact"))
+        result[key] = {
+            "statements": len(groups),
+            "filled": len(filled),
+            "open": len(still),
+            "attempts": sprint10.count_attempts(Path(f"{out}.attempts")),
+            "reasons": dict(Counter(row["reason"] for row in still).most_common()),
+            "blockers": [[*pair, n] for pair, n in sorted(blockers.items(), key=lambda item: (-item[1], item[0]))[:20]],
+            "modules": by_module([row["source"] for row in filled], module),
+            "check": run["check"],
+            "exact": {name: exact[name] for name in ("tried", "answers")},
+            "sheet": exact["sheet"],
+            "steps": [*run["steps"], *exact["steps"]],
+        }
+    return result
+
+
 def main() -> None:
     from consilean.anonhash import render12
 
     on_newer = {"gate-swapped": gate_swapped, "gate-learned": gate_learned, "later-newer": later_newer}
-    with_key = {"trial": trial, "measure-key": measure_key}
+    with_key = {"trial": trial, "measure-key": measure_key, "library-key": library_key}
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("extras", "extras-older", "planted", *on_newer, *with_key, "later-older", "gates", "measure"))
+    parser.add_argument("command", choices=("extras", "extras-older", "planted", *on_newer, *with_key, "library-exact", "later-older", "gates", "measure", "library"))
     parser.add_argument("key", nargs="?", choices=tuple(KEYS))
     options = parser.parse_args()
     if not lean.in_container():
@@ -248,6 +306,9 @@ def main() -> None:
     if options.command in with_key:
         with_key[options.command](spec.namespace, options.key)
         return
+    if options.command == "library-exact":
+        library_exact(options.key)
+        return
     if options.command == "planted":
         result = planted()
         print(json.dumps(result, indent=1, default=str))
@@ -258,6 +319,8 @@ def main() -> None:
     if options.command == "gates":
         result = gates()
         files = {"sprint12-gates.md": render12.gates(result, meta)}
+    elif options.command == "library":
+        files = render12.library(library(), meta)
     else:
         result = measure()
         files = {"sprint12-tests.md": render12.tests(result, meta), "sprint12-tests.json": json.dumps({"config": meta, **result}, indent=1) + "\n"}

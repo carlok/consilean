@@ -6,6 +6,7 @@ from consilean.anonhash import lean, render, render10
 from consilean.anonhash.sprint12 import LATER, THRESHOLDS, TRIAL
 
 WORD = {True: "held", False: "missed"}
+MODULES = 25
 YES = {True: "yes", False: "no"}
 
 
@@ -109,3 +110,65 @@ def tests(data: dict, meta: dict) -> str:
     lines += [f"| `{key}` | `{r['source']}` | `{r['target']}` | {r['found']} |" for key, part in later["parts"].items() for r in part["rows"]]
     steps = [lean.Step(**s) for part in (*data["hidden"].values(), later) for s in part["steps"]]
     return "\n".join([*lines, "", "## Run", "", *render10._steps(steps)]) + "\n"
+
+
+def library(data: dict[str, dict], meta: dict) -> dict[str, str]:
+    """The main table, and for each key the list by module and the review sheet."""
+    main = _header("Sprint 12 holes in Mathlib", meta, "library")
+    main += [
+        "The finder ran on the whole library with nothing hidden, once for each key. No threshold applies. "
+        "A filled hole is a true statement the library does not have in this form. It is not new mathematics, and nobody has reviewed it.",
+        "",
+        "| key | statements | filled | open |",
+        "|---|---:|---:|---:|",
+        *(f"| `{key}` | {part['statements']} | {part['filled']} | {part['open']} |" for key, part in data.items()),
+        "",
+    ]
+    files = {}
+    for key, part in data.items():
+        exact = part["exact"]
+        main += [
+            f"## `{key}`",
+            "",
+            *render10._kernel(part["check"]),
+            "",
+            *render10._counts("what became of the theorems that the key changes", part["attempts"]),
+            "",
+            f"`exact?` ran for up to 60 seconds on {exact['tried']} of the {part['filled']} filled statements"
+            + (", drawn at random." if exact["tried"] < part["filled"] else ".")
+            + " A statement it closes is in the library in another form.",
+            "",
+            *render10._counts("answer of `exact?`", exact["answers"]),
+            "",
+            *render10._counts("why holes stay open", part["reasons"]),
+            "",
+            "| reason | constant | holes |",
+            "|---|---|---:|",
+            *(f"| {reason} | `{constant}` | {n} |" for reason, constant, n in part["blockers"]),
+            "",
+            "| module | filled holes |",
+            "|---|---:|",
+            *(f"| `{name}` | {len(sources)} |" for name, sources in part["modules"][:MODULES]),
+            "",
+        ]
+        short = key.removeprefix("to_")
+        listed = _header(f"Sprint 12 filled holes by module, {key}", meta, "library")
+        listed += [f"Every theorem with a filled hole: {part['filled']}, in {len(part['modules'])} modules. Modules with the most come first.", ""]
+        for name, sources in part["modules"]:
+            listed += [f"`{name}` ({len(sources)}): " + ", ".join(f"`{source}`" for source in sources), ""]
+        sheet = _header(f"Sprint 12 review sheet, {key}", meta, "library")
+        sheet += [
+            f"{len(part['sheet'])} filled holes that `exact?` did not close, drawn at random. The kernel accepts a proof of each. "
+            "No program and no model fills in a label. Labels: " + ", ".join(f"*{label}*" for label in render10.LABELS) + ".",
+            "",
+            "| # | label | source | theorem of the library | missing statement |",
+            "|---:|---|---|---|---|",
+            *(
+                f"| {i} | | `{r['source']}` | {render._code(r['signature'])} | {render._code(r['statement'])} |"
+                for i, r in enumerate(part["sheet"], 1)
+            ),
+        ]
+        files[f"sprint12-filled-{short}.md"], files[f"sprint12-review-{short}.md"] = listed, sheet
+    steps = [lean.Step(**s) for part in data.values() for s in part["steps"]]
+    files["sprint12-library.md"] = [*main, "## Run", "", *render10._steps(steps)]
+    return {name: "\n".join(lines).rstrip() + "\n" for name, lines in files.items()}
