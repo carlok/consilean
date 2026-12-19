@@ -94,6 +94,14 @@ sh container/sprint13.sh tests
 sh container/sprint13.sh library
 ```
 
+Sprint 14 gives the learned links to Mathlib's own `to_dual`. It accepts every clean link, and every random one that reaches it too, so acceptance proves almost nothing. With the clean links it writes about three in four of the theorem pairs that Mathlib has twice and links neither way. That test is void by its own rule, because four of the generated proofs use an axiom that their source does not. The result is [`docs/generated/sprint14-tests.md`](docs/generated/sprint14-tests.md), and [`docs/sprint-14.md`](docs/sprint-14.md) explains it.
+
+```bash
+sh container/sprint14.sh gates
+sh container/sprint14.sh search
+sh container/sprint14.sh score
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).

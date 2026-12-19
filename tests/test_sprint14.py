@@ -84,3 +84,11 @@ def test_theorems_written_by_hand_are_found_by_name() -> None:
     assert names == {"B.one": [3], "two": [1]}
     assert explore14.size("A.B.one", names) == 3 and explore14.size("A.two", names) == 1
     assert explore14.size("A.three", names) is None and explore14.size("A.one", names) is None
+
+
+def test_the_exploratory_table_can_be_written() -> None:
+    rows = [{"pair": ("a", "b"), "module": "M", "same": True, "hand": True, "lines": 3, "free": False}, {"pair": ("c", "d"), "module": "M", "same": True, "hand": False, "lines": None, "free": False}]
+    axioms = [{"source": "c", "target": "d", "extra": "propext", "brings": ["e"]}]
+    text = explore14.render({"main": rows, "doubtful": []}, {"mathlib": "m", "revision": "r"}, axioms, {"main": 1}, (2, 1))
+    assert "1 of 2 pairs are regenerated, 0.5000, and not 2" in text and "| `M` | 1 | 1 | 3 |" in text
+    assert "take about 3 lines" in text and "2 reached Mathlib, and it accepted 1" in text
