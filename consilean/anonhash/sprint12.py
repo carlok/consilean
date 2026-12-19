@@ -94,11 +94,13 @@ def pairs_of(key: str) -> tuple[list[tuple[str, str]], list[tuple[str, str]], in
     return scored, trial, len(everything)
 
 
-def hidden_twins(namespace: str, key: str, pairs: list[tuple[str, str]], out: Path) -> dict:
+def hidden_twins(namespace: str, key: str, pairs: list[tuple[str, str]], out: Path, given: tuple[Path, Path] | None = None) -> dict:
+    """Hides the targets and looks for them. `given` is a key and its extras to use in place of Mathlib's own."""
     root, cache = repo_root(), lean.cache_dir()
+    entries, extras = given or (key_path(key), extras_path(key))
     listed = Path(f"{out}-hide.txt")
     listed.write_text("\n".join(sorted({target for _, target in pairs})) + "\n", encoding="utf-8")
-    step = lean.find_holes(root, [namespace], out, recipe=recipe("h7"), table=cache / "h7.tsv", hide=listed, key=key_path(key), extras=extras_path(key))
+    step = lean.find_holes(root, [namespace], out, recipe=recipe("h7"), table=cache / "h7.tsv", hide=listed, key=entries, extras=extras)
     hidden = {row["name"]: row["statement"] for row in sprint10.rows_of(Path(f"{out}.hidden"))}
     attempts = sprint10.read_attempts(Path(f"{out}.attempts"), {source for source, _ in pairs})
     result = sprint10.score_hidden(pairs, hidden, sprint10.load_holes(out), attempts)

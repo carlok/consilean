@@ -151,6 +151,20 @@ def find_holes(
     return run("holes", [str(binary), *options, str(out), *modules], env=env)
 
 
+def learn_links(
+    root: Path, modules: list[str], out: Path, *, recipe: str, table: Path, key: Path, extras: Path | None = None, extra: tuple[Path, ...] = ()
+) -> Step:
+    """Learn entries that a key lacks. Writes `<out>.links`, `<out>.levels` and `<out>.fates`."""
+    binary = build(root, "Holes", "AnonymousHash")
+    text = cache_dir() / f"{hashlib.sha256(recipe.encode()).hexdigest()[:16]}.recipe"
+    text.write_text(recipe, encoding="utf-8")
+    options = ["--recipe", str(text), "--table", str(table), "--threads", threads(), "--key", str(key)]
+    if extras is not None:
+        options += ["--extras", str(extras)]
+    env = {"LEAN_PATH": lean_path(*extra), "LEAN_ABORT_ON_PANIC": "1"}
+    return run("learn", [str(binary), *options, "--learn", str(out), *modules], env=env)
+
+
 def verify_holes(root: Path, modules: list[str], out: Path, report: Path, *, extra: tuple[Path, ...] = ()) -> Step:
     """Give every proof that `find_holes` recorded to the kernel again, in a fresh environment."""
     binary = build(root, "Holes", "AnonymousHash")

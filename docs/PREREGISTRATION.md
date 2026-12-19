@@ -584,6 +584,40 @@ All three thresholds are guesses. H11 holds if every one is met, and each is rep
 
 No language model is called. Nothing is proposed to Mathlib.
 
+## Amendment 2026-12-19 — H11 details, frozen before test 1
+
+Written after the trials and before either test. The learner is `--learn` in `lean/Holes.lean`. Both tests run with the code committed with this text. Predictions and populations stay as they were.
+
+**Rules that differ from the first text.** Each came from a trial.
+
+1. *Order of work.* Constants are taken in layers, each after everything it is built on, so a new link serves the layers above it at once. A round is one pass over all layers. The count of rounds therefore says little.
+2. *Moved arguments.* Besides two swapped arguments, a candidate may have its variables in any other order, if matching the two types gives that order.
+3. *Propositions.* A definition that gives a proposition also matches when the two statements are the same up to the order of their variables and hypotheses. The same holds for a proposition that is a field of a structure. This is not equality by definition. The kernel checks a proof of both directions.
+4. *Several candidates.* If more than one is equal, and just one is written like the translation, that one is taken. Otherwise the case stays ambiguous.
+5. *Second names.* A definition that is only another definition under a new name, as a deprecated one, is neither linked nor a candidate.
+
+**Details the first text left open.**
+
+- A definition whose type and value are their own translations stays as it is. So does one that the kernel finds equal to its translation, and one whose type speaks only of fixed types, such as `LT ℕ`.
+- A definition whose type stays and whose value does not keeps its place in types. Values use its translation.
+- A theorem inside a definition is replaced by an assumption with the translated statement. A definition needs the statement and not the proof. Such assumptions are never written out, and every filled proof is checked without them.
+- A translated definition without a link is used by name in the definitions above it. An auxiliary one is never linked.
+- Candidates are looked up by their type, after the H7 recipe, with every proof in it ignored. At most 50 go to the kernel. If there are more, those that share the most constants with the translation come first, and names decide only between equals.
+- The limit of the kernel is a tenth of that of H8.
+- Two definitions that ask for one target are both ambiguous. A link must hold from both sides when both were tried.
+- A definition may be linked to itself with arguments that move. Such links go into the key. They are no pairs, so test 1 does not count them.
+- At most ten rounds.
+
+**The trials.** All finished ones are in `docs/generated/sprint13-gates.md`, with the version of the rules each one used. Two more were stopped because they took too long, and gave no score. Seed `5` is the only trial that no rule was made from. It also ran in a stricter form, where definitions of the drawn modules that are linked to themselves lose their entries as well. That is closer to test 1, since the older key lacks such entries too. The normal form reached the first threshold of H11 by a hair, and the strict form did not. So test 1 may well miss.
+
+**A limit the trials showed.** Two classes of the same shape, such as `Max` and `Min`, are equal to each other and to themselves. Nothing in their definition says that one is the dual of the other. When such a pair has no entry, the learner takes each for its own dual, and everything built on it is lost.
+
+**Scoring.** A few entries of Mathlib also move the arguments of an argument. The learner cannot give such an entry, so a learned link never counts as right against one. The scorer ignored that part until it was corrected before test 1. No recorded trial changes by it.
+
+**The 80 later twins of H9.** The learner reads the `to_dual` key only. The twins of `to_additive` are reported as Sprint 12 left them.
+
+**Gate 3.** In runs on the older library an empty folder now covers the caches of the repository, which hold the files of the newer one. Trials before this change could have read them. The program does not.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.

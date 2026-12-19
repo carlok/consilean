@@ -4,6 +4,7 @@ import AnonymousHash
 # Holes between theories
 
     holes --recipe <file> --table <hashes.tsv> [--hide <names.txt>] [--key <key.tsv> [--extras <extras.tsv>]] [--threads <n>] <out> <module> [<module> ...]
+    holes --recipe <file> --table <hashes.tsv> --key <key.tsv> [--extras <extras.tsv>] [--threads <n>] --learn <out> <module> [<module> ...]
     holes --verify <n> <out> <report.tsv> <module> [<module> ...]
 
 Two classes with one anonymous hash have the same shape. This program learns, from pairs of
@@ -409,8 +410,9 @@ partial def fit (p t : Expr) : StateM Fit Bool := do
   | .proj c i x, .proj d j y => if c == d && i == j then fit x y else return false
   | _, _ => return false
 
-/-- A proof of `target` from a theorem with the same hypotheses in another order, if it is one. -/
-def reorderedProof (target : Expr) (name : Name) (levelParams : List Name) (type : Expr) : Option Expr := do
+/-- For every variable of `type` the one of `target` that it stands for, when the two differ in the
+order of their variables only, and what becomes of the levels. Both can mention `known` variables. -/
+def matched (target type : Expr) (known : Array Expr := #[]) : Option (Array Nat × Std.HashMap Name Level) := do
   let (xs, given, goal) := telescope `x target
   let (ys, wanted, conclusion) := telescope `y type
   guard (xs.size == ys.size)
@@ -435,11 +437,17 @@ def reorderedProof (target : Expr) (name : Name) (levelParams : List Name) (type
           set { before with steps := (← get).steps }
         if !done then return false
     return true
-  let (ok, found) := work.run {}
+  let (ok, found) := work.run { vars := known.foldl (init := {}) fun m x => m.insert x.fvarId!.name x }
   guard ok
-  let args ← ys.mapM fun y => found.vars[y.fvarId!.name]?
-  guard ((args.filterMap place).toList.eraseDups.length == ys.size)
-  let body := (mkAppN (.const name (levelParams.map fun n => (found.levels[n]?).getD .zero)) args).abstract xs
+  let places ← ys.mapM fun y => (found.vars[y.fvarId!.name]?).bind place
+  guard (places.toList.eraseDups.length == ys.size)
+  return (places, found.levels)
+
+/-- A proof of `target` from a theorem with the same hypotheses in another order, if it is one. -/
+def reorderedProof (target : Expr) (name : Name) (levelParams : List Name) (type : Expr) : Option Expr := do
+  let (places, levels) ← matched target type
+  let (xs, given, _) := telescope `x target
+  let body := (mkAppN (.const name (levelParams.map fun n => (levels[n]?).getD .zero)) (places.map (xs[·]!))).abstract xs
   return (List.range xs.size).foldr (init := body) fun i b => .lam `x ((given[i]!).abstractRange i xs) b .default
 
 unsafe structure Reading where
@@ -611,9 +619,9 @@ def describe : Kernel.Exception → String
   | _ => "refused"
 
 /-- The kernel's answer for a declaration. The limit counts allocations, not seconds. -/
-def ask (env : Environment) (decl : Declaration) : IO (Except String Environment) := do
+def ask (env : Environment) (decl : Declaration) (limit : USize := heartbeats) : IO (Except String Environment) := do
   IO.setNumHeartbeats 0
-  let answer ← IO.lazyPure fun _ => env.addDeclCore heartbeats 0 decl none
+  let answer ← IO.lazyPure fun _ => env.addDeclCore limit 0 decl none
   return answer.mapError describe
 
 def statementDecl (name : Name) (levelParams : List Name) (type : Expr) : DefinitionVal :=
@@ -1508,6 +1516,677 @@ unsafe def verify (threads : Nat) (out : String) (report : System.FilePath) (mod
       rows := rows.push s!"{ci.name}\taccepted\t{show_ bits}\t{show_ extra}"
   IO.FS.writeFile report ("\n".intercalate ("name\tverdict\taxioms\textra" :: rows.toList) ++ "\n")
 
+/-! ## Links that a dictionary lacks
+
+A definition without an entry is translated with the entries there are. If another constant of the
+library equals the translation by definition, the two are linked. The kernel decides. Constants
+are taken after everything they are built on, so a new link is there for the definitions above it.
+The definitions are the H11 amendments in `docs/PREREGISTRATION.md`. -/
+
+/-- Constants of types and definitions that a candidate may share with a translation. More are
+not given to the kernel. -/
+def candidateLimit : Nat := 50
+
+/-- The kernel's limit for one question while links are learned, a tenth of Lean's default. -/
+def patience : USize := heartbeats / 10
+
+/-- A definition after translation, as the kernel accepted it. -/
+structure Turned where
+  levelParams : List Name
+  type : Expr
+  value : Expr
+  deriving Inhabited
+
+structure Link where
+  target : Name
+  order : Array Nat := #[]
+  levels : Option (Array (Option Nat)) := none
+  deriving Inhabited
+
+/-- What is known of a constant without an entry. `turned` is for a definition whose type stays and
+whose value does not: it stays in types, and its translation is used in values. `open_` is for one
+whose type does not stay, with its translation if the kernel accepts it. -/
+inductive Fate where
+  | stays
+  | turned (it : Turned)
+  | open_ (it : Option Turned)
+  deriving Inhabited
+
+structure Learner where
+  ctx : Ctx
+  names : Array Name
+  row : Std.HashMap Name Nat
+  table : Table
+  key : Std.HashMap Name (Option Image)
+  words : Words
+  fate : Std.HashMap Name Fate := {}
+  /-- Definitions and inductive types without an entry, by the signature of their type. -/
+  index : Std.HashMap H (Array Name) := {}
+
+structure Job where
+  env : Environment
+  /-- Theorems whose statement changes. Only the statement of a proof matters in a definition, so
+  each becomes an assumption with the translated statement. -/
+  proofs : Std.HashMap Name (Except String Image) := {}
+
+abbrev LM := ReaderT Learner (StateT Job IO)
+
+/-- The result for one constant: what happened, a detail, and what is known from now on. -/
+structure Answer where
+  outcome : String
+  detail : String := ""
+  fate : Fate
+  links : Array Link := #[]
+  deriving Inhabited
+
+def assumed : Name := `Consilean.Assumed
+def translated : Name := `Consilean.Translated
+
+/-- A type with every proof in it replaced by one constant. Which proof it is does not matter. -/
+def proofless (env : Environment) (e : Expr) : Expr :=
+  e.replace fun e => match e.getAppFn with
+    | .const n _ => if assumed.isPrefixOf n || env.find? n matches some (.thmInfo _) then some (.const `Consilean.proof []) else none
+    | _ => none
+
+/-- A type in the form in which candidates are looked up. -/
+def lookedUp (ctx : Ctx) (type : Expr) : Expr := proofless ctx.env (settled ctx [literals type]).head!
+
+def inverseOrder (order : Array Nat) : Array Nat := (Array.range order.size).map fun k => (order.idxOf? k).getD k
+
+/-- A part of a type that is linked. Arguments move only among the parameters, which a constructor,
+field or recursor takes first. -/
+def partOf (env : Environment) (c : Name) (type : Name) (i : Image) : Option Image := do
+  let .inductInfo v ← env.find? type | none
+  let .inductInfo w ← env.find? i.name | none
+  if let some p := env.getProjectionFnInfo? c then
+    let d ← (← getStructureInfo? env i.name).getProjFn? p.i
+    return { i with name := d }
+  match env.find? c with
+  | some (.ctorInfo k) => return { i with name := ← w.ctors[k.cidx]? }
+  | some (.recInfo r) =>
+    if c != mkRecName type then none
+    let d := mkRecName i.name
+    let .recInfo s ← env.find? d | none
+    -- A recursor has one more universe level in front, unless it only gives propositions.
+    if r.levelParams.length != s.levelParams.length then none
+    let more := r.levelParams.length - v.levelParams.length
+    let levels := i.levels.map fun ls => (Array.range more).map some ++ ls.map (·.map (· + more))
+    return { i with name := d, levels }
+  | _ => none
+
+mutual
+
+/-- What a constant becomes while links are learned. In values, a definition without a
+counterpart is taken apart. In types, only an auxiliary one is. -/
+unsafe def learnedImage (inValue : Bool) (c : Name) : LM (Except String Image) := do
+  let l ← read
+  let env := l.ctx.env
+  if let some entry := l.key[c]? then
+    return match entry with
+      | some i => .ok i
+      | none => .error s!"moves arguments too deep\t{c}"
+  match env.find? c with
+  | some (.thmInfo v) => assumedImage c v
+  | none => return .ok { name := c }
+  | some _ =>
+    if let some type := typeOf? env c then
+      if type != c then
+        match ← learnedImage inValue type with
+        | .error e => return .error e
+        | .ok i =>
+          if i.isSame type then return .ok { name := c }
+          match partOf env c type i with
+          | some i => return .ok i
+          | none => return .error s!"no counterpart\t{c}"
+    match l.fate[c]? with
+    | some .stays => return .ok { name := c }
+    | some (.turned _) => return .ok { name := if inValue then translated ++ c else c }
+    | some (.open_ (some it)) =>
+      if inValue then return .ok { name := translated ++ c }
+      -- An auxiliary definition in a type is taken apart, so that the type can be compared.
+      if (l.row[c]?).any (l.table.auxiliary.get! · == 1) then return .ok { name := c, value := some (it.levelParams, it.value) }
+      return .error s!"no counterpart\t{c}"
+    | _ => return .error s!"no counterpart\t{c}"
+
+unsafe def learnedImages (inValue : Bool) (es : List Expr) (preset : List (Name × Image) := []) : LM (Except String (Std.HashMap Name Image)) := do
+  let l ← read
+  let mut map : Std.HashMap Name Image := {}
+  for c in turnedIn l.ctx.env l.words es do
+    if let some (_, i) := preset.find? (·.1 == c) then
+      map := map.insert c i
+      continue
+    match ← learnedImage inValue c with
+    | .error e => return .error e
+    | .ok i => map := map.insert c i
+  return .ok map
+
+unsafe def assumedImage (c : Name) (v : TheoremVal) : LM (Except String Image) := do
+  if let some r := (← get).proofs[c]? then return r
+  let l ← read
+  let type := literals v.type
+  let answer ← learnedImages false [type]
+  let result : Except String Image ← match answer with
+    | .error e => pure (.error e)
+    | .ok map =>
+      if map.fold (init := true) fun ok d i => ok && i.isSame d then pure (.ok { name := c })
+      else
+        let type := ((turn l.ctx.env l.words map type).run {}).1
+        match ← assume_ (assumed ++ c) v.levelParams type with
+        | .error e => pure (.error s!"{e}\t{c}")
+        | .ok _ => pure (.ok { name := assumed ++ c })
+  modify fun w => { w with proofs := w.proofs.insert c result }
+  return result
+
+/-- Adds an assumption, after those that its statement mentions. -/
+unsafe def assume_ (name : Name) (levelParams : List Name) (type : Expr) : LM (Except String Unit) := do
+  bring [type]
+  if (← get).env.contains name then return .ok ()
+  match ← ask (← get).env (.axiomDecl { name, levelParams, type, isUnsafe := false }) patience with
+  | .error e => return .error e
+  | .ok env =>
+    modify fun w => { w with env }
+    return .ok ()
+
+/-- Adds the translated definitions and the assumptions that some terms mention. Those definitions
+were accepted when they were made, so the kernel does not look at them again. -/
+unsafe def bring (es : List Expr) : LM Unit := do
+  for c in constantsIn es do
+    if (← get).env.contains c then continue
+    if assumed.isPrefixOf c then
+      let own := c.replacePrefix assumed .anonymous
+      if let some (.thmInfo v) := (← read).ctx.env.find? own then discard <| assumedImage own v
+    else if translated.isPrefixOf c then
+      let it ← match (← read).fate[c.replacePrefix translated .anonymous]? with
+        | some (.turned it) | some (.open_ (some it)) => pure it
+        | _ => continue
+      bring [it.type, it.value]
+      let decl := Declaration.defnDecl { name := c, levelParams := it.levelParams, type := it.type, value := it.value, hints := .abbrev, safety := .safe }
+      if let .ok env := (← get).env.addDeclCore 0 0 decl none (doCheck := false) then modify fun w => { w with env }
+
+end
+
+/-- One hash for terms that differ in names of variables only. -/
+unsafe def plainKey (levelParams : List Name) (es : List Expr) : H :=
+  namedHash levelParams (es.map fun e => ((bare false e).run {}).1)
+
+/-- A type with its first variables in another order. None when a type would come before a
+variable it mentions. -/
+def permuted (order : Array Nat) (type : Expr) : Option Expr := do
+  let n := order.size
+  let mut body := type
+  let mut vars := #[]
+  let mut types := #[]
+  for k in [0:n] do
+    let .forallE _ t b _ := body | none
+    let x := Expr.fvar ⟨.num `arg k⟩
+    types := types.push (t.instantiateRev vars)
+    vars := vars.push x
+    body := b
+  let last := body.instantiateRev vars
+  let moved := order.map (vars[·]!)
+  let mut out := last.abstract moved
+  for k in (List.range n).reverse do
+    let t := types[order[k]!]!
+    if (List.range (n - k)).any fun j => t.containsFVar moved[k + j]!.fvarId! then none
+    out := .forallE `_ (t.abstract (moved.extract 0 k)) out .default
+  return out
+
+def piCount : Expr → Nat
+  | .forallE _ _ b _ => piCount b + 1
+  | .mdata _ b => piCount b
+  | _ => 0
+
+/-- `fun x₁ … xₙ => target` on the arguments in their new order, with variables from `type`. -/
+def applied (type : Expr) (target : Expr) (order : Array Nat) : Expr :=
+  let n := order.size
+  let rec go (k : Nat) (e : Expr) : Expr :=
+    match k, e with
+    | k + 1, .forallE x t b i => .lam x t (go k b) i
+    | _, _ => mkAppN target (order.map fun old => .bvar (n - 1 - old))
+  go n type
+
+/-- The level of a type that is known to be one. -/
+def levelOf (env : Environment) (type : Expr) : Option Level :=
+  match Kernel.check env {} type with
+  | .ok s => match Kernel.whnf env {} s with
+    | .ok (.sort l) => some l
+    | _ => none
+  | _ => none
+
+/-- Whether the kernel finds two terms of one type equal by definition. -/
+def askEqual (env : Environment) (levelParams : List Name) (type a b : Expr) : IO (Except String Unit) := do
+  let some l := levelOf env type | return .error "not a type"
+  let eq := mkApp3 (.const ``Eq [l]) type a b
+  let proof := mkApp2 (.const ``Eq.refl [l]) type a
+  return (← ask env (.thmDecl { name := `Consilean.equal, levelParams, type := eq, value := proof }) patience).map fun _ => ()
+
+/-- The links to a candidate that its type allows: the orders of arguments, with the same order
+first, and what becomes of the universe levels. -/
+unsafe def fitting (l : Learner) (levelParams : List Name) (type : Expr) (di : ConstantInfo) : Array Link := Id.run do
+  let there := lookedUp l.ctx di.type
+  let wanted := applyKey there
+  let thereLevels := levelOrder there
+  let n := min (piCount type) 24
+  let mut orders : Array (Array Nat) := #[#[]]
+  for i in [0:n] do
+    for j in [i + 1:n] do orders := orders.push (((Array.range (j + 1)).set! i j).set! j i)
+  let here := lookedUp l.ctx type
+  -- A dual can move more than two arguments, as in `f : X ⟶ Y` and `g : Y ⟶ Z`.
+  if let some (places, _) := matched here there then
+    let mut order := places
+    while order.back? == some (order.size - 1) && !order.isEmpty do order := order.pop
+    if !orders.contains order then orders := orders.push order
+  let mut out := #[]
+  for order in orders do
+    let some moved := permuted order here | continue
+    if applyKey moved != wanted then continue
+    let mine := levelOrder moved
+    let levels := (di.levelParams.toArray.mapIdx fun k p =>
+      match (thereLevels.idxOf? p).bind (mine[·]?) with
+      | some q => levelParams.idxOf? q
+      | none => if k < levelParams.length then some k else none)
+    let same := levels == (Array.range levelParams.length).map some
+    out := out.push { target := di.name, order, levels := if same then none else some levels }
+  return out
+
+/-- Whether a definition is nothing but another definition of the same type under a new name. -/
+def isAlias (env : Environment) (ci : ConstantInfo) : Bool :=
+  match ci with
+  | .defnInfo v => match v.value.consumeMData.eta with
+    | .const d us => us == v.levelParams.map .param && (env.getProjectionFnInfo? d).isNone && match env.find? d with
+      | some (.defnInfo w) => w.type.instantiateLevelParams w.levelParams us == v.type
+      | _ => false
+    | _ => false
+  | _ => false
+
+def Link.image (k : Link) : Image := { name := k.target, order := k.order, levels := k.levels }
+
+def Link.constant (k : Link) (levelParams : List Name) (name : Name) : Expr :=
+  .const name <| match k.levels with
+    | none => levelParams.map .param
+    | some ls => (ls.map fun p => ((p.bind (levelParams[·]?)).map Level.param).getD .zero).toList
+
+/-- A proof of `target` from a proof `h` of `type`, when the two are one statement with its variables
+in two orders. -/
+def reorderedFrom (known : Array Expr) (target type h : Expr) : Option Expr := do
+  if target == type then return h
+  let (places, _) ← matched target type known
+  let (xs, given, _) := telescope `x target
+  let body := (mkAppN h (places.map (xs[·]!))).abstract xs
+  return (List.range xs.size).foldr (init := body) fun i b => .lam `x ((given[i]!).abstractRange i xs) b .default
+
+/-- The variables of a type and their types, up to `count` of them. -/
+def openedArgs (count : Nat) (type : Expr) : Array Expr × Array Expr := Id.run do
+  let mut body := type
+  let mut vars := #[]
+  let mut types := #[]
+  for k in [0:count] do
+    let .forallE _ t b _ := body.consumeMData | break
+    types := types.push (t.instantiateRev vars)
+    vars := vars.push (.fvar ⟨.num `arg k⟩)
+    body := b
+  return (vars, types)
+
+def closedOver (lambda : Bool) (vars types : Array Expr) (count : Nat) (body : Expr) : Expr :=
+  (List.range count).foldr (init := body.abstractRange count vars) fun i b =>
+    let t := types[i]!.abstractRange i vars
+    if lambda then .lam `x t b .default else .forallE `x t b .default
+
+/-- A constructor of the target on the arguments of a translated one. Data fields go over as they
+are. A proposition can have its variables in another order. -/
+def rebuilt (env : Environment) (type ctor ctorType : Expr) (params : Nat) (order : Array Nat) : Option Expr := do
+  let (vars, types) := openedArgs (piCount type) type
+  let mut rest := ctorType
+  let mut args := #[]
+  for i in [0:vars.size] do
+    let .forallE _ wanted b _ := rest.consumeMData | none
+    let a ← if i < params then pure vars[(order[i]?).getD i]! else
+      let own := types[i]!
+      if own == wanted then pure vars[i]! else
+        match levelOf env (closedOver false vars types i own) with
+        | some l => if l.isEquiv .zero then pure ((reorderedFrom vars wanted own vars[i]!).getD vars[i]!) else pure vars[i]!
+        | none => none
+    args := args.push a
+    rest := b.instantiate1 a
+  return closedOver true vars types vars.size (mkAppN ctor args)
+
+/-- Whether two families of propositions say the same up to the order of their variables. -/
+def askSameStatement (env : Environment) (levelParams : List Name) (type a b aValue bValue : Expr) (order : Array Nat) : IO (Except String Unit) := do
+  let (vars, types) := openedArgs (piCount type) type
+  let moved := (Array.range vars.size).map fun i => vars[(order[i]?).getD i]!
+  let (p, q) := (aValue.beta vars, bValue.beta moved)
+  let h := Expr.fvar ⟨`given⟩
+  let side (from_ to fromName : Expr) : Option Expr :=
+    (reorderedFrom vars to from_ h).map fun e => .lam `h fromName (e.abstract #[h]) .default
+  let (p', q') := (mkAppN a vars, mkAppN b moved)
+  let (some go, some back) := (side p q p', side q p q') | return .error "another statement"
+  let proof := closedOver true vars types vars.size (mkApp4 (.const ``Iff.intro []) p' q' go back)
+  let type := closedOver false vars types vars.size (mkApp2 (.const ``Iff []) p' q')
+  return (← ask env (.thmDecl { name := `Consilean.same, levelParams, type, value := proof }) patience).map fun _ => ()
+
+/-- Whether the translated constructors of a type are those of the target, one by one. -/
+unsafe def sameConstructors (c : Name) (v : InductiveVal) (k : Link) : LM (Except String Unit) := do
+  let l ← read
+  let env := l.ctx.env
+  let some (.inductInfo w) := env.find? k.target | return .error "not a type"
+  if v.ctors.length != w.ctors.length || v.numParams != w.numParams || v.numIndices != w.numIndices || k.order.size > v.numParams then
+    return .error "another shape"
+  for (a, b) in v.ctors.zip w.ctors do
+    let some ci := env.find? a | return .error "another shape"
+    let type := literals ci.type
+    match ← learnedImages false [type] [(c, k.image)] with
+    | .error e => return .error e
+    | .ok map =>
+      let type := ((turn env (if map.contains c then { l.words with has := l.words.has.insert c } else l.words) map type).run {}).1
+      bring [type]
+      let value := applied type (k.constant v.levelParams b) k.order
+      let here := (← get).env
+      let try_ (value : Expr) := ask here (.defnDecl { name := translated ++ a, levelParams := v.levelParams, type, value, hints := .opaque, safety := .safe }) patience
+      match ← try_ value with
+      | .ok _ => continue
+      | .error e =>
+        let ctor := k.constant v.levelParams b
+        let some di := env.find? b | return .error e
+        let some value := rebuilt here type ctor (di.type.instantiateLevelParams di.levelParams ctor.constLevels!) v.numParams k.order | return .error e
+        if (← try_ value) matches .error _ then return .error e
+  return .ok ()
+
+/-- Looks for the constants that a definition or type is linked to. -/
+unsafe def learnOne (c : Name) : LM Answer := do
+  let l ← read
+  let env := l.ctx.env
+  let some ci := env.find? c | return { outcome := "unknown", fate := .open_ none }
+  let auxiliary := (l.row[c]?).any (l.table.auxiliary.get! · == 1)
+  let type := literals ci.type
+  let blocked (e : String) : Answer := { outcome := "blocked", detail := e.replace "\t" " ", fate := .open_ none }
+  let map ← match ← learnedImages false [type] with
+    | .error e => return blocked e
+    | .ok map => pure map
+  let same (map : Std.HashMap Name Image) (but : Name := .anonymous) : Bool := map.fold (init := true) fun ok d i => ok && (d == but || i.isSame d)
+  let here := ((turn env l.words map type).run {}).1
+  let code := plainKey ci.levelParams
+  let keeps := same map || code [type] == code [here] || code (settled l.ctx [type]) == code (settled l.ctx [here])
+  let candidates (kind : ConstantInfo → Bool) : Array ConstantInfo :=
+    let all := ((l.index[signature (lookedUp l.ctx here)]?).getD #[]).filterMap fun d =>
+      if l.key.contains d then none else (env.find? d).bind fun di =>
+        if kind di && di.levelParams.length == ci.levelParams.length then some di else none
+    all
+  -- With many candidates, those built on the same constants come first.
+  let parts (es : List Expr) : Std.HashSet Name :=
+    Std.HashSet.ofArray ((constantsIn es).filter fun d => !(env.find? d matches some (.thmInfo _)) && !assumed.isPrefixOf d && !translated.isPrefixOf d)
+  let nearest (found : Array ConstantInfo) (own : List Expr) (terms : ConstantInfo → List Expr) : Array ConstantInfo := Id.run do
+    if found.size ≤ candidateLimit then return found
+    let mine := parts own
+    let near := found.map fun di =>
+      let theirs := parts (terms di)
+      (theirs.fold (init := mine.fold (init := 0) fun n d => if theirs.contains d then n else n + 1) fun n d => if mine.contains d then n else n + 1, di)
+    return ((near.qsort fun x y => x.1 < y.1 || (x.1 == y.1 && x.2.name.toString < y.2.name.toString)).map (·.2)).extract 0 candidateLimit
+  match ci with
+  | .defnInfo v =>
+    if v.safety != .safe then return { outcome := "unsafe", fate := if keeps then .stays else .open_ none }
+    let value := literals v.value
+    let map' ← match ← learnedImages true [value] with
+      | .error e => return { blocked e with fate := if keeps then .stays else .open_ none }
+      | .ok map => pure map
+    if keeps && same map' then return { outcome := "stays", fate := .stays }
+    let there := ((turn env l.words map' value).run {}).1
+    if keeps && code [value] == code [there] then return { outcome := "stays", fate := .stays }
+    -- What has a type such as `LT (Fin n)` is used where nothing is translated, so it stays.
+    if keeps && fixedResult l type then return { outcome := "fixed", fate := .stays }
+    let it : Turned := { levelParams := v.levelParams, type := here, value := there }
+    bring [here, there]
+    -- An auxiliary definition is never linked. It can be taken apart.
+    let name := translated ++ c
+    let made ← ask (← get).env (.defnDecl { v with name, type := here, value := there, all := [name] }) patience
+    let .ok made := made | return { outcome := "not a definition", detail := match made with | .error e => e | _ => "", fate := if keeps then .stays else .open_ none }
+    let fate := if keeps then Fate.turned it else .open_ (some it)
+    let image := Expr.const name (v.levelParams.map .param)
+    let says := (piResult here).isProp
+    let plain (e : Expr) : H := code [proofless env (settled l.ctx [e]).head!]
+    if keeps then
+      let own := Expr.const c (v.levelParams.map .param)
+      if (← askEqual made v.levelParams here image own) matches .ok _ then return { outcome := "stays", fate := .stays }
+      if says && (← askSameStatement made v.levelParams here image own there value #[]).toBool then return { outcome := "stays", fate := .stays }
+    if auxiliary then return { outcome := "auxiliary", fate }
+    -- Another name for a definition, as a deprecated one, would compete with the definition.
+    if isAlias env ci then return { outcome := "alias", fate }
+    let found := nearest (candidates (· matches .defnInfo _)) [there] fun di => [literals (di.value?.getD (.sort .zero))]
+    let mut links : Array Link := #[]
+    let mut why := "another type"
+    for di in found do
+      for k in fitting l v.levelParams here di do
+        if di.name == c && k.order.isEmpty then continue
+        let target := k.constant v.levelParams k.target
+        let mut answer ← askEqual made v.levelParams here image (applied here target k.order)
+        if says && !answer.toBool then
+          if let some value := di.value? then
+            answer ← askSameStatement made v.levelParams here image target there (value.instantiateLevelParams di.levelParams target.constLevels!) k.order
+        match answer with
+        | .error e => why := s!"{di.name}: {e}"
+        | .ok _ =>
+          links := links.push k
+          break
+    -- Of several equal ones, the one that is written like the translation, if it is the only one.
+    if links.size > 1 then
+      let written := plain there
+      let close := links.filter fun k => match (env.find? k.target).bind (·.value?) with
+        | some value =>
+          let target := k.constant v.levelParams k.target
+          let args := openedArgs k.order.size here
+          let value := literals (value.instantiateLevelParams ((env.find? k.target).map (·.levelParams)).get! target.constLevels!)
+          plain (closedOver true args.1 args.2 args.1.size (value.beta (k.order.map (args.1[·]!)))) == written
+        | none => false
+      if close.size == 1 then links := close
+    return settle links found.size why here fate
+  | .inductInfo v =>
+    if v.all.length != 1 then
+      return { outcome := "mutual", fate := if keeps then .stays else .open_ none }
+    if keeps then
+      if (← sameConstructors c v { target := c }) matches .ok _ then return { outcome := "stays", fate := .stays }
+    let shape (di : ConstantInfo) : Bool := match di with
+      | .inductInfo w => w.ctors.length == v.ctors.length && w.numParams == v.numParams && w.numIndices == v.numIndices &&
+          (v.ctors.zip w.ctors).all fun (a, b) => match env.find? a, env.find? b with
+            | some (.ctorInfo x), some (.ctorInfo y) => x.numFields == y.numFields
+            | _, _ => false
+      | _ => false
+    let types (v : InductiveVal) : List Expr := v.ctors.filterMap fun a => (env.find? a).map fun ci => literals ci.type
+    let own := types v
+    let own := match ← learnedImages false own [(c, { name := c })] with
+      | .ok map => ((own.mapM (turn env l.words map)).run {}).1
+      | .error _ => own
+    let found := nearest (candidates shape) own fun di => match di with
+      | .inductInfo w => (types w).map (·.replace fun e => if e.isConstOf w.name then some (.const c []) else none)
+      | _ => []
+    let mut links : Array Link := #[]
+    let mut why := "another type"
+    for di in found do
+      for k in fitting l v.levelParams here di do
+        if di.name == c && k.order.isEmpty then continue
+        match ← sameConstructors c v k with
+        | .error e => why := s!"{di.name}: {e}"
+        | .ok _ =>
+          links := links.push k
+          break
+    return settle links found.size why here (if keeps then .stays else .open_ none)
+  | _ => return if keeps then { outcome := "stays", fate := .stays } else { outcome := "no value", fate := .open_ none }
+where
+  fixedResult (l : Learner) (type : Expr) : Bool := match type with
+    | .forallE _ _ b _ | .mdata _ b => fixedResult l b
+    | e => match e.getAppFn with
+      | .const n _ => isFixed l.ctx.env l.words n e.getAppArgs
+      | _ => false
+  piResult : Expr → Expr
+    | .forallE _ _ b _ | .mdata _ b => piResult b
+    | e => e
+  settle (links : Array Link) (tried : Nat) (why : String) (type : Expr) (fate : Fate) : Answer :=
+    if tried == 0 then { outcome := "no candidate", detail := (toString type).take 600 |>.toString, fate }
+    else if links.isEmpty then { outcome := "no equal", detail := s!"{tried}, {why}", fate }
+    else if links.size == 1 then { outcome := "linked", detail := (links.map (·.target.toString)).toList.head!, fate, links }
+    else { outcome := "ambiguous", detail := " ".intercalate (links.map (·.target.toString)).toList, fate }
+
+/-- For every constant that is neither a theorem nor part of a type, how many layers of such
+constants are below it. What a theorem states counts, and its proof does not. -/
+unsafe def layers (threads : Nat) (env : Environment) (names : Array Name) (row : Std.HashMap Name Nat) : IO (Array (Array Nat)) := do
+  let whole (c : Name) : Name := (typeOf? env c).getD c
+  let terms (ci : ConstantInfo) : List Expr := match ci with
+    | .thmInfo v => [v.type]
+    | .defnInfo v => [v.type, v.value]
+    | .opaqueInfo v => [v.type]
+    | .inductInfo v => v.type :: v.ctors.filterMap fun c => (env.find? c).map (·.type)
+    | _ => [ci.type]
+  let direct := (← inParallel threads ((names.size + chunk - 1) / chunk) fun i => do
+    let mut found : Array (Array Nat) := #[]
+    for r in [i * chunk : min ((i + 1) * chunk) names.size] do
+      let some ci := env.find? names[r]! | throw <| IO.userError s!"{names[r]!} is missing"
+      let block := match ci with
+        | .inductInfo v => v.all
+        | _ => []
+      let uses := (constantsIn (terms ci)).filterMap fun c => let c := whole c; if block.contains c then none else row[c]?
+      found := found.push (uses.filter (· != r))
+    return found).flatten
+  -- The depth of a constant, by a walk that does not recurse. A cycle is cut where it closes.
+  let theorem_ := names.foldl (init := ByteArray.empty) fun b n => b.push (if env.find? n matches some (.thmInfo _) then 1 else 0)
+  let mut depth : Array Nat := Array.replicate names.size 0
+  let mut state := ByteArray.mk (Array.replicate names.size 0)
+  for root in [0:names.size] do
+    let mut stack := #[root]
+    while !stack.isEmpty do
+      let r := stack.back!
+      if state.get! r == 2 then stack := stack.pop
+      else if state.get! r == 1 then
+        stack := stack.pop
+        state := state.set! r 2
+        -- A theorem adds no layer of its own.
+        let mut most := 0
+        for d in direct[r]! do most := max most (depth[d]! + if theorem_.get! d == 1 then 0 else 1)
+        depth := depth.set! r most
+      else
+        state := state.set! r 1
+        for d in direct[r]! do if state.get! d == 0 then stack := stack.push d
+  let mut out : Array (Array Nat) := #[]
+  for h : r in [0:names.size] do
+    if theorem_.get! r == 1 || whole names[r] != names[r] then continue
+    while out.size ≤ depth[r]! do out := out.push #[]
+    out := out.modify depth[r]! (·.push r)
+  return out
+
+def cyclesOf (order : Array Nat) : String := Id.run do
+  let mut seen : Array Nat := #[]
+  let mut out : Array String := #[]
+  for k in [0:order.size] do
+    if seen.contains k || order[k]! == k then continue
+    -- `readCycles` sends the first of a cycle to the place before it.
+    let mut cycle := #[k]
+    let mut next := (order.idxOf? k).getD k
+    while next != k && !cycle.contains next do
+      cycle := cycle.push next
+      next := (order.idxOf? next).getD next
+    seen := seen ++ cycle
+    out := out.push (" ".intercalate (cycle.map fun i => toString (i + 1)).toList)
+  return ", ".intercalate out.toList
+
+/-- Writes `<out>.links`, a key with the learned entries only, `<out>.levels`, what belongs to them
+in the file of extras, and `<out>.fates`, what happened to every constant that does not stay. -/
+unsafe def learn (opts : Options) (out : String) (modules : List String) : IO Unit := do
+  let begun ← IO.monoMsNow
+  let say (s : String) : IO Unit := do IO.eprintln s!"{((← IO.monoMsNow) - begun) / 1000} s: {s}"
+  let (env, names) ← load modules
+  let ctx : Ctx := { env, recipe := opts.recipe }
+  let table ← readTable opts.table names
+  let row : Std.HashMap Name Nat := Id.run do
+    let mut m := Std.HashMap.emptyWithCapacity names.size
+    for h : i in [0:names.size] do m := m.insert names[i] i
+    return m
+  let some path := opts.key | throw <| IO.userError "no key to start from"
+  let (key, words) ← readKey env names path opts.extras
+  say s!"{names.size} constants, {key.size} entries"
+  let layers ← layers opts.threads env names row
+  say s!"{layers.size} layers, {layers.foldl (· + ·.size) 0} constants in them"
+  let pieces := (names.size + chunk - 1) / chunk
+  let signatures := (← inParallel opts.threads pieces fun i => do
+    let mut found : Array (H × Name) := #[]
+    for r in [i * chunk : min ((i + 1) * chunk) names.size] do
+      let c := names[r]!
+      if table.auxiliary.get! r == 1 || (env.getProjectionFnInfo? c).isSome || key.contains c then continue
+      match env.find? c with
+      | some ci@(.defnInfo _) | some ci@(.inductInfo _) =>
+        if isAlias env ci then continue
+        found := found.push (signature (lookedUp ctx ci.type), c)
+      | _ => pure ()
+    return found).flatten
+  let index := signatures.foldl (init := {}) fun m (h, c) => m.alter h fun a => some ((a.getD #[]).push c)
+  let mut l : Learner := { ctx, names, row, table, key, words, index }
+  say s!"{signatures.size} candidates"
+  let mut lines := #[]
+  let mut more := #[]
+  let mut fates := #[]
+  let mut done : Array String := #[]
+  let mut round := 0
+  let mut again := true
+  while again && round < 10 do
+    round := round + 1
+    again := false
+    fates := #[]
+    let mut count := 0
+    l := { l with fate := {} }
+    for h : depth in [0:layers.size] do
+      let todo := layers[depth].filter fun r => !l.key.contains names[r]!
+      let start := l
+      let since ← IO.monoMsNow
+      let answers ← inParallel opts.threads todo.size fun i => do
+        let c := names[todo[i]!]!
+        let since ← IO.monoMsNow
+        let (a, _) ← (learnOne c).run start |>.run { env }
+        let spent := (← IO.monoMsNow) - since
+        if spent > 20000 then say s!"{c}: {spent / 1000} s, {a.outcome} {a.detail}"
+        return (c, a)
+      let spent := (← IO.monoMsNow) - since
+      if spent > 5000 then say s!"layer {depth}: {todo.size} constants in {spent / 1000} s"
+      -- Two constants of one layer can ask for one target. Then neither gets it.
+      let mut asked : Std.HashMap Name (Array Name) := {}
+      for (c, a) in answers do
+        for k in a.links do asked := asked.alter k.target fun x => some ((x.getD #[]).push c)
+      let chosen : Std.HashMap Name Name := answers.foldl (init := {}) fun m (c, a) => match a.links[0]? with
+        | some k => m.insert c k.target
+        | none => m
+      for (c, a) in answers do
+        let mut a := a
+        if let some k := a.links[0]? then
+          let rivals := ((asked[k.target]?).getD #[]).filter (· != c)
+          let back := (chosen[k.target]?).getD c
+          let byOther := ((asked[c]?).getD #[]).filter (· != k.target)
+          if rivals.isEmpty && back == c && byOther.isEmpty then
+            if !l.key.contains c then
+              count := count + 1
+              let back : Link := { target := c, order := inverseOrder k.order, levels := k.levels.map fun ls =>
+                (Array.range ls.size).map fun p => ls.findIdx? (· == some p) }
+              for (x, k) in if k.target == c then [(c, k)] else [(c, k), (k.target, back)] do
+                let type := env.find? x matches some (.inductInfo _)
+                let parts := if !type then [] else partsOf env x |>.filterMap fun p => (partOf env p x k.image).map (p, ·)
+                for (p, i) in (x, k.image) :: parts do
+                  if l.key.contains p then continue
+                  l := { l with key := l.key.insert p (some i), words := { l.words with has := l.words.has.insert p, moved := l.words.moved.insert p } }
+                  lines := lines.push s!"{p}\t{i.name}\t{cyclesOf i.order}\t{if i.levels.isSome then 1 else 0}"
+                  if let some ls := i.levels then
+                    more := more.push s!"levels\t{p}\t{cyclesOf ((ls.mapIdx fun k q => q.getD k))}"
+          else a := { a with outcome := "ambiguous", detail := " ".intercalate ((rivals ++ byOther ++ #[k.target]).map (·.toString)).toList }
+        if !l.key.contains c then l := { l with fate := l.fate.insert c a.fate }
+        if a.outcome != "stays" then fates := fates.push s!"{c}\t{a.outcome}\t{a.detail.map fun x => if x == '\n' || x == '\t' then ' ' else x}\t{round}\t{depth}"
+    say s!"round {round}: {count} links"
+    again := count > 0
+    -- The outcome of a linked constant is kept from the round that linked it.
+    done := done ++ fates.filter fun s => (s.splitOn "\t")[1]? == some "linked"
+  let write (end_ head : String) (rows : Array String) : IO Unit := IO.FS.writeFile (out ++ end_) ("\n".intercalate (head :: rows.toList) ++ "\n")
+  write ".links" "source\ttarget\treorder\tuniverse_reorder" lines
+  write ".levels" "kind\tname\tvalue" more
+  write ".fates" "name\toutcome\tdetail\tround\tlayer" (done ++ fates.filter fun s => (s.splitOn "\t")[1]? != some "linked")
+where
+  /-- Constructors, recursor and fields of a type. -/
+  partsOf (env : Environment) (t : Name) : List Name := match env.find? t with
+    | some (.inductInfo v) => v.ctors ++ [mkRecName t] ++ ((getStructureInfo? env t).map fun info =>
+        (List.range info.fieldNames.size).filterMap fun i => info.getProjFn? i).getD []
+    | _ => []
+
 /-! ## Two versions of the library -/
 
 /-! One version of Lean refuses the data files of another, so statements travel as text. Every
@@ -1725,6 +2404,9 @@ where
     | "--extras" :: file :: rest => go { opts with extras := some file } rest
     | "--hide" :: file :: rest => go { opts with hide := some file } rest
     | "--threads" :: n :: rest => go { opts with threads := n.toNat! } rest
+    | "--learn" :: out :: m :: ms => do
+      learn opts out (m :: ms)
+      return 0
     | out :: m :: ms => do
       search opts out (m :: ms)
       return 0
