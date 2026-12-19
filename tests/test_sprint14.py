@@ -2,7 +2,7 @@
 
 import pytest
 
-from consilean.anonhash import render14, sprint13, sprint14
+from consilean.anonhash import explore14, render14, sprint13, sprint14
 from consilean.anonhash.sift import Definition
 
 
@@ -76,3 +76,11 @@ def test_the_tables_can_be_written() -> None:
     assert "| void |" in render14.tests(data, meta)["sprint14-tests.md"]
     planted = {"rows": [{"run": "planted", "case": "High", "expected": "True", "found": "True"}], "same": {"planted": True}, "checks": {"planted": check}, "development": {**links, "use": use}, "passed": True}
     assert "**Every gate passed.**" in render14.gates(planted, meta)
+
+
+def test_theorems_written_by_hand_are_found_by_name() -> None:
+    text = "namespace A\n@[simp] theorem B.one (x : Nat) :\n    x = x :=\n  rfl\n\nprotected lemma two : True := trivial\n\ndef three := 1\n"
+    names = explore14.declared(text)
+    assert names == {"B.one": [3], "two": [1]}
+    assert explore14.size("A.B.one", names) == 3 and explore14.size("A.two", names) == 1
+    assert explore14.size("A.three", names) is None and explore14.size("A.one", names) is None

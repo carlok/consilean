@@ -103,7 +103,8 @@ where
 def sameStatement (a b : Name) : CommandElabM Bool :=
   liftTermElabM do try return (← follows a b) && (← follows b a) catch _ => return false
 
-/-- Whether the kernel finds the translated value of the first definition equal to the second's. -/
+/-- Whether the kernel finds the translated value of the first definition equal to the second's.
+The limit is the one H11 gave the kernel. With ten times as much, one pair filled 15 GiB. -/
 def sameValue (a b : Name) : CommandElabM String := liftTermElabM do
   try
     let (one, two) := (← getConstInfo a, ← getConstInfo b)
@@ -117,7 +118,7 @@ def sameValue (a b : Name) : CommandElabM String := liftTermElabM do
     let decl := Declaration.thmDecl { name := `UseLinks.question, levelParams := one.levelParams, type := statement, value := proof }
     let env ← getEnv
     IO.setNumHeartbeats 0
-    match ← IO.lazyPure fun _ => env.addDeclCore 200000000 0 decl none with
+    match ← IO.lazyPure fun _ => env.addDeclCore 20000000 0 decl none with
     | .ok _ => return "equal"
     | .error .deterministicTimeout => return "out of time"
     | .error _ => return "different"

@@ -294,13 +294,15 @@ def score(namespace: str) -> None:
     taken = {name for task in theorems for name in task[2:4] if name}
     rest = [t for t in theorem_tasks(every, [before, now], module, known) if not taken & {t[2], t[3]}]
     doubtful = link_tasks(found, "doubtful", DOUBTFUL, set(found["support"]["clean"]))
-    steps = [
-        use_links([*clean, *theorems], cache / "h12-main"),
-        use_links([*clean, *theorems], cache / "h12-alone", alone=True),
-        use_links(theorems, cache / "h12-none"),
-        use_links([*clean, *doubtful, *theorems, *rest], cache / "h12-doubtful"),
-        use_links(random_tasks(found), cache / "h12-random"),
-    ]
+    runs = {
+        "main": lambda out: use_links([*clean, *theorems], out),
+        "alone": lambda out: use_links([*clean, *theorems], out, alone=True),
+        "none": lambda out: use_links(theorems, out),
+        "doubtful": lambda out: use_links([*clean, *doubtful, *theorems, *rest], out),
+        "random": lambda out: use_links(random_tasks(found), out),
+    }
+    # A run writes its file when it ends. One that has ended is not repeated.
+    steps = [run(cache / f"h12-{name}") for name, run in runs.items() if not (cache / f"h12-{name}").is_file()]
     checks = {}
     for name in ("main", "none", "doubtful"):
         check = sprint10.verify(cache / f"h12-{name}", [namespace])
