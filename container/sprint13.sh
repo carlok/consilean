@@ -8,6 +8,7 @@
 #   sh container/sprint13.sh tests         both tests, once, side by side
 #   sh container/sprint13.sh explain       exploratory: why links were missed
 #   sh container/sprint13.sh library       the real run on the newer library
+#   sh container/sprint13.sh sift          exploratory: separate the doubtful links of the real run
 #   sh container/sprint13.sh tables        write the tables again from recorded results
 #
 # The libraries, their images and their recorded hashes are those of container/sprint12.sh.
@@ -77,6 +78,11 @@ case "${1:-}" in
         # Four searches at once for each key, so the keys take turns.
         for key in to_additive to_dual; do run 8 26g ro $main library-exact $key; done
         run 1 4g rw $main library ;;
+    sift)
+        old 2 12g python -m consilean.anonhash.sift rests-older &
+        run 2 12g ro python -m consilean.anonhash.sift rests || { wait; exit 1; }
+        wait $!
+        run 1 4g rw python -m consilean.anonhash.sift table ;;
     tables) for part in gates measure library; do run 1 4g rw $main $part; done ;;
-    *) echo "usage: sh container/sprint13.sh planted|trial <seed>|gates|tests|explain|library|tables" >&2; exit 2 ;;
+    *) echo "usage: sh container/sprint13.sh planted|trial <seed>|gates|tests|explain|library|sift|tables" >&2; exit 2 ;;
 esac
