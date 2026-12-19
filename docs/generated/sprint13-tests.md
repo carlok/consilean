@@ -16,7 +16,7 @@ Each test ran once. The thresholds were guesses. **H11 missed**: it holds only i
 
 ## Later entries
 
-The learner ran on Mathlib `v4.34.0` with its own `to_dual` key. It learned 554 pairs in 1 rounds. The newer key says nothing about 420 of them. 30 of the 495 answers move arguments, and 9 of those were learned.
+The learner ran on Mathlib `v4.34.0` with its own `to_dual` key. It learned 554 pairs in 1 round. The newer key says nothing about 420 of them. 30 of the 495 answers move arguments, and 9 of those were learned.
 
 | what became of the two sides of a pair that was not learned | count |
 |---|---:|
