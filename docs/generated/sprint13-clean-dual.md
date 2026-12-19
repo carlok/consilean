@@ -6,7 +6,7 @@ Mathlib `v4.37.1` at `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. The older libra
 
 Exploratory: the rule was written after the H11 tests and changes none of their results. It is stated in `consilean/anonhash/sift.py`.
 
-355 pairs, by the module of the first name. Nobody has reviewed them.
+355 pairs, by the module of the first name. The author of the project looked at 20 of them on 19 December 2026, and all looked right. No person has reviewed the rest.
 
 ## `Batteries.Data.List.Basic`
 

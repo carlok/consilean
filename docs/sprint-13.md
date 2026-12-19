@@ -37,14 +37,14 @@ The learner also ran on Mathlib v4.37.1 with nothing removed. The counts and the
 
 - For `to_dual` there are several hundred pairs, such as `NormalEpi` and `NormalMono`. With them the finder proves a few hundred statements that Sprint 12 did not list, and `exact?` closes about three in ten of those.
 - For `to_additive` there are few, and they open few new holes.
-- The kernel accepted every link by one of the rules in the amendment. That does not make a link useful. No person has read the lists, and the label columns are empty.
+- The kernel accepted every link by one of the rules in the amendment. That does not make a link useful. The label columns are empty.
 
 ### Bad links, sifted afterwards
 
 `Algebra.HasGoingDown` is linked to `Algebra.HasGoingUp`, and theorems about one do not carry over to the other. The learner takes a definition for its own dual when it cannot decide, and for the order on ideals that is false. [`consilean/anonhash/sift.py`](../consilean/anonhash/sift.py) marks every link that rests on an instance assumed in this way. The rule is exploratory. It was committed before it was checked, and changes no result above.
 
 - [`generated/sprint13-sift.md`](generated/sprint13-sift.md) has the counts, the false alarms and what the doubtful links rest on.
-- [`generated/sprint13-clean-dual.md`](generated/sprint13-clean-dual.md) has the links to show to others, by module. Claude read their names and found none that looked wrong, which is no proof.
+- [`generated/sprint13-clean-dual.md`](generated/sprint13-clean-dual.md) has the links to show to others, by module. Claude read their names and found none that looked wrong. The author of the project looked at 20, and all looked right. No person has reviewed the rest.
 - [`generated/sprint13-doubtful-dual.md`](generated/sprint13-doubtful-dual.md) has the rest. Many are probably good: most rest on the category under equalizers or on discrete categories. The learner did not settle either of them.
 
 ## What changed after the plan

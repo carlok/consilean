@@ -14,7 +14,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent Mathlib keeps a dictionary that says which definition is the dual of which. Its attribute \lean{to\_dual} uses the dictionary to write the dual of a theorem. People fill it in by hand, and it has gaps. We ask whether a program can find the missing entries without comparing names, by translating each definition with the entries already there and letting Lean's kernel decide which other definition is equal to the result. Three predictions were fixed before scoring, and all three missed. From the Mathlib of September 2026 the program finds \nHit{} of the \nAnswers{} links between existing definitions that were added by December. The largest losses come from a few small diagrams whose dual is a matter of choice, which equality cannot see. Run on Mathlib v4.37.1, the program proposes \nLinksDual{} links that the dictionary does not have. A later filter keeps \nCleanDual{} of them, among them left and right Kan extensions. No person has reviewed them. No new mathematics is claimed.
+\noindent Mathlib keeps a dictionary that says which definition is the dual of which. Its attribute \lean{to\_dual} uses the dictionary to write the dual of a theorem. People fill it in by hand, and it has gaps. We ask whether a program can find the missing entries without comparing names, by translating each definition with the entries already there and letting Lean's kernel decide which other definition is equal to the result. Three predictions were fixed before scoring, and all three missed. From the Mathlib of September 2026 the program finds \nHit{} of the \nAnswers{} links between existing definitions that were added by December. The largest losses come from a few small diagrams whose dual is a matter of choice, which equality cannot see. Run on Mathlib v4.37.1, the program proposes \nLinksDual{} links that the dictionary does not have. A later filter keeps \nCleanDual{} of them, among them left and right Kan extensions. The author looked at 20 of these and all looked right. No person has reviewed the rest. No new mathematics is claimed.
 \end{abstract}
 
 \section{The question}
@@ -31,7 +31,7 @@ The input is a compiled library and its dictionary. Entries for theorems are nev
 
 \begin{enumerate}
 \item Translate its type and its value with the dictionary as it stands. For a structure, translate the types of its constructors.
-\item Look up other definitions with the same type as the translation. They may take their arguments in another order.
+\item Look up other definitions with the same type as the translation. They may take their arguments in another order. Before the comparison both sides are brought to a common form, by rules that are kept in a small text file and written in a language of a few commands.
 \item Ask the kernel whether the translation and the candidate are equal by definition. Two propositions may also differ in the order of their hypotheses, and then the kernel checks a proof of both directions.
 \item If one candidate is left, record the link in both directions. It is then available to every definition above. If several are left, record nothing.
 \end{enumerate}
@@ -117,7 +117,7 @@ With the new \lean{to\_dual} links, the second program proves \nFilledDual{} sta
 
 The cause is a flaw in the program. When it cannot decide whether a definition is its own dual, it assumes so. For the order on ideals that is false. A filter, written after the tests, therefore follows everything a link is built on. It calls the link doubtful if it meets a structure, such as an order or a category, that was assumed to be its own dual. Of the \nLinksDual{} links, \nDoubtfulDual{} are doubtful and \nCleanDual{} are clean.
 
-The filter is cautious. Among \nRecorded{} learned links that Mathlib does record, it doubts \nFalseAlarms{}, so many doubtful links are probably good. \lean{Functor.Final} and \lean{Functor.Initial} are an example. Claude read the names of all clean links and found none that looked wrong. That is no proof, and a clean link may still be unwanted. No person has reviewed the lists yet.
+The filter is cautious. Among \nRecorded{} learned links that Mathlib does record, it doubts \nFalseAlarms{}, so many doubtful links are probably good. \lean{Functor.Final} and \lean{Functor.Initial} are an example. Claude read the names of all clean links and found none that looked wrong. The author looked at 20 of them, and all looked right. Neither is a proof, and a clean link may still be unwanted. No person has reviewed the rest.
 
 \section{Related work}
 

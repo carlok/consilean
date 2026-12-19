@@ -80,6 +80,7 @@ case "${1:-}" in
         run 1 4g rw $main library ;;
     sift)
         old 2 12g python -m consilean.anonhash.sift rests-older &
+        sleep 5
         run 2 12g ro python -m consilean.anonhash.sift rests || { wait; exit 1; }
         wait $!
         run 1 4g rw python -m consilean.anonhash.sift table ;;

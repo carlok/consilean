@@ -24,6 +24,8 @@ from consilean.anonhash import lean, sprint11, sprint12, sprint13
 from consilean.anonhash.score import load_gold
 from consilean.ingest.corpus import load_spec, repo_root
 
+# What a person has checked, by key. Written by hand after the fact.
+READ = {"to_dual": "The author of the project looked at 20 of them on 19 December 2026, and all looked right. No person has reviewed the rest."}
 SETTLED = ("stays", "fixed", "linked")
 
 
@@ -131,7 +133,7 @@ def render(data: dict, meta: dict) -> dict[str, str]:
             main += [f"## What the doubtful `{key}` links rest on", "", "| instance | links |", "|---|---:|", *(f"| `{n}` | {k} |" for n, k in sorted(reasons.items(), key=lambda x: (-x[1], x[0]))), ""]
         clean = [r for r in rows if not r["why"]]
         listed = head(f"Clean links that Mathlib does not record, {key}")
-        listed += [f"{len(clean)} pairs, by the module of the first name. Nobody has reviewed them.", ""]
+        listed += [f"{len(clean)} pairs, by the module of the first name. {READ.get(key, 'No person has reviewed them.')}", ""]
         for module in sorted({r["module"] for r in clean}):
             listed += [f"## `{module}`", "", "| definition | proposed dual | order |", "|---|---|---|", *(f"| `{r['pair'][0]}` | `{r['pair'][1]}` | {r['order']} |" for r in clean if r["module"] == module), ""]
         files[f"sprint13-clean-{short}.md"] = listed
