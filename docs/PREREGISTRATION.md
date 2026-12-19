@@ -520,6 +520,17 @@ Written while building the keyed finder, before it ran on any library.
 
 **Trying it out.** Test 1 draws its pairs with seed `0`. To find faults, 200 pairs for each key are drawn from the rest with seed `1`, hidden and looked for, as often as needed. The pairs of the real draw are not looked at before the score. Scores on the trial pairs are recorded. The population is shared, so the test is not independent of the trials.
 
+## Amendment 2026-12-19 — H10, after the trials
+
+Written after three runs on the trial pairs and before any scored run. The trials found faults in the rules, and four rules changed. The five thresholds and the scored pairs stay as they were. The result of every trial is in `docs/generated/sprint12-gates.md`.
+
+1. **A constant without an entry.** The plan let it stay only if nothing below its terms changes. That stopped every statement with a functor in it, though a functor is its own dual. Now it stays if its type, translated, is its type again. Mathlib lets every such constant stay. If the type does change, the rules for constants of a proof apply, in statements too, except that only auxiliary definitions may be taken apart there.
+2. **Arguments of an argument.** The plan left these entries out. They are used now, one level deep. Entries that go deeper are still left out.
+3. **More of the dictionary.** The key files do not say which argument decides whether a constant is translated, which types are never translated (`Set`, `Finset`, `Filter` and `TopologicalSpace` for `to_dual`), or how universe levels move. `lean/KeyExtras.lean` reads these three from the library. It leaves out every theorem. With them, the rule for fixed types is the one of the newer Mathlib for constants with an entry. For the others, all type arguments must be fixed, as before.
+4. **Hidden auxiliary definitions.** When the image of an auxiliary definition is hidden, the definition is taken apart.
+
+A statement that needs a new lemma inside it is not listed as a hole.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.

@@ -94,7 +94,7 @@ def verdicts(out: Path, prefix: str) -> dict[str, str]:
     return found
 
 
-def planted(source: str, module: str, work: Path, hide: tuple[str, ...] = ()) -> Path:
+def planted(source: str, module: str, work: Path, hide: tuple[str, ...] = (), key: Path | None = None) -> Path:
     """Compile, hash and search one fixture. Returns the prefix of the result files."""
     root = repo_root()
     path = work / "src" / f"{module}.lean"
@@ -110,7 +110,7 @@ def planted(source: str, module: str, work: Path, hide: tuple[str, ...] = ()) ->
     if hide:
         listed = work / f"{module}-hidden.txt"
         listed.write_text("\n".join(hide) + "\n", encoding="utf-8")
-    lean.find_holes(root, [module], out, recipe=recipe("h7"), table=table, hide=listed, extra=(library,))
+    lean.find_holes(root, [module], out, recipe=recipe("h7"), table=table, hide=listed, key=key, extra=(library,))
     return out
 
 

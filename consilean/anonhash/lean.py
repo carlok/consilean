@@ -127,15 +127,22 @@ def threads() -> str:
 
 
 def find_holes(
-    root: Path, modules: list[str], out: Path, *, recipe: str, table: Path, hide: Path | None = None, extra: tuple[Path, ...] = ()
+    root: Path, modules: list[str], out: Path, *, recipe: str, table: Path, hide: Path | None = None,
+    key: Path | None = None, extras: Path | None = None, extra: tuple[Path, ...] = ()
 ) -> Step:
-    """Holes between theories, from a recorded hash table. Writes `<out>.holes` and its companions."""
+    """Holes between theories, from a recorded hash table. Writes `<out>.holes` and its companions.
+
+    With `key`, the dictionary is read from that file and not learned. `extras` comes from `lean/KeyExtras.lean`."""
     binary = build(root, "Holes", "AnonymousHash")
     text = cache_dir() / f"{hashlib.sha256(recipe.encode()).hexdigest()[:16]}.recipe"
     text.write_text(recipe, encoding="utf-8")
     options = ["--recipe", str(text), "--table", str(table), "--threads", threads()]
     if hide is not None:
         options += ["--hide", str(hide)]
+    if key is not None:
+        options += ["--key", str(key)]
+    if extras is not None:
+        options += ["--extras", str(extras)]
     env = {"LEAN_PATH": lean_path(*extra), "LEAN_ABORT_ON_PANIC": "1"}
     return run("holes", [str(binary), *options, str(out), *modules], env=env)
 
