@@ -115,10 +115,10 @@ The older library is Mathlib `v4.34.0`, with its own Lean and its own keys.
 | `to_dual` | `CategoryTheory.Limits.Fork.isoForkOfι_inv_hom` | `CategoryTheory.Limits.Cofork.isoCoforkOfπ_hom_hom` | a constant has no entry |
 | `to_dual` | `CategoryTheory.Limits.KernelFork.app_one` | `CategoryTheory.Limits.CokernelCofork.app_zero` | a constant has no entry |
 | `to_dual` | `CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_map_term` | `CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_map_init` | the kernel refused its translation |
-| `to_dual` | `CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_obj_none` | `CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_obj_none` | no theory pair fits its source |
-| `to_dual` | `CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_obj_some` | `CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_obj_some` | no theory pair fits its source |
+| `to_dual` | `CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_obj_none` | `CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_obj_none` | the older key changes nothing in its source |
+| `to_dual` | `CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_obj_some` | `CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_obj_some` | the older key changes nothing in its source |
 | `to_dual` | `CategoryTheory.Limits.instIsSplitMonoDiag` | `CategoryTheory.Limits.instIsSplitEpiCodiag` | a constant has no entry |
-| `to_dual` | `CategoryTheory.Limits.instPreservesLimitsOfShapeOppositeOfIsGroupoid` | `CategoryTheory.Limits.instPreservesColimitsOfShapeOppositeOfIsGroupoid` | no theory pair fits its source |
+| `to_dual` | `CategoryTheory.Limits.instPreservesLimitsOfShapeOppositeOfIsGroupoid` | `CategoryTheory.Limits.instPreservesColimitsOfShapeOppositeOfIsGroupoid` | the older key changes nothing in its source |
 | `to_dual` | `CategoryTheory.Limits.isIso_limit_cone_parallelPair_of_epi` | `CategoryTheory.Limits.isIso_colimit_cocone_parallelPair_of_mono` | a constant has no entry |
 | `to_dual` | `CategoryTheory.Limits.opCoproductIsoProduct'_hom_comp_proj` | `CategoryTheory.Limits.inj_comp_opProductIsoCoproduct'_inv` | a constant has no entry |
 | `to_dual` | `CategoryTheory.Limits.opCoproductIsoProduct_hom_comp_π` | `CategoryTheory.Limits.ι_comp_opProductIsoCoproduct'_inv` | a constant has no entry |
@@ -135,9 +135,9 @@ The older library is Mathlib `v4.34.0`, with its own Lean and its own keys.
 | `to_dual` | `CategoryTheory.Over.mapCongr_hom_app_left` | `CategoryTheory.Under.mapCongr_inv_app_right` | a constant has no entry |
 | `to_dual` | `CategoryTheory.Over.mapCongr_inv_app_left` | `CategoryTheory.Under.mapCongr_hom_app_right` | a constant has no entry |
 | `to_dual` | `CategoryTheory.Over.mapCongr_rfl` | `CategoryTheory.Under.mapCongr_rfl` | a constant has no entry |
-| `to_dual` | `CategoryTheory.StructuredArrow.instFaithfulObjCompPost` | `CategoryTheory.CostructuredArrow.instFaithfulObjCompPost` | no theory pair fits its source |
-| `to_dual` | `CategoryTheory.StructuredArrow.instFullObjCompPostOfFaithful` | `CategoryTheory.CostructuredArrow.instFullObjCompPostOfFaithful` | no theory pair fits its source |
-| `to_dual` | `CategoryTheory.WithTerminal.subsingleton_hom` | `CategoryTheory.WithInitial.subsingleton_hom` | no theory pair fits its source |
+| `to_dual` | `CategoryTheory.StructuredArrow.instFaithfulObjCompPost` | `CategoryTheory.CostructuredArrow.instFaithfulObjCompPost` | the older key changes nothing in its source |
+| `to_dual` | `CategoryTheory.StructuredArrow.instFullObjCompPostOfFaithful` | `CategoryTheory.CostructuredArrow.instFullObjCompPostOfFaithful` | the older key changes nothing in its source |
+| `to_dual` | `CategoryTheory.WithTerminal.subsingleton_hom` | `CategoryTheory.WithInitial.subsingleton_hom` | the older key changes nothing in its source |
 | `to_dual` | `ChainComplex.mkAux_eq_shortComplex_mk_d_comp_d` | `CochainComplex.mkAux_eq_shortComplex_mk_d_comp_d` | a constant has no entry |
 | `to_dual` | `ChainComplex.mk_congr_succ_X₃` | `CochainComplex.mk_congr_pred_X₃` | the kernel refused its translation |
 | `to_dual` | `DirectedOn.isCofinalFor_fst_image_prod_snd_image` | `DirectedOn.isCoinitialFor_fst_image_prod_snd_image` | filled |

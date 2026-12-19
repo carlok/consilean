@@ -84,6 +84,6 @@ case "${1:-}" in
         run 8 26g ro $main library-exact to_additive
         run 8 26g ro $main library-exact to_dual
         run 1 4g rw $main library ;;
-    tables) run 1 4g rw $main gates; run 1 4g rw $main measure ;;
+    tables) run 1 4g rw $main gates; run 1 4g rw $main measure; run 1 4g rw $main explain ;;
     *) echo "usage: sh container/sprint12.sh extras|planted|trial|gates|hidden|later|library|tables" >&2; exit 2 ;;
 esac

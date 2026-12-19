@@ -112,6 +112,36 @@ def tests(data: dict, meta: dict) -> str:
     return "\n".join([*lines, "", "## Run", "", *render10._steps(steps)]) + "\n"
 
 
+OUTCOMES = {
+    "no entry": "a constant has no way to be translated",
+    "not a statement": "the kernel refused the translation",
+    "unchanged": "the older key changes nothing in the statement",
+    "hole": "the translation is another statement",
+    "known": "the translation is another theorem",
+}
+
+
+def missed(data: dict[str, list[dict]], meta: dict) -> str:
+    rows = [(key, row) for key, part in data.items() for row in part]
+    counts = {title: sum(row["outcome"] == name for _, row in rows) for name, title in OUTCOMES.items()}
+    late = sum(row["later_entry"] for _, row in rows)
+    lines = _header("Sprint 12 later twins that were not listed", meta, "tables")
+    lines += [
+        "Exploratory: made after the second test, from its recorded files.",
+        "",
+        *render10._counts("what stopped the translation", {title: n for title, n in counts.items() if n}),
+        "",
+        f"Stopped at a constant that has no entry in the older key and has one in the newer: {late} of {counts[OUTCOMES['no entry']]}.",
+        "",
+        "| key | source | later twin | stopped by | entry came later |",
+        "|---|---|---|---|---|",
+    ]
+    for key, row in rows:
+        detail = f"`{row['detail']}`" if row["outcome"] == "no entry" else row["detail"] if row["outcome"] == "not a statement" else OUTCOMES[row["outcome"]]
+        lines.append(f"| `{key}` | `{row['source']}` | `{row['target']}` | {detail} | {'yes' if row['later_entry'] else ''} |")
+    return "\n".join(lines) + "\n"
+
+
 def library(data: dict[str, dict], meta: dict) -> dict[str, str]:
     """The main table, and for each key the list by module and the review sheet."""
     main = _header("Sprint 12 holes in Mathlib", meta, "library")

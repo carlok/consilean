@@ -49,3 +49,17 @@ def test_h10_holds_only_if_every_prediction_does(tmp_path, monkeypatch, listed: 
     text = render12.tests(data, META)
     assert f"**H10 {'held' if held else 'missed'}**" in text
     assert f"| later twins listed | {2 * listed} of 2" in text
+
+
+def test_a_missed_twin_says_whether_the_entry_came_later() -> None:
+    rows = [{"source": s, "target": f"{s}'", "found": f} for s, f in (("a", "filled"), ("b", "x"), ("c", "x"), ("d", "x"), ("e", "x"))]
+    attempts = {"b": [("no entry", "New")], "c": [("no entry", "Never")], "d": [("not a statement", "out of time")]}
+    found = sprint12.why_missed(rows, attempts, {"Old"}, {"Old", "New"})
+    assert [(r["source"], r["outcome"], r["later_entry"]) for r in found] == [
+        ("b", "no entry", True),
+        ("c", "no entry", False),
+        ("d", "not a statement", False),
+        ("e", "unchanged", False),
+    ]
+    text = render12.missed({"to_dual": found}, META)
+    assert "has one in the newer: 1 of 2." in text

@@ -23,6 +23,7 @@ KEYS = {"to_additive": "gold.tsv", "to_dual": "gold-dual.tsv"}
 # For each key, the least share found, and the least share filled of those.
 THRESHOLDS = {"to_additive": (0.80, 0.80), "to_dual": (0.70, 0.70)}
 LATER = 0.50
+UNCHANGED = "the older key changes nothing in its source"
 TRIAL = 200
 TRIAL_SEED = 1
 SWAPPED = "Swapped"
@@ -205,6 +206,30 @@ def later_newer(namespace: str) -> None:
     sprint11.save(cache / "h10-later.json", {"parts": parts, "dropped": dropped, "checks": checks, "steps": steps})
 
 
+def why_missed(rows: list[dict], attempts: dict[str, list[tuple[str, str]]], had: set[str], has: set[str]) -> list[dict]:
+    """For every later twin that was not listed, what stopped it, and whether the newer key has an entry for that."""
+    out = []
+    for row in rows:
+        if row["found"] in ("filled", "open"):
+            continue
+        outcome, detail = attempts.get(row["source"], [("unchanged", "")])[0]
+        constant = detail if outcome == "no entry" else ""
+        out.append({**row, "outcome": outcome, "detail": detail, "later_entry": bool(constant) and constant not in had and constant in has})
+    return out
+
+
+def explain() -> dict[str, list[dict]]:
+    """Made after the second test, from its recorded files."""
+    cache, older = lean.cache_dir(), sprint11.older_dir()
+    later = json.loads((cache / "h10-later.json").read_text(encoding="utf-8"))
+    result = {}
+    for key, part in later["parts"].items():
+        attempts = sprint10.read_attempts(older / f"h10-{key}.attempts", {row["source"] for row in part["rows"]})
+        had, has = ({entry.source for entry in load_gold(folder / KEYS[key])} for folder in (older, cache))
+        result[key] = why_missed(part["rows"], attempts, had, has)
+    return result
+
+
 def measure() -> dict:
     """Puts the recorded results of both tests together. Runs nothing."""
     cache = lean.cache_dir()
@@ -213,6 +238,9 @@ def measure() -> dict:
     for key, data in hidden.items():
         found, filled = THRESHOLDS[key]
         data["held"] = {"found": data["found_share"] >= found, "filled": data["filled_share"] >= filled}
+    for part in later["parts"].values():
+        # Sprint 11 learned its dictionaries from theory pairs. Here this means something else.
+        part["rows"] = [{**row, "found": UNCHANGED if row["found"] == sprint11.NO_PAIR else row["found"]} for row in part["rows"]]
     twins, listed = (sum(part[name] for part in later["parts"].values()) for name in ("twins", "listed"))
     later |= {"twins": twins, "listed": listed, "share": listed / twins if twins else 0.0}
     later["held"] = later["share"] >= LATER
@@ -284,7 +312,7 @@ def main() -> None:
     on_newer = {"gate-swapped": gate_swapped, "gate-learned": gate_learned, "later-newer": later_newer}
     with_key = {"trial": trial, "measure-key": measure_key, "library-key": library_key}
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("extras", "extras-older", "planted", *on_newer, *with_key, "library-exact", "later-older", "gates", "measure", "library"))
+    parser.add_argument("command", choices=("extras", "extras-older", "planted", *on_newer, *with_key, "library-exact", "later-older", "gates", "measure", "explain", "library"))
     parser.add_argument("key", nargs="?", choices=tuple(KEYS))
     options = parser.parse_args()
     if not lean.in_container():
@@ -320,6 +348,8 @@ def main() -> None:
     if options.command == "gates":
         result = gates()
         files = {"sprint12-gates.md": render12.gates(result, meta)}
+    elif options.command == "explain":
+        files = {"sprint12-later-missed.md": render12.missed(explain(), meta)}
     elif options.command == "library":
         files = render12.library(library(), meta)
     else:

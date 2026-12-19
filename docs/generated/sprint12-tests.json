@@ -1130,12 +1130,12 @@
      {
       "source": "CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_obj_none",
       "target": "CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_obj_none",
-      "found": "no theory pair fits its source"
+      "found": "the older key changes nothing in its source"
      },
      {
       "source": "CategoryTheory.Limits.WidePullbackShape.equivalenceOfEquiv_functor_obj_some",
       "target": "CategoryTheory.Limits.WidePushoutShape.equivalenceOfEquiv_functor_obj_some",
-      "found": "no theory pair fits its source"
+      "found": "the older key changes nothing in its source"
      },
      {
       "source": "CategoryTheory.Limits.instIsSplitMonoDiag",
@@ -1145,7 +1145,7 @@
      {
       "source": "CategoryTheory.Limits.instPreservesLimitsOfShapeOppositeOfIsGroupoid",
       "target": "CategoryTheory.Limits.instPreservesColimitsOfShapeOppositeOfIsGroupoid",
-      "found": "no theory pair fits its source"
+      "found": "the older key changes nothing in its source"
      },
      {
       "source": "CategoryTheory.Limits.isIso_limit_cone_parallelPair_of_epi",
@@ -1230,17 +1230,17 @@
      {
       "source": "CategoryTheory.StructuredArrow.instFaithfulObjCompPost",
       "target": "CategoryTheory.CostructuredArrow.instFaithfulObjCompPost",
-      "found": "no theory pair fits its source"
+      "found": "the older key changes nothing in its source"
      },
      {
       "source": "CategoryTheory.StructuredArrow.instFullObjCompPostOfFaithful",
       "target": "CategoryTheory.CostructuredArrow.instFullObjCompPostOfFaithful",
-      "found": "no theory pair fits its source"
+      "found": "the older key changes nothing in its source"
      },
      {
       "source": "CategoryTheory.WithTerminal.subsingleton_hom",
       "target": "CategoryTheory.WithInitial.subsingleton_hom",
-      "found": "no theory pair fits its source"
+      "found": "the older key changes nothing in its source"
      },
      {
       "source": "ChainComplex.mkAux_eq_shortComplex_mk_d_comp_d",

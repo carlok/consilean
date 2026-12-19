@@ -77,6 +77,15 @@ sh container/sprint11.sh gates
 sh container/sprint11.sh measure
 ```
 
+Sprint 12 teaches the finder to swap arguments and gives it the dictionary that Mathlib keeps for `to_additive` and `to_dual`. Four preregistered predictions held: it finds and proves most of 1,000 hidden twins of each key, duals included. The fifth missed, so the hypothesis did: it lists fewer than half of the twins that Mathlib added after September, mostly because their definitions had no dual yet. The result is [`docs/generated/sprint12-tests.md`](docs/generated/sprint12-tests.md). [`docs/sprint-12.md`](docs/sprint-12.md) has the holes it found in Mathlib itself, with proofs, by module.
+
+```bash
+sh container/sprint12.sh gates
+sh container/sprint12.sh hidden
+sh container/sprint12.sh later
+sh container/sprint12.sh library
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).
