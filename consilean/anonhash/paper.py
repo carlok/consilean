@@ -46,6 +46,12 @@ def numbers(generated: Path) -> dict[str, str]:
         out |= dict(zip((f"Links{short}", f"New{short}", f"Filled{short}"), row, strict=True))
         section = library.split(f"## `{key}`")[1].split("\n## ")[0]
         (out[f"Closed{short}"],) = found(r"^\| closed \| (\d+) \|", section)
+    sift = read("sprint13-sift.md")
+    out["CleanDual"], out["DoubtfulDual"] = found(r"^\| `to_dual` \| \d+ \| (\d+) \| (\d+) \|", sift)
+    alarms = re.findall(r"^\| [^|]* library \| (\d+) \| (\d+) \|$", sift, re.M)
+    if len(alarms) != 3:
+        raise RuntimeError("the sifted tables changed")
+    out["Recorded"], out["FalseAlarms"] = (sum(int(row[k]) for row in alarms) for k in (0, 1))
     gates = read("sprint13-gates.md")
     (out["LastTrial"],) = found(r"^\| \d+ \| 6 \| 5 \| no \| [^,]*, (0\.\d\d)\d* \|", gates)
     (out["StrictTrial"],) = found(r"^\| \d+ \| 6 \| 5 \| yes \| [^,]*, (0\.\d\d)\d* \|", gates)

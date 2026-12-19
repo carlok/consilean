@@ -14,7 +14,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent Mathlib keeps a dictionary that says which definition is the dual of which. Its attribute \lean{to\_dual} uses the dictionary to write the dual of a theorem. People fill it in by hand, and it has gaps. We ask whether a program can find the missing entries without comparing names, by translating each definition with the entries already there and letting Lean's kernel decide which other definition is equal to the result. Three predictions were fixed before scoring, and all three missed. From the Mathlib of September 2026 the program finds \nHit{} of the \nAnswers{} links between existing definitions that were added by December. The largest losses come from a few small diagrams whose dual is a matter of choice, which equality cannot see. Run on Mathlib v4.37.1, the program proposes \nLinksDual{} links that the dictionary does not have, among them left and right Kan extensions. They have not been reviewed. No new mathematics is claimed.
+\noindent Mathlib keeps a dictionary that says which definition is the dual of which. Its attribute \lean{to\_dual} uses the dictionary to write the dual of a theorem. People fill it in by hand, and it has gaps. We ask whether a program can find the missing entries without comparing names, by translating each definition with the entries already there and letting Lean's kernel decide which other definition is equal to the result. Three predictions were fixed before scoring, and all three missed. From the Mathlib of September 2026 the program finds \nHit{} of the \nAnswers{} links between existing definitions that were added by December. The largest losses come from a few small diagrams whose dual is a matter of choice, which equality cannot see. Run on Mathlib v4.37.1, the program proposes \nLinksDual{} links that the dictionary does not have. A later filter keeps \nCleanDual{} of them, among them left and right Kan extensions. No person has reviewed them. No new mathematics is claimed.
 \end{abstract}
 
 \section{The question}
@@ -98,22 +98,26 @@ Definition & Proposed dual\\
 \lean{Functor.LeftExtension} & \lean{Functor.RightExtension}\\
 \lean{Functor.IsLeftKanExtension} & \lean{Functor.IsRightKanExtension}\\
 \lean{Functor.leftKanExtension} & \lean{Functor.rightKanExtension}\\
-\lean{Functor.IsLeftDerivedFunctor} & \lean{Functor.IsRightDerivedFunctor}\\
-\lean{Functor.Final} & \lean{Functor.Initial}\\
+\lean{Functor.HasPointwiseLeftKanExtension} & \lean{Functor.HasPointwiseRightKanExtension}\\
+\lean{Injective} & \lean{Projective}\\
 \lean{EnoughInjectives} & \lean{EnoughProjectives}\\
 \lean{AB5} & \lean{AB5Star}\\
-\lean{NormalEpi} & \lean{NormalMono}\\
+\lean{HasSeparator} & \lean{HasCoseparator}\\
 \lean{CreatesColimit} & \lean{CreatesLimit}\\
 \lean{Endofunctor.Algebra} & \lean{Endofunctor.Coalgebra}\\
 \bottomrule
 \end{tabular}
-\caption{Ten proposed links, all in the namespace \lean{CategoryTheory}. The full lists are in the repository.}
+\caption{Ten proposed links that pass the filter, all in the namespace \lean{CategoryTheory}. The full lists are in the repository.}
 \label{tab:examples}
 \end{table}
 
 With the new \lean{to\_dual} links, the second program proves \nFilledDual{} statements that it could not reach before. Lean's search tactic \lean{exact?} closes \nClosedDual{} of them, which means that the library has them in another form. For \lean{to\_additive} there are \nFilledAdd{}, and it closes \nClosedAdd{}.
 
-A link accepted by the kernel need not be a good one. In the namespace \lean{Algebra}, the program pairs \lean{HasGoingDown} with \lean{HasGoingUp}. The two definitions do mirror each other. But the ideals of a given ring cannot be turned upside down, so a theorem about one property need not hold for the other: every integral extension has going up, and not every one has going down. The lists are suggestions for a person to read, and nobody has done so yet.
+\paragraph{Bad links, and a filter.} Some of these links are bad. In the namespace \lean{Algebra}, the program pairs \lean{HasGoingDown} with \lean{HasGoingUp}. The two definitions do mirror each other. But the ideals of a given ring cannot be turned upside down, so a theorem about one property need not hold for the other: every integral extension has going up, and not every one has going down.
+
+The cause is a flaw in the program. When it cannot decide whether a definition is its own dual, it assumes so. For the order on ideals that is false. A filter, written after the tests, therefore follows everything a link is built on. It calls the link doubtful if it meets a structure, such as an order or a category, that was assumed to be its own dual. Of the \nLinksDual{} links, \nDoubtfulDual{} are doubtful and \nCleanDual{} are clean.
+
+The filter is cautious. Among \nRecorded{} learned links that Mathlib does record, it doubts \nFalseAlarms{}, so many doubtful links are probably good. \lean{Functor.Final} and \lean{Functor.Initial} are an example. Claude read the names of all clean links and found none that looked wrong. That is no proof, and a clean link may still be unwanted. No person has reviewed the lists yet.
 
 \section{Related work}
 

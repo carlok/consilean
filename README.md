@@ -86,7 +86,7 @@ sh container/sprint12.sh later
 sh container/sprint12.sh library
 ```
 
-Sprint 13 asks whether a program can find the entries that the dictionary of duals still lacks, with the kernel as judge. All three preregistered predictions missed. It finds about a quarter of the entries that Mathlib added after September, because the definitions at the bottom look like their own dual, and equality cannot tell which way round they go. The result is [`docs/generated/sprint13-tests.md`](docs/generated/sprint13-tests.md). [`docs/sprint-13.md`](docs/sprint-13.md) explains the misses and has the links it found that Mathlib does not record. A four-page report is in [`paper/mirrors.pdf`](paper/mirrors.pdf), and `sh container/paper.sh` builds it.
+Sprint 13 asks whether a program can find the entries that the dictionary of duals still lacks, with the kernel as judge. All three preregistered predictions missed. It finds about a quarter of the entries that Mathlib added after September, because the definitions at the bottom look like their own dual, and equality cannot tell which way round they go. The result is [`docs/generated/sprint13-tests.md`](docs/generated/sprint13-tests.md). [`docs/sprint-13.md`](docs/sprint-13.md) explains the misses and has the links it found that Mathlib does not record. A short report is in [`paper/mirrors.pdf`](paper/mirrors.pdf), and `sh container/paper.sh` builds it.
 
 ```bash
 sh container/sprint13.sh gates
