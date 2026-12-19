@@ -1,0 +1,8 @@
+1	link	Dualized.High	Dualized.Low	
+1	link	Dualized.Tall	Dualized.Slack	
+1	link	Dualized.Broad	Dualized.Wide	
+4	pair	Dualized.high_le	Dualized.low_le	
+4	pair	Dualized.high_unique	Dualized.low_unique	
+4	pair	Dualized.high_trans	Dualized.low_trans	
+4	pair	Dualized.tall_le	Dualized.slack_le	
+4	hole	Dualized.high_top		
