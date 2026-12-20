@@ -699,6 +699,92 @@ Prediction: the share of recorded pairs is larger for the clean list than for th
 - Links added by a change that names this project or its lists are counted apart, and the prediction is judged without them.
 - The doubtful list is public too, and was not recommended to anybody. Influence that nobody mentions would favour the prediction. A result in its favour is therefore weak evidence, and a result against it is strong.
 
+## Amendment 2026-12-20 — H14: do theorems separate good links from random ones?
+
+Written before the scored code exists. Sprint 14 showed that accepting a link says nothing, because Mathlib compares types only. A theorem asks more: its proof has to survive the exchange. H14 turns that into a rule.
+
+### What was seen before this was written
+
+- All of Sprint 14. On 2026-12-20 a first count over its recorded runs, with a simpler rule, was made and shown to the author. Of the 355 clean pairs 155 occur in at least one regenerated theorem pair, 73 in three or more, 9 only in failures, 191 in none. Of the 218 doubtful pairs: 88, 52, 13, 117. The twelve pairs with the most regenerated theorems were seen for each list.
+- The known bad pair `Algebra.HasGoingDown` / `Algebra.HasGoingUp` has one regenerated pair and one failure. So the thresholds below are not blind for the clean and the doubtful list. They are for the random links.
+- No wrong partner is known from the September library: the 16 links that Mathlib contradicts have the right partner and another order of arguments. So there is no list of wrong links to test on, and random links take that place.
+
+### The rule
+
+- A theorem pair *mentions* a link if the statement of either theorem contains a name of the link, or a projection or constructor made from one.
+- It *counts for* the link if `to_dual` regenerated it in the sense of H12, and did not regenerate it without any learned link. It *counts against* the link if `to_dual` did not regenerate it.
+- A link is *supported* if at least three theorem pairs count for it, and more count for it than against it.
+
+A failure is weak evidence, since another missing link can cause it. That is why the rule does not ask for no failures.
+
+### Test
+
+The random links of Sprint 14 that Mathlib accepted and whose values the kernel did not find equal (258, seed `0`) are used as if they had been learned. The finder runs with Mathlib's key and these links, and `to_dual` is tried on the theorem pairs it reaches that it did not reach with the key alone, as in test B of H12.
+
+Prediction: at most `0.05` of the random links are supported.
+
+Reported without a threshold: how many random links are mentioned by any theorem pair at all. If that is few, the rule rejects them for lack of theorems, which is weaker than rejecting them for failures. The supported share of the clean and the doubtful list, counted again with this rule.
+
+## Amendment 2026-12-20 — H15: do the links work inside Mathlib's own files?
+
+Written before the scored code exists. Until now every link was applied in a separate file that imports all of Mathlib. Here Mathlib's source is changed and built.
+
+### What was seen before this was written
+
+- Everything under H14.
+- A copy of the pinned Mathlib builds offline. A comment was added to three files and they were built again, in one to four seconds each.
+- Counts of the populations below, by place and number of dependent files, and no outcome of any change to the source.
+
+### The change
+
+A *private copy* of the pinned Mathlib is changed. Nothing of it is published or sent.
+
+- *Tag.* `attribute [to_dual existing (reorder := …) Target] Source`, with the learned order, on a line of its own after the declaration of the later of the two names. If the file does not import `to_dual`, the import is added. The supporting `to_dual self` entries of Sprint 14 are placed the same way and not counted.
+- *Replacement.* For a theorem pair, the later theorem is deleted from the source. In its place stands `attribute [to_dual Second] First`, and after it the attributes that the deleted theorem had. A prefix such as `open … in` stays.
+- Every other theorem pair that Sprint 14 linked gets a `to_dual existing` after the later theorem, so that proofs can use it. These are not counted.
+
+### Populations
+
+A name is *in reach* if fewer than 1,000 files of Mathlib import its file, directly or not. The limit keeps the build to about 2,500 files.
+
+- *Tags*: clean links inside Mathlib, without the development links of H12, where the later name is in reach and its file is, or imports, the file of the other. 229 by the first count.
+- *Replacements*: theorem pairs that Sprint 14 regenerated with the clean links, both written by hand in the sense of `explore14.py`, both in one file, in reach. 148 by the first count. A pair is left out if a name of it is private or is in an earlier pair, or if the source at the recorded place is not a plain theorem. The number left out is reported.
+- Pairs in two files are left out, because a file of Mathlib does not see the proofs of the files it imports.
+
+### Survival
+
+All tags go in first and `lake build Mathlib` runs. Then all replacements go in and it runs again. While a build fails, each file with errors is treated by the first rule that applies, and the build runs again:
+
+1. An error on the lines of a change: those changes are taken back.
+2. The declaration with the error uses, in the original library, the second theorem of a replacement: those replacements are taken back.
+3. It uses a name of any change: those changes are taken back.
+4. All replacements in that file, then all in the files it imports, then all tags there, are taken back.
+
+A replacement that is taken back becomes a `to_dual existing`. A change *survives* if it is in the source when the whole of Mathlib builds. Rule 4 can take back changes that are not at fault, so the count is a lower bound.
+
+- Test C. Prediction: at least `0.90` of the tags survive. By Sprint 14 this is nearly certain, and it says little about whether a link is right.
+- Test D. Prediction: at least `0.60` of the replacements survive. This is a guess. The risks are: the generated theorem takes its arguments in another order or another form than the one written by hand, and later proofs depend on that; and inside Mathlib a file sees less of other files than the separate file of Sprint 14 did.
+
+### After the last build
+
+A separate process compares the changed library with the pinned one. Both tests are void if a theorem or definition of the pinned library is missing from the changed one, if a replaced theorem uses `sorryAx` or an axiom other than Lean's three usual ones, or if the build is not complete. An axiom that the theorem written by hand does not use is reported and voids nothing. Also reported: how many replaced theorems have exactly the type they had, and the lines of source saved.
+
+### Second run, without a threshold
+
+The doubtful links and the theorem pairs that Sprint 14 regenerated only with them, in a second copy that starts from the surviving changes of the first run. Survival is reported apart for links that are supported by the rule of H14 and for the others.
+
+### Gates, before any of this is scored
+
+1. Planted files in a copy of Mathlib: a good tag and a good replacement survive, a tag with other types is taken back by rule 1, a replacement whose second theorem is used with another order of arguments in a later file is taken back by rule 2, and everything else stays.
+2. The same steps on the development links of H12.
+3. The comparison finds a planted loss.
+
+The tests are scored once. The code may be changed on the planted files and the development links until the gates pass, and not afterwards. If the program stops because of a fault in itself and not in a change, the fault is fixed, written down, and the run starts again from a fresh copy.
+
+### Also in this sprint, without a threshold
+
+A list, by area, of the statements that Mathlib lacks and `to_dual` makes from theorems written by hand. Each is compared with all theorems of Mathlib that mention the same constants. Nothing says that anybody wants them.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
