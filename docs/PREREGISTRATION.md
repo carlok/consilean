@@ -785,6 +785,31 @@ The tests are scored once. The code may be changed on the planted files and the 
 
 A list, by area, of the statements that Mathlib lacks and `to_dual` makes from theorems written by hand. Each is compared with all theorems of Mathlib that mention the same constants. Nothing says that anybody wants them.
 
+## Amendment 2026-12-20 — H16: do all clean links work in the whole of Mathlib?
+
+Written after the first run of H15 was scored, and before any code or measurement for this one.
+
+### What was seen before this was written
+
+- The result of the first run of H15. Test C missed: 192 of the 229 tags survived. Test D held: 139 of 145 replacements survived. Nothing was lost, and no generated theorem uses an unusual axiom.
+- Why most tags failed. 37 tags were taken back by rule 1. The errors of at least 35 of them need the link between `CategoryTheory.CreatesColimit` and `CategoryTheory.CreatesLimit`, or links built on it. That link is clean, but its file has more than 1,000 dependents, so H15 left it out. The limit of H15 was a cost limit, and here it removed a link that others need.
+- The second run of H15 had started and nothing of its outcome was seen.
+
+### The change
+
+The same as H15, without the limit on dependent files. One copy of Mathlib starts from the last state of the first run of H15. The tags and replacements that H15 left out for lack of reach go in, together with the 37 tags that H15 took back. Everything goes in at once and is built in one stage, since a full build of Mathlib takes hours. The rules for blame, the comparison afterwards and the conditions that void a test are those of H15.
+
+- *Added tags*: clean links of H15 that the first run left out only because of reach, and those it took back. 137 by the first count.
+- *Added replacements*: theorem pairs of H15 that were left out only because of reach. About 100 by the first count.
+
+### Predictions
+
+- Test E. At least `0.90` of the added tags survive.
+- Test F. At least `0.60` of the added replacements survive.
+- Reported without a threshold: how many of the 37 tags taken back by H15 survive now, how many changes of the first run are taken back because of the new ones, and how many declarations of Mathlib not changed by anybody fail.
+
+If the whole of Mathlib does not build after 8 hours of wall clock, the run stops, nothing is scored, and the state reached is reported.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
