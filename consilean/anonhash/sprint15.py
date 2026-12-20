@@ -102,7 +102,7 @@ class Source:
 # The plan
 
 
-def tag_changes(found: dict, group: str, source: Source, skip: set[str] = frozenset()) -> tuple[list[Change], Counter]:
+def tag_changes(found: dict, group: str, source: Source, skip: set[str] = frozenset(), wide: bool = False) -> tuple[list[Change], Counter]:
     """The links of a group as tags, and why some are left out."""
     out: list[Change] = []
     why: Counter = Counter()
@@ -111,20 +111,20 @@ def tag_changes(found: dict, group: str, source: Source, skip: set[str] = frozen
             why["no place in the source"] += 1
         elif (last := inplace.later(first, second, source.places, source.files)) is None:
             why["neither file imports the other"] += 1
-        elif not source.files.in_reach(source.places[last].module):
+        elif not wide and not source.files.in_reach(source.places[last].module):
             why["too many dependent files"] += 1
         else:
             out.append(Change("tag", first, second, sprint14.cycles(found["orders"][first, second]), source.places[last].module))
     for name, order in found["support"].get(group, {}).items():
         if name not in skip:
-            if name in source.places and source.files.in_reach(source.places[name].module):
+            if name in source.places and (wide or source.files.in_reach(source.places[name].module)):
                 out.append(Change("self", name, name, order, source.places[name].module))
             else:
                 why["supporting entry out of reach"] += 1
     return out, why
 
 
-def theorem_changes(rows: list[dict[str, str]], source: Source, taken: set[str] = frozenset()) -> tuple[list[Change], Counter]:
+def theorem_changes(rows: list[dict[str, str]], source: Source, taken: set[str] = frozenset(), wide: bool = False) -> tuple[list[Change], Counter]:
     """Replacements and the links of the other theorem pairs, and why a regenerated pair is not replaced."""
     out: list[Change] = []
     why: Counter = Counter()
@@ -135,7 +135,7 @@ def theorem_changes(rows: list[dict[str, str]], source: Source, taken: set[str] 
             why["no place, or neither file imports the other"] += row["same"] == "same"
             continue
         first, home = next(name for name in pair if name != last), source.places[last].module
-        if not source.files.in_reach(home):
+        if not wide and not source.files.in_reach(home):
             why["too many dependent files"] += row["same"] == "same"
             continue
         reason = None
@@ -287,6 +287,20 @@ def second_run() -> None:
     run_in_place("second", source, [tags, theorems], {"tags": why, "theorems": others}, start)
 
 
+def wide_run() -> None:
+    """H16: what H15 left out for lack of reach, and the tags it took back, on top of the last state of its first run."""
+    cache, found = lean.cache_dir(), sprint14.populations()
+    source = known_source(cache)
+    before = [Change(**c) for c in json.loads((cache / "h15-main-result.json").read_text(encoding="utf-8"))["changes"]]
+    start = [c for c in before if not (c.kind == "tag" and c.state == OUT)]
+    present = {frozenset(c.names) for c in start}
+    tags, why = tag_changes(found, "clean", source, {c.source for c in start if c.kind == "self"}, wide=True)
+    rows = [row for row in sprint14.outcomes(cache / "h12-main") if row["kind"] == "pair"]
+    theorems, others = theorem_changes(rows, source, {n for c in start if c.kind == "theorem" for n in c.names}, wide=True)
+    stage = [c for c in [*tags, *theorems] if frozenset(c.names) not in present]
+    run_in_place("wide", source, [stage], {"tags": why, "theorems": others}, start)
+
+
 # Statements without a counterpart
 
 
@@ -315,7 +329,7 @@ def tables(meta: dict[str, str]) -> None:
     limits, files = (TAGS, THEOREMS), {}
     if (cache / "h15-gates.json").is_file():
         files["sprint15-gates.md"] = render15.gates(json.loads((cache / "h15-gates.json").read_text(encoding="utf-8")), meta)
-    runs = {name: json.loads(path.read_text(encoding="utf-8")) for name in ("main", "second") if (path := cache / f"h15-{name}-result.json").is_file()}
+    runs = {name: json.loads(path.read_text(encoding="utf-8")) for name in ("main", "second", "wide") if (path := cache / f"h15-{name}-result.json").is_file()}
     if (cache / "h14-random.json").is_file():
         votes = evidence.votes()
         files["sprint15-tests.md"] = render15.tests(votes, runs, limits, meta)
@@ -385,7 +399,7 @@ def gate() -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("random", "gate", "first", "second", "missing", "tables"))
+    parser.add_argument("command", choices=("random", "gate", "first", "second", "wide", "missing", "tables"))
     command = parser.parse_args().command
     if not lean.in_container():
         raise SystemExit("run this through container/sprint15.sh")
@@ -393,8 +407,8 @@ def main() -> None:
     lean.require_pin(spec)
     if command == "random":
         evidence.random_run(spec.namespace)
-    if command in ("first", "second"):
-        {"first": first_run, "second": second_run}[command]()
+    if command in ("first", "second", "wide"):
+        {"first": first_run, "second": second_run, "wide": wide_run}[command]()
     if command == "missing":
         missing()
     if command == "tables":

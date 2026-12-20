@@ -43,10 +43,11 @@ def share(changes: list[dict]) -> float:
 def scores(votes: dict, runs: dict[str, dict], limits: tuple[float, float]) -> dict:
     table = evidence.summary(votes)
     found: dict = {"evidence": table, "H14": table["random"]["share"] <= evidence.AT_MOST}
-    if "main" in runs:
-        tags, theorems = (counted(runs["main"], kind) for kind in ("tag", "theorem"))
-        valid = not runs["main"]["void"]
-        found |= {"C": share(tags), "D": share(theorems), "C held": valid and share(tags) >= limits[0], "D held": valid and share(theorems) >= limits[1]}
+    for run, (a, b) in (("main", "CD"), ("wide", "EF")):
+        if run in runs:
+            tags, theorems = (counted(runs[run], kind) for kind in ("tag", "theorem"))
+            valid = not runs[run]["void"]
+            found |= {a: share(tags), b: share(theorems), f"{a} held": valid and share(tags) >= limits[0], f"{b} held": valid and share(theorems) >= limits[1]}
     return found
 
 
@@ -78,7 +79,22 @@ def run_table(result: dict, title: str) -> list[str]:
     if back:
         rules = Counter((c["kind"], rule_of(c)) for c in back)
         lines += ["Taken back, by the first rule that did it:", "", "| change | rule | number |", "|---|---|---:|", *(f"| {kind} | {rule} | {n} |" for (kind, rule), n in sorted(rules.items())), ""]
+    if files := Counter(f["rule"] for round_ in result["rounds"] for f in round_.get("files", [])):
+        lines += ["Files with errors, over all builds, by the rule that treated them:", "", "| rule | files |", "|---|---:|", *(f"| {rule} | {n} |" for rule, n in sorted(files.items())), ""]
     return lines
+
+
+def wide_extra(wide: dict, main: dict) -> list[str]:
+    """What H16 reports without a threshold."""
+    gone = {(c["source"], c["target"]) for c in counted(main, "tag") if not survived(c)}
+    again = [c for c in counted(wide, "tag") if (c["source"], c["target"]) in gone]
+    before = {(c["kind"], c["source"], c["target"]): c for c in main["changes"]}
+    lost = [c for c in wide["changes"][: wide["start"]] if len(c["causes"]) > len(before[c["kind"], c["source"], c["target"]]["causes"])]
+    return [
+        "| reported without a threshold | |", "|---|---:|",
+        f"| tags taken back by H15 and tried again | {len(again)} |", f"| of those, still there now | {sum(map(survived, again))} |",
+        f"| changes of the first run of H15 taken back because of the new ones | {len(lost)} |", "",
+    ]
 
 
 def tests(votes: dict, runs: dict[str, dict], limits: tuple[float, float], meta: dict) -> str:
@@ -86,12 +102,13 @@ def tests(votes: dict, runs: dict[str, dict], limits: tuple[float, float], meta:
     table = found["evidence"]
     lines = head("Sprint 15 results", "tables", meta) + ["Predictions and rules are the H14 and H15 amendments in `docs/PREREGISTRATION.md`.", "", "| test | prediction | found | |", "|---|---|---:|---|"]
     lines.append(f"| H14: random links that are supported | at most {evidence.AT_MOST:.2f} | {table['random']['share']:.4f} | {said(found['H14'])} |")
-    if "main" in runs:
-        void = "void" if runs["main"]["void"] else ""
-        lines += [
-            f"| H15 C: tags that survive | at least {limits[0]:.2f} | {found['C']:.4f} | {void or said(found['C held'])} |",
-            f"| H15 D: replaced theorems that survive | at least {limits[1]:.2f} | {found['D']:.4f} | {void or said(found['D held'])} |",
-        ]
+    for run, (a, b), name in (("main", "CD", "H15"), ("wide", "EF", "H16")):
+        if run in runs:
+            void = "void" if runs[run]["void"] else ""
+            lines += [
+                f"| {name} {a}: tags that survive | at least {limits[0]:.2f} | {found[a]:.4f} | {void or said(found[f'{a} held'])} |",
+                f"| {name} {b}: replaced theorems that survive | at least {limits[1]:.2f} | {found[b]:.4f} | {void or said(found[f'{b} held'])} |",
+            ]
     lines += [
         "", "## H14: theorems as evidence", "",
         f"A link is supported if at least {evidence.ENOUGH} pairs of theorems count for it, and more than count against it.", "",
@@ -101,6 +118,9 @@ def tests(votes: dict, runs: dict[str, dict], limits: tuple[float, float], meta:
     ]
     if "main" in runs:
         lines += run_table(runs["main"], "H15: clean links inside Mathlib's files")
+    if "wide" in runs:
+        lines += run_table(runs["wide"], "H16: the rest of the clean links, in the whole of Mathlib")
+        lines += wide_extra(runs["wide"], runs["main"]) if "main" in runs else []
     if "second" in runs:
         lines += run_table(runs["second"], "Second run: doubtful links, without a threshold")
         good = {tuple(p) for p in votes["doubtful"]["links"] if evidence.supported(*votes["doubtful"]["votes"].get(tuple(p), (0, 0)))}
@@ -112,7 +132,10 @@ def tests(votes: dict, runs: dict[str, dict], limits: tuple[float, float], meta:
 
 def place_of(runs: dict[str, dict]) -> dict[tuple[str, str], str]:
     """What became of each tag."""
-    return {(c["source"], c["target"]): "works" if survived(c) else "taken back" for name in ("second", "main") if name in runs for c in counted(runs[name], "tag")}
+    found = {(c["source"], c["target"]): "works" if survived(c) else "taken back" for name in ("second", "main") if name in runs for c in counted(runs[name], "tag")}
+    if "wide" in runs:
+        found |= {(c["source"], c["target"]): "works" if survived(c) else "taken back" for c in runs["wide"]["changes"] if c["kind"] == "tag"}
+    return found
 
 
 def pairs(votes: dict, runs: dict[str, dict], meta: dict) -> str:

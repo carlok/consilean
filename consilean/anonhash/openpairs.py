@@ -28,6 +28,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 from consilean.anonhash.sift import READ
@@ -247,7 +248,24 @@ def fetch(cache: Path, generated: Path) -> dict:
     }
 
 
-def render(rows: list[dict], record: dict, meta: dict) -> str:
+def tried(tests: dict) -> dict[tuple[str, str], dict]:
+    """What Sprint 15 found out about each pair: theorems for and against it, and whether its tag works in Mathlib's source."""
+    found = {(a, b): {"for": good, "against": bad, "place": ""} for group in ("clean", "doubtful") for a, b, good, bad in tests["votes"][group]}
+    for name in ("second", "main", "wide"):
+        run = tests["runs"].get(name, {"changes": [], "start": 0})
+        for change in run["changes"][0 if name == "wide" else run["start"] :]:
+            if change["kind"] == "tag":
+                found[change["source"], change["target"]]["place"] = "no" if change["state"] == "out" else "yes"
+    return found
+
+
+def starts(tests: dict) -> list[tuple[str, int]]:
+    """Files where theorems written by hand could be replaced, with their number, most first."""
+    count = Counter(c["module"] for c in tests["runs"].get("main", {"changes": []})["changes"] if c["state"] == "replace")
+    return sorted(count.items(), key=lambda row: (-row[1], row[0]))
+
+
+def render(rows: list[dict], record: dict, meta: dict, tests: dict | None = None) -> str:
     done = {tuple(pair) for pair in record["tagged_on_master"]}
     gone = set(record["removed_on_master"])
     pulls: dict[tuple[str, ...], list[str]] = {}
@@ -271,6 +289,17 @@ def render(rows: list[dict], record: dict, meta: dict) -> str:
         f"| all | {sum(map(len, free.values()))} | {sum(map(len, busy.values()))} |", "",
         "`reorder` is what the attribute needs when the two sides take their arguments in a different order.", "",
     ]
+    known = tried(tests) if tests else {}
+    if tests:
+        lines += [
+            "*Theorems* counts pairs of theorems about the definitions, where `to_dual` makes the second from the first, and after the dash those where it fails. A failure can come from another link that is still missing. "
+            "*In place* says whether all of Mathlib still builds with the tag in its own file. It was not tried for files on which many others depend. [How this was tested](../sprint-15.md).", "",
+        ]
+        if best := starts(tests)[:15]:
+            lines += [
+                "## Where to start", "", "In these files a second theorem could be deleted and made by `to_dual` instead, and all of Mathlib still built.", "",
+                "| file | theorems replaced |", "|---|---:|", *(f"| [`{module}`]({WEB}/blob/{record['master']}/{path_of(module)}) | {count} |" for module, count in best), "",
+            ]
     if done or gone:
         lines += [f"Left out because master has changed: {len(rows) - len(left)} pairs.", ""]
     for title in SECTIONS:
@@ -282,10 +311,11 @@ def render(rows: list[dict], record: dict, meta: dict) -> str:
             here = [row for row in free[title] if row["module"] == module]
             orders = any(row["order"] for row in here)
             name = f"[`{module}`]({WEB}/blob/{record['master']}/{path_of(module)})" if module.startswith("Mathlib.") else f"`{module}`"
-            lines += [f"### {name}", "", "| definition | dual |" + " reorder |" * orders, "|---|---|" + "---|" * orders]
+            lines += [f"### {name}", "", "| definition | dual |" + " theorems | in place |" * bool(tests) + " reorder |" * orders, "|---|---|" + "---|---|" * bool(tests) + "---|" * orders]
             for row in here:
-                order = cycles(row["order"])
-                lines.append(f"| `{row['pair'][0]}` | `{row['pair'][1]}` |" + (f" {f'`{order}`' if order else ''} |" if orders else ""))
+                order, seen = cycles(row["order"]), known.get(tuple(row["pair"]), {"for": 0, "against": 0, "place": ""})
+                counts = f"{seen['for']} – {seen['against']}" if seen["for"] or seen["against"] else ""
+                lines.append(f"| `{row['pair'][0]}` | `{row['pair'][1]}` |" + (f" {counts} | {seen['place']} |" if tests else "") + (f" {f'`{order}`' if order else ''} |" if orders else ""))
             lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
@@ -304,7 +334,8 @@ def main() -> None:
     meta = {key: tests["config"][key] for key in ("mathlib", "older")} | {key: tests["links"][key] for key in ("hit", "answers")}
     rows = read_clean((generated / CLEAN).read_text(encoding="utf-8"))
     record = json.loads((generated / RECORD).read_text(encoding="utf-8"))
-    (generated / LIST).write_text(render(rows, record, meta), encoding="utf-8")
+    later = generated / "sprint15-tests.json"
+    (generated / LIST).write_text(render(rows, record, meta, json.loads(later.read_text(encoding="utf-8")) if later.is_file() else None), encoding="utf-8")
 
 
 if __name__ == "__main__":

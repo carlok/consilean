@@ -48,3 +48,18 @@ def test_new_statements_leave_out_what_exists() -> None:
     rows = [{"source": n, "verdict": v, "detail": d, "statement": f"S{n}", "module": "M"} for n, v, d in (("a", "new", ""), ("b", "itself", ""), ("c", "known", "x"))]
     text = render15.new_statements(rows, META)
     assert "Sa" in text and "Sb" not in text and "Sc" not in text and "| `c` | `x` |" in text and "| not found in Mathlib | 1 |" in text
+
+
+WIDE = result([*[c for c in MAIN["changes"] if c["state"] != "out" or c["kind"] != "tag"], change("tag", "C", "D", "in"), change("tag", "X", "Y", "out", "rule 3, M: no")], start=3)
+WIDE["changes"][0] = change("tag", "A", "B", "out", "rule 4, M: no")
+
+
+def test_the_wide_run() -> None:
+    found = render15.scores(VOTES, {"main": MAIN, "wide": WIDE}, (0.9, 0.5))
+    assert (found["E"], found["E held"]) == (0.5, False)
+    text = render15.tests(VOTES, {"main": MAIN, "wide": WIDE}, (0.9, 0.5), META)
+    assert "| H16 E: tags that survive | at least 0.90 | 0.5000 | missed |" in text
+    assert "| tags taken back by H15 and tried again | 1 |" in text and "| of those, still there now | 1 |" in text
+    assert "| changes of the first run of H15 taken back because of the new ones | 1 |" in text
+    assert render15.place_of({"main": MAIN, "wide": WIDE})[("A", "B")] == "taken back"
+    assert render15.place_of({"main": MAIN, "wide": WIDE})[("C", "D")] == "works"

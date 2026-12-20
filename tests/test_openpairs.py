@@ -100,3 +100,17 @@ def test_every_clean_pair_is_listed_once_or_counted_as_left_out() -> None:
     assert f"{len(rows)} pairs, by the module" in (generated / openpairs.CLEAN).read_text(encoding="utf-8")
     for r in rows:
         assert text.count(f"| `{r['pair'][0]}` | `{r['pair'][1]}` |") == (tuple(r["pair"]) not in out)
+
+
+def test_the_list_shows_what_was_tried() -> None:
+    rows = [{"pair": ["a", "b"], "order": "", "module": "Mathlib.Order.A"}, {"pair": ["c", "d"], "order": "2 1", "module": "Mathlib.Order.B"}]
+    record = {"read_on": "", "master": "m", "commits_since": 0, "tagged_on_master": [], "removed_on_master": [], "pulls_read": [], "pulls": {}}
+    meta = {"mathlib": "v", "older": "o", "hit": 1, "answers": 2}
+    change = {"kind": "tag", "source": "a", "target": "b", "state": "in", "module": "Mathlib.Order.A"}
+    theorem = {"kind": "theorem", "source": "x", "target": "y", "state": "replace", "module": "Mathlib.Order.A"}
+    tests = {"votes": {"clean": [["a", "b", 3, 1], ["c", "d", 0, 0]], "doubtful": []}, "runs": {"main": {"start": 0, "changes": [change, theorem]}}}
+    text = openpairs.render(rows, record, meta, tests)
+    assert "| `a` | `b` | 3 – 1 | yes |" in text and "| `c` | `d` |  |  | `1 2` |" in text
+    assert "Mathlib/Order/A.lean) | 1 |" in text
+    plain = openpairs.render(rows, record, meta)
+    assert "| `a` | `b` |\n" in plain and "Where to start" not in plain
