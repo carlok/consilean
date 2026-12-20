@@ -96,6 +96,8 @@ sh container/sprint13.sh library
 
 Sprint 14 gives the learned links to Mathlib's own `to_dual`. It accepts every clean link, and every random one that reaches it too, so acceptance proves almost nothing. With the clean links it writes about three in four of the theorem pairs that Mathlib has twice and links neither way. That test is void by its own rule, because four of the generated proofs use an axiom that their source does not. The result is [`docs/generated/sprint14-tests.md`](docs/generated/sprint14-tests.md), and [`docs/sprint-14.md`](docs/sprint-14.md) explains it.
 
+[`docs/generated/open-pairs.md`](docs/generated/open-pairs.md) is the list for people who add `to_dual` tags to Mathlib: the clean links of Sprint 13 that are still open, in an order theory and a category theory section. It marks the pairs that an open pull request already covers. `sh container/open-pairs.sh fetch` compares it with Mathlib again.
+
 ```bash
 sh container/sprint14.sh gates
 sh container/sprint14.sh search
