@@ -104,6 +104,14 @@ sh container/sprint14.sh search
 sh container/sprint14.sh score
 ```
 
+Sprint 15 puts the learned links into Mathlib's own files and builds the whole library. Mathlib builds with 329 of the 340 clean links tagged where the definitions live, and with 208 theorems written by hand deleted and made by `to_dual` instead. The first run, which left out files with more than 1,000 dependents, kept only 0.84 of its tags and missed its prediction of 0.90. The follow-up H16 added the left-out links, and then all 37 refused tags survived. Theorems that `to_dual` makes also separate learned links from random ones: almost no random link is supported by them. The results are [`docs/generated/sprint15-tests.md`](docs/generated/sprint15-tests.md), and [`docs/sprint-15.md`](docs/sprint-15.md) explains them. The open-pairs list now carries this evidence for each pair.
+
+```bash
+sh container/sprint15.sh first
+sh container/sprint15.sh wide
+sh container/sprint15.sh tables
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).

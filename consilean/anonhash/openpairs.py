@@ -261,7 +261,8 @@ def tried(tests: dict) -> dict[tuple[str, str], dict]:
 
 def starts(tests: dict) -> list[tuple[str, int]]:
     """Files where theorems written by hand could be replaced, with their number, most first."""
-    count = Counter(c["module"] for c in tests["runs"].get("main", {"changes": []})["changes"] if c["state"] == "replace")
+    runs = tests["runs"]
+    count = Counter(c["module"] for c in runs.get("wide", runs.get("main", {"changes": []}))["changes"] if c["state"] == "replace")
     return sorted(count.items(), key=lambda row: (-row[1], row[0]))
 
 
@@ -293,7 +294,7 @@ def render(rows: list[dict], record: dict, meta: dict, tests: dict | None = None
     if tests:
         lines += [
             "*Theorems* counts pairs of theorems about the definitions, where `to_dual` makes the second from the first, and after the dash those where it fails. A failure can come from another link that is still missing. "
-            "*In place* says whether all of Mathlib still builds with the tag in its own file. It was not tried for files on which many others depend. [How this was tested](../sprint-15.md).", "",
+            "*In place* says whether all of Mathlib still builds with the tag in its own file. It was tried, with all the others together, wherever the file of one definition imports the other's; an empty cell means it was not. [How this was tested](../sprint-15.md).", "",
         ]
         if best := starts(tests)[:15]:
             lines += [

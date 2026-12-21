@@ -17,6 +17,30 @@ The list is far from complete. In a test on Mathlib `v4.34.0` the program found 
 
 `reorder` is what the attribute needs when the two sides take their arguments in a different order.
 
+*Theorems* counts pairs of theorems about the definitions, where `to_dual` makes the second from the first, and after the dash those where it fails. A failure can come from another link that is still missing. *In place* says whether all of Mathlib still builds with the tag in its own file. It was tried, with all the others together, wherever the file of one definition imports the other's; an empty cell means it was not. [How this was tested](../sprint-15.md).
+
+## Where to start
+
+In these files a second theorem could be deleted and made by `to_dual` instead, and all of Mathlib still built.
+
+| file | theorems replaced |
+|---|---:|
+| [`Mathlib.Algebra.Order.Monoid.Unbundled.WithTop`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Algebra/Order/Monoid/Unbundled/WithTop.lean) | 27 |
+| [`Mathlib.CategoryTheory.Generator.Basic`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Generator/Basic.lean) | 25 |
+| [`Mathlib.Order.UpperLower.Prod`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/UpperLower/Prod.lean) | 21 |
+| [`Mathlib.Order.Interval.Set.ProjIcc`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Interval/Set/ProjIcc.lean) | 18 |
+| [`Mathlib.CategoryTheory.Functor.KanExtension.Pointwise`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Functor/KanExtension/Pointwise.lean) | 12 |
+| [`Mathlib.Topology.Order.LowerUpperTopology`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Topology/Order/LowerUpperTopology.lean) | 12 |
+| [`Mathlib.Topology.Order.UpperLowerSetTopology`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Topology/Order/UpperLowerSetTopology.lean) | 12 |
+| [`Mathlib.Order.Interval.Multiset`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Interval/Multiset.lean) | 7 |
+| [`Mathlib.CategoryTheory.Limits.Shapes.Reflexive`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Shapes/Reflexive.lean) | 6 |
+| [`Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Constructions/EventuallyConstant.lean) | 5 |
+| [`Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/ObjectProperty/FunctorCategory/PreservesLimits.lean) | 5 |
+| [`Mathlib.CategoryTheory.Functor.KanExtension.Basic`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Functor/KanExtension/Basic.lean) | 4 |
+| [`Mathlib.CategoryTheory.Functor.KanExtension.Preserves`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Functor/KanExtension/Preserves.lean) | 4 |
+| [`Mathlib.MeasureTheory.Order.Lattice`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/MeasureTheory/Order/Lattice.lean) | 4 |
+| [`Mathlib.Order.UpperLower.Hom`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/UpperLower/Hom.lean) | 4 |
+
 ## Order theory
 
 An open pull request tags these, or removes one of the two names:
@@ -46,819 +70,819 @@ An open pull request tags these, or removes one of the two names:
 
 ### [`Mathlib.Algebra.MonoidAlgebra.Degree`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Algebra/MonoidAlgebra/Degree.lean)
 
-| definition | dual |
-|---|---|
-| `AddMonoidAlgebra.infDegree` | `AddMonoidAlgebra.supDegree` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `AddMonoidAlgebra.infDegree` | `AddMonoidAlgebra.supDegree` | 1 – 1 | yes |
 
 ### [`Mathlib.Algebra.Order.UpperLower`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Algebra/Order/UpperLower.lean)
 
-| definition | dual |
-|---|---|
-| `LowerSet.addCommSemigroup` | `UpperSet.addCommSemigroup` |
-| `LowerSet.commSemigroup` | `UpperSet.commSemigroup` |
-| `LowerSet.instAdd` | `UpperSet.instAdd` |
-| `LowerSet.instAddAction` | `UpperSet.instAddAction` |
-| `LowerSet.instAddCommMonoid` | `UpperSet.instAddCommMonoid` |
-| `LowerSet.instCommMonoid` | `UpperSet.instCommMonoid` |
-| `LowerSet.instDiv` | `UpperSet.instDiv` |
-| `LowerSet.instMul` | `UpperSet.instMul` |
-| `LowerSet.instMulAction` | `UpperSet.instMulAction` |
-| `LowerSet.instOne` | `UpperSet.instOne` |
-| `LowerSet.instSMul` | `UpperSet.instSMul` |
-| `LowerSet.instSub` | `UpperSet.instSub` |
-| `LowerSet.instVAdd` | `UpperSet.instVAdd` |
-| `LowerSet.instZero` | `UpperSet.instZero` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `LowerSet.addCommSemigroup` | `UpperSet.addCommSemigroup` |  | yes |
+| `LowerSet.commSemigroup` | `UpperSet.commSemigroup` |  | yes |
+| `LowerSet.instAdd` | `UpperSet.instAdd` |  | yes |
+| `LowerSet.instAddAction` | `UpperSet.instAddAction` |  | yes |
+| `LowerSet.instAddCommMonoid` | `UpperSet.instAddCommMonoid` |  | yes |
+| `LowerSet.instCommMonoid` | `UpperSet.instCommMonoid` |  | yes |
+| `LowerSet.instDiv` | `UpperSet.instDiv` |  | yes |
+| `LowerSet.instMul` | `UpperSet.instMul` |  | yes |
+| `LowerSet.instMulAction` | `UpperSet.instMulAction` |  | yes |
+| `LowerSet.instOne` | `UpperSet.instOne` |  | yes |
+| `LowerSet.instSMul` | `UpperSet.instSMul` |  | yes |
+| `LowerSet.instSub` | `UpperSet.instSub` |  | yes |
+| `LowerSet.instVAdd` | `UpperSet.instVAdd` |  | yes |
+| `LowerSet.instZero` | `UpperSet.instZero` |  | yes |
 
 ### [`Mathlib.Data.Fintype.Order`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Data/Fintype/Order.lean)
 
-| definition | dual |
-|---|---|
-| `Fintype.toOrderBot` | `Fintype.toOrderTop` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Fintype.toOrderBot` | `Fintype.toOrderTop` |  | yes |
 
 ### [`Mathlib.LinearAlgebra.Matrix.Block`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/LinearAlgebra/Matrix/Block.lean)
 
-| definition | dual |
-|---|---|
-| `Matrix.IsLowerTriangular` | `Matrix.IsUpperTriangular` |
-| `Matrix.IsStrictlyLowerTriangular` | `Matrix.IsStrictlyUpperTriangular` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Matrix.IsLowerTriangular` | `Matrix.IsUpperTriangular` |  | yes |
+| `Matrix.IsStrictlyLowerTriangular` | `Matrix.IsStrictlyUpperTriangular` |  | yes |
 
 ### [`Mathlib.Logic.Equiv.Defs`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Logic/Equiv/Defs.lean)
 
-| definition | dual |
-|---|---|
-| `Equiv.max` | `Equiv.min` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Equiv.max` | `Equiv.min` |  | yes |
 
 ### [`Mathlib.MeasureTheory.Function.SimpleFunc`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/MeasureTheory/Function/SimpleFunc.lean)
 
-| definition | dual |
-|---|---|
-| `MeasureTheory.SimpleFunc.instInf` | `MeasureTheory.SimpleFunc.instSup` |
-| `MeasureTheory.SimpleFunc.instOrderBot` | `MeasureTheory.SimpleFunc.instOrderTop` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `MeasureTheory.SimpleFunc.instInf` | `MeasureTheory.SimpleFunc.instSup` |  | yes |
+| `MeasureTheory.SimpleFunc.instOrderBot` | `MeasureTheory.SimpleFunc.instOrderTop` |  | yes |
 
 ### [`Mathlib.MeasureTheory.Order.Lattice`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/MeasureTheory/Order/Lattice.lean)
 
-| definition | dual |
-|---|---|
-| `MeasurableInf` | `MeasurableSup` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `MeasurableInf` | `MeasurableSup` | 8 – 0 | yes |
 
 ### [`Mathlib.Order.Category.Semilat`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Category/Semilat.lean)
 
-| definition | dual |
-|---|---|
-| `SemilatInfCat` | `SemilatSupCat` |
-| `SemilatInfCat.instCoeSortType` | `SemilatSupCat.instCoeSortType` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `SemilatInfCat` | `SemilatSupCat` | 1 – 0 | yes |
+| `SemilatInfCat.instCoeSortType` | `SemilatSupCat.instCoeSortType` |  | yes |
 
 ### [`Mathlib.Order.CompleteLattice.Defs`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/CompleteLattice/Defs.lean)
 
-| definition | dual |
-|---|---|
-| `Equiv.infSet` | `Equiv.supSet` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Equiv.infSet` | `Equiv.supSet` |  | yes |
 
 ### [`Mathlib.Order.CompleteLatticeIntervals`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/CompleteLatticeIntervals.lean)
 
-| definition | dual |
-|---|---|
-| `subsetInfSet` | `subsetSupSet` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `subsetInfSet` | `subsetSupSet` |  | yes |
 
 ### [`Mathlib.Order.ConditionallyCompletePartialOrder.Basic`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/ConditionallyCompletePartialOrder/Basic.lean)
 
-| definition | dual |
-|---|---|
-| `OrderDual.instConditionallyCompletePartialOrderInfOfConditionallyCompletePartialOrderSup` | `OrderDual.instConditionallyCompletePartialOrderSupOfConditionallyCompletePartialOrderInf` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `OrderDual.instConditionallyCompletePartialOrderInfOfConditionallyCompletePartialOrderSup` | `OrderDual.instConditionallyCompletePartialOrderSupOfConditionallyCompletePartialOrderInf` |  | yes |
 
 ### [`Mathlib.Order.Filter.Germ.Basic`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Filter/Germ/Basic.lean)
 
-| definition | dual |
-|---|---|
-| `Filter.Germ.instBot` | `Filter.Germ.instTop` |
-| `Filter.Germ.instInf` | `Filter.Germ.instSup` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Filter.Germ.instBot` | `Filter.Germ.instTop` |  | yes |
+| `Filter.Germ.instInf` | `Filter.Germ.instSup` |  | yes |
 
 ### [`Mathlib.Order.Heyting.Basic`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Heyting/Basic.lean)
 
-| definition | dual |
-|---|---|
-| `Equiv.coheytingAlgebra` | `Equiv.heytingAlgebra` |
-| `Equiv.generalizedCoheytingAlgebra` | `Equiv.generalizedHeytingAlgebra` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Equiv.coheytingAlgebra` | `Equiv.heytingAlgebra` |  | yes |
+| `Equiv.generalizedCoheytingAlgebra` | `Equiv.generalizedHeytingAlgebra` |  | yes |
 
 ### [`Mathlib.Order.Heyting.Hom`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Heyting/Hom.lean)
 
-| definition | dual |
-|---|---|
-| `CoheytingHomClass` | `HeytingHomClass` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CoheytingHomClass` | `HeytingHomClass` | 5 – 1 | yes |
 
 ### [`Mathlib.Order.Hom.CompleteLattice`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Hom/CompleteLattice.lean)
 
-| definition | dual |
-|---|---|
-| `infsInfHom` | `supsSupHom` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `infsInfHom` | `supsSupHom` | 1 – 0 | yes |
 
 ### [`Mathlib.Order.Hom.Order`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Hom/Order.lean)
 
-| definition | dual |
-|---|---|
-| `OrderHom.instMax` | `OrderHom.instMin` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `OrderHom.instMax` | `OrderHom.instMin` |  | yes |
 
 ### [`Mathlib.Order.Interval.Multiset`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Interval/Multiset.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `Multiset.Ici` | `Multiset.Iic` |  |
-| `Multiset.Ico` | `Multiset.Ioc` | `4 5` |
-| `Multiset.Iio` | `Multiset.Ioi` |  |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `Multiset.Ici` | `Multiset.Iic` | 1 – 0 | yes |  |
+| `Multiset.Ico` | `Multiset.Ioc` | 7 – 2 | yes | `4 5` |
+| `Multiset.Iio` | `Multiset.Ioi` | 1 – 0 | yes |  |
 
 ### [`Mathlib.Order.Interval.Set.ProjIcc`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Interval/Set/ProjIcc.lean)
 
-| definition | dual |
-|---|---|
-| `Set.IciExtend` | `Set.IicExtend` |
-| `Set.projIci` | `Set.projIic` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Set.IciExtend` | `Set.IicExtend` | 7 – 1 | yes |
+| `Set.projIci` | `Set.projIic` | 11 – 0 | yes |
 
 ### [`Mathlib.Order.Lattice`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Lattice.lean)
 
-| definition | dual |
-|---|---|
-| `Equiv.semilatticeInf` | `Equiv.semilatticeSup` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Equiv.semilatticeInf` | `Equiv.semilatticeSup` |  | yes |
 
 ### [`Mathlib.Order.LiminfLimsup`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/LiminfLimsup.lean)
 
-| definition | dual |
-|---|---|
-| `Filter.liminf_reparam` | `Filter.limsup_reparam` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Filter.liminf_reparam` | `Filter.limsup_reparam` |  | yes |
 
 ### [`Mathlib.Order.OrderDual`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/OrderDual.lean)
 
-| definition | dual |
-|---|---|
-| `Equiv.bot` | `Equiv.top` |
-| `Equiv.compl` | `Equiv.hnot` |
-| `Equiv.himp` | `Equiv.sdiff` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Equiv.bot` | `Equiv.top` |  | yes |
+| `Equiv.compl` | `Equiv.hnot` |  | yes |
+| `Equiv.himp` | `Equiv.sdiff` |  | yes |
 
 ### [`Mathlib.Order.Preorder.Chain`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Preorder/Chain.lean)
 
-| definition | dual |
-|---|---|
-| `Flag.instOrderBotSubtypeMem` | `Flag.instOrderTopSubtypeMem` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Flag.instOrderBotSubtypeMem` | `Flag.instOrderTopSubtypeMem` |  | yes |
 
 ### [`Mathlib.Order.Sublattice`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Sublattice.lean)
 
-| definition | dual |
-|---|---|
-| `Sublattice.instInfCoe` | `Sublattice.instSupCoe` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Sublattice.instInfCoe` | `Sublattice.instSupCoe` | 1 – 1 | yes |
 
 ### [`Mathlib.Order.Sym2`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/Sym2.lean)
 
-| definition | dual |
-|---|---|
-| `Sym2.inf` | `Sym2.sup` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Sym2.inf` | `Sym2.sup` | 1 – 0 | yes |
 
 ### [`Mathlib.Order.UpperLower.Hom`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/UpperLower/Hom.lean)
 
-| definition | dual |
-|---|---|
-| `LowerSet.iicInfHom` | `UpperSet.iciSupHom` |
-| `LowerSet.iicsInfHom` | `UpperSet.icisSupHom` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `LowerSet.iicInfHom` | `UpperSet.iciSupHom` | 2 – 0 | yes |
+| `LowerSet.iicsInfHom` | `UpperSet.icisSupHom` | 2 – 0 | yes |
 
 ### [`Mathlib.Order.UpperLower.Prod`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/UpperLower/Prod.lean)
 
-| definition | dual |
-|---|---|
-| `LowerSet.instSProd` | `UpperSet.instSProd` |
-| `LowerSet.prod` | `UpperSet.prod` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `LowerSet.instSProd` | `UpperSet.instSProd` |  | yes |
+| `LowerSet.prod` | `UpperSet.prod` |  | yes |
 
 ### [`Mathlib.Order.UpperLower.Relative`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Order/UpperLower/Relative.lean)
 
-| definition | dual |
-|---|---|
-| `instSetLikeRelLowerSet` | `instSetLikeRelUpperSet` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `instSetLikeRelLowerSet` | `instSetLikeRelUpperSet` |  | yes |
 
 ### [`Mathlib.Topology.ContinuousMap.CompactlySupported`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Topology/ContinuousMap/CompactlySupported.lean)
 
-| definition | dual |
-|---|---|
-| `CompactlySupportedContinuousMap.instInf` | `CompactlySupportedContinuousMap.instSup` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CompactlySupportedContinuousMap.instInf` | `CompactlySupportedContinuousMap.instSup` |  | yes |
 
 ### [`Mathlib.Topology.ContinuousMap.Interval`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Topology/ContinuousMap/Interval.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `ContinuousMap.IccInclusionLeft` | `ContinuousMap.IccInclusionRight` | `4 6` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `ContinuousMap.IccInclusionLeft` | `ContinuousMap.IccInclusionRight` |  | yes | `4 6` |
 
 ### [`Mathlib.Topology.ContinuousMap.Ordered`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Topology/ContinuousMap/Ordered.lean)
 
-| definition | dual |
-|---|---|
-| `ContinuousMap.inf` | `ContinuousMap.sup` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `ContinuousMap.inf` | `ContinuousMap.sup` |  | yes |
 
 ### [`Mathlib.Topology.LocallyFinsupp`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Topology/LocallyFinsupp.lean)
 
-| definition | dual |
-|---|---|
-| `Function.locallyFinsuppWithin.instMaxOfSemilatticeSup` | `Function.locallyFinsuppWithin.instMinOfSemilatticeInf` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Function.locallyFinsuppWithin.instMaxOfSemilatticeSup` | `Function.locallyFinsuppWithin.instMinOfSemilatticeInf` |  | yes |
 
 ### [`Mathlib.Topology.Order.UpperLowerSetTopology`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Topology/Order/UpperLowerSetTopology.lean)
 
-| definition | dual |
-|---|---|
-| `Topology.IsLowerSet` | `Topology.IsUpperSet` |
-| `Topology.lowerSet` | `Topology.upperSet` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Topology.IsLowerSet` | `Topology.IsUpperSet` | 17 – 3 | yes |
+| `Topology.lowerSet` | `Topology.upperSet` | 4 – 0 | yes |
 
 ## Category theory
 
 ### [`Mathlib.Algebra.Homology.Embedding.StupidTrunc`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Algebra/Homology/Embedding/StupidTrunc.lean)
 
-| definition | dual |
-|---|---|
-| `HomologicalComplex.ιStupidTruncf` | `HomologicalComplex.πStupidTruncf` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `HomologicalComplex.ιStupidTruncf` | `HomologicalComplex.πStupidTruncf` | 2 – 0 | yes |
 
 ### [`Mathlib.AlgebraicTopology.ModelCategory.Cylinder`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/AlgebraicTopology/ModelCategory/Cylinder.lean)
 
-| definition | dual |
-|---|---|
-| `HomotopicalAlgebra.Precylinder` | `HomotopicalAlgebra.PrepathObject` |
-| `HomotopicalAlgebra.Precylinder.i` | `HomotopicalAlgebra.PrepathObject.p` |
-| `HomotopicalAlgebra.Precylinder.map` | `HomotopicalAlgebra.PrepathObject.map` |
-| `HomotopicalAlgebra.Precylinder.symm` | `HomotopicalAlgebra.PrepathObject.symm` |
-| `HomotopicalAlgebra.Precylinder.trans` | `HomotopicalAlgebra.PrepathObject.trans` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `HomotopicalAlgebra.Precylinder` | `HomotopicalAlgebra.PrepathObject` | 38 – 0 | yes |
+| `HomotopicalAlgebra.Precylinder.i` | `HomotopicalAlgebra.PrepathObject.p` | 2 – 0 | yes |
+| `HomotopicalAlgebra.Precylinder.map` | `HomotopicalAlgebra.PrepathObject.map` | 4 – 0 | yes |
+| `HomotopicalAlgebra.Precylinder.symm` | `HomotopicalAlgebra.PrepathObject.symm` | 5 – 0 | yes |
+| `HomotopicalAlgebra.Precylinder.trans` | `HomotopicalAlgebra.PrepathObject.trans` | 5 – 0 | yes |
 
 ### [`Mathlib.AlgebraicTopology.ModelCategory.LeftHomotopy`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/AlgebraicTopology/ModelCategory/LeftHomotopy.lean)
 
-| definition | dual |
-|---|---|
-| `HomotopicalAlgebra.Precylinder.LeftHomotopy` | `HomotopicalAlgebra.PrepathObject.RightHomotopy` |
-| `HomotopicalAlgebra.Precylinder.LeftHomotopy.postcomp` | `HomotopicalAlgebra.PrepathObject.RightHomotopy.precomp` |
-| `HomotopicalAlgebra.Precylinder.LeftHomotopy.refl` | `HomotopicalAlgebra.PrepathObject.RightHomotopy.refl` |
-| `HomotopicalAlgebra.Precylinder.LeftHomotopy.symm` | `HomotopicalAlgebra.PrepathObject.RightHomotopy.symm` |
-| `HomotopicalAlgebra.Precylinder.LeftHomotopy.trans` | `HomotopicalAlgebra.PrepathObject.RightHomotopy.trans` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `HomotopicalAlgebra.Precylinder.LeftHomotopy` | `HomotopicalAlgebra.PrepathObject.RightHomotopy` | 10 – 0 | yes |
+| `HomotopicalAlgebra.Precylinder.LeftHomotopy.postcomp` | `HomotopicalAlgebra.PrepathObject.RightHomotopy.precomp` | 1 – 0 | yes |
+| `HomotopicalAlgebra.Precylinder.LeftHomotopy.refl` | `HomotopicalAlgebra.PrepathObject.RightHomotopy.refl` | 1 – 0 | yes |
+| `HomotopicalAlgebra.Precylinder.LeftHomotopy.symm` | `HomotopicalAlgebra.PrepathObject.RightHomotopy.symm` | 1 – 0 | yes |
+| `HomotopicalAlgebra.Precylinder.LeftHomotopy.trans` | `HomotopicalAlgebra.PrepathObject.RightHomotopy.trans` | 1 – 0 | yes |
 
 ### [`Mathlib.AlgebraicTopology.ModelCategory.PathObject`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/AlgebraicTopology/ModelCategory/PathObject.lean)
 
-| definition | dual |
-|---|---|
-| `HomotopicalAlgebra.Precylinder.op` | `HomotopicalAlgebra.PrepathObject.op` |
-| `HomotopicalAlgebra.Precylinder.unop` | `HomotopicalAlgebra.PrepathObject.unop` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `HomotopicalAlgebra.Precylinder.op` | `HomotopicalAlgebra.PrepathObject.op` | 5 – 0 | yes |
+| `HomotopicalAlgebra.Precylinder.unop` | `HomotopicalAlgebra.PrepathObject.unop` | 5 – 0 | yes |
 
 ### [`Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/AlgebraicTopology/ModelCategory/RightHomotopy.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `HomotopicalAlgebra.Precylinder.LeftHomotopy.op` | `HomotopicalAlgebra.PrepathObject.RightHomotopy.op` | `3 4` |
-| `HomotopicalAlgebra.Precylinder.LeftHomotopy.unop` | `HomotopicalAlgebra.PrepathObject.RightHomotopy.unop` | `3 4` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `HomotopicalAlgebra.Precylinder.LeftHomotopy.op` | `HomotopicalAlgebra.PrepathObject.RightHomotopy.op` | 1 – 0 | yes | `3 4` |
+| `HomotopicalAlgebra.Precylinder.LeftHomotopy.unop` | `HomotopicalAlgebra.PrepathObject.RightHomotopy.unop` | 1 – 0 | yes | `3 4` |
 
 ### [`Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Abelian/GrothendieckAxioms/Basic.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.AB5` | `CategoryTheory.AB5Star` |
-| `CategoryTheory.AB5OfSize` | `CategoryTheory.AB5StarOfSize` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.AB5` | `CategoryTheory.AB5Star` |  | yes |
+| `CategoryTheory.AB5OfSize` | `CategoryTheory.AB5StarOfSize` | 2 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Adjunction.FullyFaithful`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Adjunction/FullyFaithful.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.Adjunction.counitSplitMonoOfRFull` | `CategoryTheory.Adjunction.unitSplitEpiOfLFull` | `1 3, 2 4, 5 6` |
-| `CategoryTheory.Adjunction.whiskerLeftLCounitIsoOfIsIsoUnit` | `CategoryTheory.Adjunction.whiskerLeftRUnitIsoOfIsIsoCounit` | `1 3, 2 4, 5 6` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.Adjunction.counitSplitMonoOfRFull` | `CategoryTheory.Adjunction.unitSplitEpiOfLFull` |  | yes | `1 3, 2 4, 5 6` |
+| `CategoryTheory.Adjunction.whiskerLeftLCounitIsoOfIsIsoUnit` | `CategoryTheory.Adjunction.whiskerLeftRUnitIsoOfIsIsoCounit` | 1 – 1 | yes | `1 3, 2 4, 5 6` |
 
 ### [`Mathlib.CategoryTheory.Adjunction.Lifting.Left`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Adjunction/Lifting/Left.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.LiftLeftAdjoint.otherMap` | `CategoryTheory.LiftRightAdjoint.otherMap` | `1 3, 4 6, 7 8` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.LiftLeftAdjoint.otherMap` | `CategoryTheory.LiftRightAdjoint.otherMap` | 1 – 0 |  | `1 3, 4 6, 7 8` |
 
 ### [`Mathlib.CategoryTheory.Adjunction.Limits`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Adjunction/Limits.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Functor.createsColimitsOfIsEquivalence` | `CategoryTheory.Functor.createsLimitsOfIsEquivalence` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Functor.createsColimitsOfIsEquivalence` | `CategoryTheory.Functor.createsLimitsOfIsEquivalence` |  | yes |
 
 ### [`Mathlib.CategoryTheory.Comma.Over.Pullback`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Comma/Over/Pullback.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Over.forgetMapTerminal` | `CategoryTheory.Under.forgetMapInitial` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Over.forgetMapTerminal` | `CategoryTheory.Under.forgetMapInitial` | 2 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Endofunctor.Algebra`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Endofunctor/Algebra.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.Endofunctor.Algebra` | `CategoryTheory.Endofunctor.Coalgebra` |  |
-| `CategoryTheory.Endofunctor.Algebra.Hom` | `CategoryTheory.Endofunctor.Coalgebra.Hom` | `4 5` |
-| `CategoryTheory.Endofunctor.Algebra.Hom.comp` | `CategoryTheory.Endofunctor.Coalgebra.Hom.comp` | `4 6, 7 8` |
-| `CategoryTheory.Endofunctor.Algebra.Hom.id` | `CategoryTheory.Endofunctor.Coalgebra.Hom.id` |  |
-| `CategoryTheory.Endofunctor.Algebra.Hom.instInhabited` | `CategoryTheory.Endofunctor.Coalgebra.Hom.instInhabited` |  |
-| `CategoryTheory.Endofunctor.instInhabitedAlgebraId` | `CategoryTheory.Endofunctor.instInhabitedCoalgebraId` |  |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.Endofunctor.Algebra` | `CategoryTheory.Endofunctor.Coalgebra` |  |  |  |
+| `CategoryTheory.Endofunctor.Algebra.Hom` | `CategoryTheory.Endofunctor.Coalgebra.Hom` |  |  | `4 5` |
+| `CategoryTheory.Endofunctor.Algebra.Hom.comp` | `CategoryTheory.Endofunctor.Coalgebra.Hom.comp` |  |  | `4 6, 7 8` |
+| `CategoryTheory.Endofunctor.Algebra.Hom.id` | `CategoryTheory.Endofunctor.Coalgebra.Hom.id` |  |  |  |
+| `CategoryTheory.Endofunctor.Algebra.Hom.instInhabited` | `CategoryTheory.Endofunctor.Coalgebra.Hom.instInhabited` |  |  |  |
+| `CategoryTheory.Endofunctor.instInhabitedAlgebraId` | `CategoryTheory.Endofunctor.instInhabitedCoalgebraId` |  |  |  |
 
 ### [`Mathlib.CategoryTheory.Functor.Flat`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Functor/Flat.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.RepresentablyCoflat` | `CategoryTheory.RepresentablyFlat` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.RepresentablyCoflat` | `CategoryTheory.RepresentablyFlat` | 7 – 5 | yes |
 
 ### [`Mathlib.CategoryTheory.Functor.KanExtension.Basic`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Functor/KanExtension/Basic.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Functor.HasLeftKanExtension` | `CategoryTheory.Functor.HasRightKanExtension` |
-| `CategoryTheory.Functor.IsLeftKanExtension` | `CategoryTheory.Functor.IsRightKanExtension` |
-| `CategoryTheory.Functor.LeftExtension` | `CategoryTheory.Functor.RightExtension` |
-| `CategoryTheory.Functor.LeftExtension.isUniversalPostcomp₁Equiv` | `CategoryTheory.Functor.RightExtension.isUniversalPostcomp₁Equiv` |
-| `CategoryTheory.Functor.LeftExtension.isUniversalPrecompEquiv` | `CategoryTheory.Functor.RightExtension.isUniversalPrecompEquiv` |
-| `CategoryTheory.Functor.LeftExtension.mk` | `CategoryTheory.Functor.RightExtension.mk` |
-| `CategoryTheory.Functor.LeftExtension.postcompose₂` | `CategoryTheory.Functor.RightExtension.postcompose₂` |
-| `CategoryTheory.Functor.LeftExtension.postcomp₁` | `CategoryTheory.Functor.RightExtension.postcomp₁` |
-| `CategoryTheory.Functor.LeftExtension.precomp` | `CategoryTheory.Functor.RightExtension.precomp` |
-| `CategoryTheory.Functor.coconeOfIsLeftKanExtension` | `CategoryTheory.Functor.coneOfIsRightKanExtension` |
-| `CategoryTheory.Functor.colimitIsoOfIsLeftKanExtension` | `CategoryTheory.Functor.limitIsoOfIsRightKanExtension` |
-| `CategoryTheory.Functor.descOfIsLeftKanExtension` | `CategoryTheory.Functor.liftOfIsRightKanExtension` |
-| `CategoryTheory.Functor.homEquivOfIsLeftKanExtension` | `CategoryTheory.Functor.homEquivOfIsRightKanExtension` |
-| `CategoryTheory.Functor.isColimitCoconeOfIsLeftKanExtension` | `CategoryTheory.Functor.isLimitConeOfIsRightKanExtension` |
-| `CategoryTheory.Functor.isUniversalOfIsLeftKanExtension` | `CategoryTheory.Functor.isUniversalOfIsRightKanExtension` |
-| `CategoryTheory.Functor.leftExtensionEquivalenceOfIso₁` | `CategoryTheory.Functor.rightExtensionEquivalenceOfIso₁` |
-| `CategoryTheory.Functor.leftExtensionEquivalenceOfIso₂` | `CategoryTheory.Functor.rightExtensionEquivalenceOfIso₂` |
-| `CategoryTheory.Functor.leftKanExtension` | `CategoryTheory.Functor.rightKanExtension` |
-| `CategoryTheory.Functor.leftKanExtensionUnique` | `CategoryTheory.Functor.rightKanExtensionUnique` |
-| `CategoryTheory.Functor.leftKanExtensionUniqueOfIso` | `CategoryTheory.Functor.rightKanExtensionUniqueOfIso` |
-| `CategoryTheory.Functor.leftKanExtensionUnit` | `CategoryTheory.Functor.rightKanExtensionCounit` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Functor.HasLeftKanExtension` | `CategoryTheory.Functor.HasRightKanExtension` | 7 – 4 | yes |
+| `CategoryTheory.Functor.IsLeftKanExtension` | `CategoryTheory.Functor.IsRightKanExtension` | 19 – 7 | yes |
+| `CategoryTheory.Functor.LeftExtension` | `CategoryTheory.Functor.RightExtension` | 27 – 3 | yes |
+| `CategoryTheory.Functor.LeftExtension.isUniversalPostcomp₁Equiv` | `CategoryTheory.Functor.RightExtension.isUniversalPostcomp₁Equiv` |  | yes |
+| `CategoryTheory.Functor.LeftExtension.isUniversalPrecompEquiv` | `CategoryTheory.Functor.RightExtension.isUniversalPrecompEquiv` |  | yes |
+| `CategoryTheory.Functor.LeftExtension.mk` | `CategoryTheory.Functor.RightExtension.mk` | 5 – 0 | yes |
+| `CategoryTheory.Functor.LeftExtension.postcompose₂` | `CategoryTheory.Functor.RightExtension.postcompose₂` | 10 – 1 | yes |
+| `CategoryTheory.Functor.LeftExtension.postcomp₁` | `CategoryTheory.Functor.RightExtension.postcomp₁` | 4 – 1 | yes |
+| `CategoryTheory.Functor.LeftExtension.precomp` | `CategoryTheory.Functor.RightExtension.precomp` | 3 – 1 | yes |
+| `CategoryTheory.Functor.coconeOfIsLeftKanExtension` | `CategoryTheory.Functor.coneOfIsRightKanExtension` | 3 – 0 | yes |
+| `CategoryTheory.Functor.colimitIsoOfIsLeftKanExtension` | `CategoryTheory.Functor.limitIsoOfIsRightKanExtension` |  | yes |
+| `CategoryTheory.Functor.descOfIsLeftKanExtension` | `CategoryTheory.Functor.liftOfIsRightKanExtension` | 7 – 0 | yes |
+| `CategoryTheory.Functor.homEquivOfIsLeftKanExtension` | `CategoryTheory.Functor.homEquivOfIsRightKanExtension` | 2 – 0 | yes |
+| `CategoryTheory.Functor.isColimitCoconeOfIsLeftKanExtension` | `CategoryTheory.Functor.isLimitConeOfIsRightKanExtension` | 1 – 0 | yes |
+| `CategoryTheory.Functor.isUniversalOfIsLeftKanExtension` | `CategoryTheory.Functor.isUniversalOfIsRightKanExtension` |  | yes |
+| `CategoryTheory.Functor.leftExtensionEquivalenceOfIso₁` | `CategoryTheory.Functor.rightExtensionEquivalenceOfIso₁` |  | yes |
+| `CategoryTheory.Functor.leftExtensionEquivalenceOfIso₂` | `CategoryTheory.Functor.rightExtensionEquivalenceOfIso₂` |  | yes |
+| `CategoryTheory.Functor.leftKanExtension` | `CategoryTheory.Functor.rightKanExtension` | 4 – 0 | yes |
+| `CategoryTheory.Functor.leftKanExtensionUnique` | `CategoryTheory.Functor.rightKanExtensionUnique` | 2 – 0 | yes |
+| `CategoryTheory.Functor.leftKanExtensionUniqueOfIso` | `CategoryTheory.Functor.rightKanExtensionUniqueOfIso` | 2 – 0 | yes |
+| `CategoryTheory.Functor.leftKanExtensionUnit` | `CategoryTheory.Functor.rightKanExtensionCounit` | 4 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Functor.KanExtension.Pointwise`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Functor/KanExtension/Pointwise.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Functor.HasPointwiseLeftKanExtension` | `CategoryTheory.Functor.HasPointwiseRightKanExtension` |
-| `CategoryTheory.Functor.HasPointwiseLeftKanExtensionAt` | `CategoryTheory.Functor.HasPointwiseRightKanExtensionAt` |
-| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtension` |
-| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension.homFrom` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtension.homTo` |
-| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension.isUniversal` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtension.isUniversal` |
-| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtensionAt` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt` |
-| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtensionAt.isoColimit` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt.isoLimit` |
-| `CategoryTheory.Functor.LeftExtension.coconeAt` | `CategoryTheory.Functor.RightExtension.coneAt` |
-| `CategoryTheory.Functor.LeftExtension.isPointwiseLeftKanExtensionAt` | `CategoryTheory.Functor.RightExtension.isPointwiseRightKanExtensionAt` |
-| `CategoryTheory.Functor.LeftExtension.isPointwiseLeftKanExtensionAtEquivOfIso'` | `CategoryTheory.Functor.RightExtension.isPointwiseRightKanExtensionAtEquivOfIso'` |
-| `CategoryTheory.Functor.LeftExtension.isPointwiseLeftKanExtensionAtOfIso'` | `CategoryTheory.Functor.RightExtension.isPointwiseRightKanExtensionAtOfIso'` |
-| `CategoryTheory.Functor.costructuredArrowMapCocone` | `CategoryTheory.Functor.structuredArrowMapCone` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Functor.HasPointwiseLeftKanExtension` | `CategoryTheory.Functor.HasPointwiseRightKanExtension` | 3 – 3 | yes |
+| `CategoryTheory.Functor.HasPointwiseLeftKanExtensionAt` | `CategoryTheory.Functor.HasPointwiseRightKanExtensionAt` | 4 – 3 | yes |
+| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtension` | 5 – 0 | yes |
+| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension.homFrom` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtension.homTo` |  | yes |
+| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension.isUniversal` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtension.isUniversal` |  | yes |
+| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtensionAt` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt` | 5 – 0 | yes |
+| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtensionAt.isoColimit` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt.isoLimit` |  | yes |
+| `CategoryTheory.Functor.LeftExtension.coconeAt` | `CategoryTheory.Functor.RightExtension.coneAt` | 3 – 0 | yes |
+| `CategoryTheory.Functor.LeftExtension.isPointwiseLeftKanExtensionAt` | `CategoryTheory.Functor.RightExtension.isPointwiseRightKanExtensionAt` | 1 – 0 | yes |
+| `CategoryTheory.Functor.LeftExtension.isPointwiseLeftKanExtensionAtEquivOfIso'` | `CategoryTheory.Functor.RightExtension.isPointwiseRightKanExtensionAtEquivOfIso'` |  | yes |
+| `CategoryTheory.Functor.LeftExtension.isPointwiseLeftKanExtensionAtOfIso'` | `CategoryTheory.Functor.RightExtension.isPointwiseRightKanExtensionAtOfIso'` |  | yes |
+| `CategoryTheory.Functor.costructuredArrowMapCocone` | `CategoryTheory.Functor.structuredArrowMapCone` | 1 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Functor.KanExtension.Preserves`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Functor/KanExtension/Preserves.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension.postcompose` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtension.postcompose` |
-| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtensionAt.postcompose` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt.postcompose` |
-| `CategoryTheory.Functor.LeftExtension.coconeAtWhiskerRightIso` | `CategoryTheory.Functor.RightExtension.coneAtWhiskerRightIso` |
-| `CategoryTheory.Functor.PreservesLeftKanExtension` | `CategoryTheory.Functor.PreservesRightKanExtension` |
-| `CategoryTheory.Functor.PreservesLeftKanExtensions` | `CategoryTheory.Functor.PreservesRightKanExtensions` |
-| `CategoryTheory.Functor.PreservesPointwiseLeftKanExtension` | `CategoryTheory.Functor.PreservesPointwiseRightKanExtension` |
-| `CategoryTheory.Functor.PreservesPointwiseLeftKanExtensionAt` | `CategoryTheory.Functor.PreservesPointwiseRightKanExtensionAt` |
-| `CategoryTheory.Functor.PreservesPointwiseLeftKanExtensions` | `CategoryTheory.Functor.PreservesPointwiseRightKanExtensions` |
-| `CategoryTheory.Functor.leftKanExtensionCompIsoOfPreserves` | `CategoryTheory.Functor.rightKanExtensionCompIsoOfPreserves` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension.postcompose` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtension.postcompose` |  | yes |
+| `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtensionAt.postcompose` | `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt.postcompose` |  | yes |
+| `CategoryTheory.Functor.LeftExtension.coconeAtWhiskerRightIso` | `CategoryTheory.Functor.RightExtension.coneAtWhiskerRightIso` | 2 – 0 | yes |
+| `CategoryTheory.Functor.PreservesLeftKanExtension` | `CategoryTheory.Functor.PreservesRightKanExtension` | 5 – 4 | yes |
+| `CategoryTheory.Functor.PreservesLeftKanExtensions` | `CategoryTheory.Functor.PreservesRightKanExtensions` |  | yes |
+| `CategoryTheory.Functor.PreservesPointwiseLeftKanExtension` | `CategoryTheory.Functor.PreservesPointwiseRightKanExtension` | 0 – 2 | yes |
+| `CategoryTheory.Functor.PreservesPointwiseLeftKanExtensionAt` | `CategoryTheory.Functor.PreservesPointwiseRightKanExtensionAt` | 3 – 0 | yes |
+| `CategoryTheory.Functor.PreservesPointwiseLeftKanExtensions` | `CategoryTheory.Functor.PreservesPointwiseRightKanExtensions` |  | yes |
+| `CategoryTheory.Functor.leftKanExtensionCompIsoOfPreserves` | `CategoryTheory.Functor.rightKanExtensionCompIsoOfPreserves` | 1 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Functor/ReflectsIso/Jointly.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.JointlyReflectEpimorphisms` | `CategoryTheory.JointlyReflectMonomorphisms` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.JointlyReflectEpimorphisms` | `CategoryTheory.JointlyReflectMonomorphisms` | 2 – 2 | yes |
 
 ### [`Mathlib.CategoryTheory.Functor.ReflectsIso.Limits`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Functor/ReflectsIso/Limits.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.JointlyReflectIsomorphisms.jointlyReflectsColimit` | `CategoryTheory.JointlyReflectIsomorphisms.jointlyReflectsLimit` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.JointlyReflectIsomorphisms.jointlyReflectsColimit` | `CategoryTheory.JointlyReflectIsomorphisms.jointlyReflectsLimit` |  | yes |
 
 ### [`Mathlib.CategoryTheory.Generator.Basic`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Generator/Basic.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.HasCodetector` | `CategoryTheory.HasDetector` |
-| `CategoryTheory.HasCoseparator` | `CategoryTheory.HasSeparator` |
-| `CategoryTheory.IsCodetector` | `CategoryTheory.IsDetector` |
-| `CategoryTheory.IsCoseparator` | `CategoryTheory.IsSeparator` |
-| `CategoryTheory.ObjectProperty.IsCodetecting` | `CategoryTheory.ObjectProperty.IsDetecting` |
-| `CategoryTheory.ObjectProperty.IsCoseparating` | `CategoryTheory.ObjectProperty.IsSeparating` |
-| `CategoryTheory.codetector` | `CategoryTheory.detector` |
-| `CategoryTheory.coseparator` | `CategoryTheory.separator` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.HasCodetector` | `CategoryTheory.HasDetector` | 8 – 0 | yes |
+| `CategoryTheory.HasCoseparator` | `CategoryTheory.HasSeparator` | 10 – 1 | yes |
+| `CategoryTheory.IsCodetector` | `CategoryTheory.IsDetector` | 7 – 1 | yes |
+| `CategoryTheory.IsCoseparator` | `CategoryTheory.IsSeparator` | 11 – 8 | yes |
+| `CategoryTheory.ObjectProperty.IsCodetecting` | `CategoryTheory.ObjectProperty.IsDetecting` | 2 – 3 | yes |
+| `CategoryTheory.ObjectProperty.IsCoseparating` | `CategoryTheory.ObjectProperty.IsSeparating` | 4 – 11 | yes |
+| `CategoryTheory.codetector` | `CategoryTheory.detector` | 2 – 0 | yes |
+| `CategoryTheory.coseparator` | `CategoryTheory.separator` | 2 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.ColimitLimit`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/ColimitLimit.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.Limits.lim.cone` | `CategoryTheory.Limits.pointwiseCocone` | `1 3 4 6 2 5` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.Limits.lim.cone` | `CategoryTheory.Limits.pointwiseCocone` | 2 – 4 | yes | `1 3 4 6 2 5` |
 
 ### [`Mathlib.CategoryTheory.Limits.ConeCategory`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/ConeCategory.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Limits.Cocone.fromCostructuredArrow` | `CategoryTheory.Limits.Cone.fromStructuredArrow` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Limits.Cocone.fromCostructuredArrow` | `CategoryTheory.Limits.Cone.fromStructuredArrow` | 2 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Connected`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Connected.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Limits.constCocone` | `CategoryTheory.Limits.constCone` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Limits.constCocone` | `CategoryTheory.Limits.constCone` | 2 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Constructions/EventuallyConstant.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Functor.IsEventuallyConstantFrom` | `CategoryTheory.Functor.IsEventuallyConstantTo` |
-| `CategoryTheory.Functor.IsEventuallyConstantFrom.cocone` | `CategoryTheory.Functor.IsEventuallyConstantTo.cone` |
-| `CategoryTheory.Functor.IsEventuallyConstantFrom.coconeιApp` | `CategoryTheory.Functor.IsEventuallyConstantTo.coneπApp` |
-| `CategoryTheory.Functor.IsEventuallyConstantFrom.isColimitCocone` | `CategoryTheory.Functor.IsEventuallyConstantTo.isLimitCone` |
-| `CategoryTheory.Functor.IsEventuallyConstantFrom.isColimitOfIsIso` | `CategoryTheory.Functor.IsEventuallyConstantTo.isLimitOfIsIso` |
-| `CategoryTheory.IsCofiltered.IsEventuallyConstant` | `CategoryTheory.IsFiltered.IsEventuallyConstant` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Functor.IsEventuallyConstantFrom` | `CategoryTheory.Functor.IsEventuallyConstantTo` | 8 – 1 | yes |
+| `CategoryTheory.Functor.IsEventuallyConstantFrom.cocone` | `CategoryTheory.Functor.IsEventuallyConstantTo.cone` | 2 – 0 | yes |
+| `CategoryTheory.Functor.IsEventuallyConstantFrom.coconeιApp` | `CategoryTheory.Functor.IsEventuallyConstantTo.coneπApp` | 1 – 1 | yes |
+| `CategoryTheory.Functor.IsEventuallyConstantFrom.isColimitCocone` | `CategoryTheory.Functor.IsEventuallyConstantTo.isLimitCone` |  | yes |
+| `CategoryTheory.Functor.IsEventuallyConstantFrom.isColimitOfIsIso` | `CategoryTheory.Functor.IsEventuallyConstantTo.isLimitOfIsIso` |  | yes |
+| `CategoryTheory.IsCofiltered.IsEventuallyConstant` | `CategoryTheory.IsFiltered.IsEventuallyConstant` | 2 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Constructions.ZeroObjects`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Constructions/ZeroObjects.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Limits.binaryCofanZeroLeft` | `CategoryTheory.Limits.binaryFanZeroLeft` |
-| `CategoryTheory.Limits.binaryCofanZeroRight` | `CategoryTheory.Limits.binaryFanZeroRight` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Limits.binaryCofanZeroLeft` | `CategoryTheory.Limits.binaryFanZeroLeft` |  | yes |
+| `CategoryTheory.Limits.binaryCofanZeroRight` | `CategoryTheory.Limits.binaryFanZeroRight` |  | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Creates`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Creates.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.CreatesColimit` | `CategoryTheory.CreatesLimit` |
-| `CategoryTheory.CreatesColimits` | `CategoryTheory.CreatesLimits` |
-| `CategoryTheory.CreatesColimitsOfShape` | `CategoryTheory.CreatesLimitsOfShape` |
-| `CategoryTheory.CreatesColimitsOfSize` | `CategoryTheory.CreatesLimitsOfSize` |
-| `CategoryTheory.LiftableCocone` | `CategoryTheory.LiftableCone` |
-| `CategoryTheory.LiftsToColimit` | `CategoryTheory.LiftsToLimit` |
-| `CategoryTheory.compCreatesColimit` | `CategoryTheory.compCreatesLimit` |
-| `CategoryTheory.compCreatesColimits` | `CategoryTheory.compCreatesLimits` |
-| `CategoryTheory.compCreatesColimitsOfShape` | `CategoryTheory.compCreatesLimitsOfShape` |
-| `CategoryTheory.createsColimitOfFullyFaithfulOfIso` | `CategoryTheory.createsLimitOfFullyFaithfulOfIso` |
-| `CategoryTheory.createsColimitOfFullyFaithfulOfIso'` | `CategoryTheory.createsLimitOfFullyFaithfulOfIso'` |
-| `CategoryTheory.createsColimitOfFullyFaithfulOfLift` | `CategoryTheory.createsLimitOfFullyFaithfulOfLift` |
-| `CategoryTheory.createsColimitOfFullyFaithfulOfLift'` | `CategoryTheory.createsLimitOfFullyFaithfulOfLift'` |
-| `CategoryTheory.createsColimitOfIsoDiagram` | `CategoryTheory.createsLimitOfIsoDiagram` |
-| `CategoryTheory.createsColimitOfNatIso` | `CategoryTheory.createsLimitOfNatIso` |
-| `CategoryTheory.createsColimitOfReflectsIso` | `CategoryTheory.createsLimitOfReflectsIso` |
-| `CategoryTheory.createsColimitOfReflectsIso'` | `CategoryTheory.createsLimitOfReflectsIso'` |
-| `CategoryTheory.createsColimitOfReflectsIsomorphismsOfPreserves` | `CategoryTheory.createsLimitOfReflectsIsomorphismsOfPreserves` |
-| `CategoryTheory.createsColimitsOfNatIso` | `CategoryTheory.createsLimitsOfNatIso` |
-| `CategoryTheory.createsColimitsOfShapeOfEquiv` | `CategoryTheory.createsLimitsOfShapeOfEquiv` |
-| `CategoryTheory.createsColimitsOfShapeOfNatIso` | `CategoryTheory.createsLimitsOfShapeOfNatIso` |
-| `CategoryTheory.idCreatesColimits` | `CategoryTheory.idCreatesLimits` |
-| `CategoryTheory.idLiftsCocone` | `CategoryTheory.idLiftsCone` |
-| `CategoryTheory.inhabitedLiftableCocone` | `CategoryTheory.inhabitedLiftableCone` |
-| `CategoryTheory.inhabitedLiftsToColimit` | `CategoryTheory.inhabitedLiftsToLimit` |
-| `CategoryTheory.liftColimit` | `CategoryTheory.liftLimit` |
-| `CategoryTheory.liftedColimitIsColimit` | `CategoryTheory.liftedLimitIsLimit` |
-| `CategoryTheory.liftedColimitMapsToOriginal` | `CategoryTheory.liftedLimitMapsToOriginal` |
-| `CategoryTheory.liftsToColimitOfCreates` | `CategoryTheory.liftsToLimitOfCreates` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.CreatesColimit` | `CategoryTheory.CreatesLimit` | 4 – 0 | yes |
+| `CategoryTheory.CreatesColimits` | `CategoryTheory.CreatesLimits` |  | yes |
+| `CategoryTheory.CreatesColimitsOfShape` | `CategoryTheory.CreatesLimitsOfShape` | 3 – 0 | yes |
+| `CategoryTheory.CreatesColimitsOfSize` | `CategoryTheory.CreatesLimitsOfSize` | 3 – 0 | yes |
+| `CategoryTheory.LiftableCocone` | `CategoryTheory.LiftableCone` |  | yes |
+| `CategoryTheory.LiftsToColimit` | `CategoryTheory.LiftsToLimit` |  | yes |
+| `CategoryTheory.compCreatesColimit` | `CategoryTheory.compCreatesLimit` |  | yes |
+| `CategoryTheory.compCreatesColimits` | `CategoryTheory.compCreatesLimits` |  | yes |
+| `CategoryTheory.compCreatesColimitsOfShape` | `CategoryTheory.compCreatesLimitsOfShape` |  | yes |
+| `CategoryTheory.createsColimitOfFullyFaithfulOfIso` | `CategoryTheory.createsLimitOfFullyFaithfulOfIso` |  | yes |
+| `CategoryTheory.createsColimitOfFullyFaithfulOfIso'` | `CategoryTheory.createsLimitOfFullyFaithfulOfIso'` |  | yes |
+| `CategoryTheory.createsColimitOfFullyFaithfulOfLift` | `CategoryTheory.createsLimitOfFullyFaithfulOfLift` |  | yes |
+| `CategoryTheory.createsColimitOfFullyFaithfulOfLift'` | `CategoryTheory.createsLimitOfFullyFaithfulOfLift'` |  | yes |
+| `CategoryTheory.createsColimitOfIsoDiagram` | `CategoryTheory.createsLimitOfIsoDiagram` |  | yes |
+| `CategoryTheory.createsColimitOfNatIso` | `CategoryTheory.createsLimitOfNatIso` |  | yes |
+| `CategoryTheory.createsColimitOfReflectsIso` | `CategoryTheory.createsLimitOfReflectsIso` |  | yes |
+| `CategoryTheory.createsColimitOfReflectsIso'` | `CategoryTheory.createsLimitOfReflectsIso'` |  | yes |
+| `CategoryTheory.createsColimitOfReflectsIsomorphismsOfPreserves` | `CategoryTheory.createsLimitOfReflectsIsomorphismsOfPreserves` |  | yes |
+| `CategoryTheory.createsColimitsOfNatIso` | `CategoryTheory.createsLimitsOfNatIso` |  | yes |
+| `CategoryTheory.createsColimitsOfShapeOfEquiv` | `CategoryTheory.createsLimitsOfShapeOfEquiv` |  | yes |
+| `CategoryTheory.createsColimitsOfShapeOfNatIso` | `CategoryTheory.createsLimitsOfShapeOfNatIso` |  | yes |
+| `CategoryTheory.idCreatesColimits` | `CategoryTheory.idCreatesLimits` |  | yes |
+| `CategoryTheory.idLiftsCocone` | `CategoryTheory.idLiftsCone` |  | yes |
+| `CategoryTheory.inhabitedLiftableCocone` | `CategoryTheory.inhabitedLiftableCone` |  | yes |
+| `CategoryTheory.inhabitedLiftsToColimit` | `CategoryTheory.inhabitedLiftsToLimit` |  | yes |
+| `CategoryTheory.liftColimit` | `CategoryTheory.liftLimit` |  | yes |
+| `CategoryTheory.liftedColimitIsColimit` | `CategoryTheory.liftedLimitIsLimit` |  | yes |
+| `CategoryTheory.liftedColimitMapsToOriginal` | `CategoryTheory.liftedLimitMapsToOriginal` |  | yes |
+| `CategoryTheory.liftsToColimitOfCreates` | `CategoryTheory.liftsToLimitOfCreates` |  | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.ExactFunctor`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/ExactFunctor.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.LeftExactFunctor` | `CategoryTheory.RightExactFunctor` |
-| `CategoryTheory.LeftExactFunctor.of` | `CategoryTheory.RightExactFunctor.of` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.LeftExactFunctor` | `CategoryTheory.RightExactFunctor` | 1 – 0 | yes |
+| `CategoryTheory.LeftExactFunctor.of` | `CategoryTheory.RightExactFunctor.of` | 1 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.FunctorCategory.Basic`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/FunctorCategory/Basic.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Limits.colimCompFlipIsoWhiskerColim` | `CategoryTheory.Limits.limCompFlipIsoWhiskerLim` |
-| `CategoryTheory.Limits.colimIsoFlipCompWhiskerColim` | `CategoryTheory.Limits.limIsoFlipCompWhiskerLim` |
-| `CategoryTheory.Limits.colimitCompWhiskeringLeftIsoCompColimit` | `CategoryTheory.Limits.limitCompWhiskeringLeftIsoCompLimit` |
-| `CategoryTheory.Limits.colimitFlipIsoCompColim` | `CategoryTheory.Limits.limitFlipIsoCompLim` |
-| `CategoryTheory.Limits.colimitIsoFlipCompColim` | `CategoryTheory.Limits.limitIsoFlipCompLim` |
-| `CategoryTheory.Limits.colimitIsoSwapCompColim` | `CategoryTheory.Limits.limitIsoSwapCompLim` |
-| `CategoryTheory.Limits.colimitObjIsoColimitCompEvaluation` | `CategoryTheory.Limits.limitObjIsoLimitCompEvaluation` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Limits.colimCompFlipIsoWhiskerColim` | `CategoryTheory.Limits.limCompFlipIsoWhiskerLim` | 0 – 2 | yes |
+| `CategoryTheory.Limits.colimIsoFlipCompWhiskerColim` | `CategoryTheory.Limits.limIsoFlipCompWhiskerLim` | 0 – 2 | yes |
+| `CategoryTheory.Limits.colimitCompWhiskeringLeftIsoCompColimit` | `CategoryTheory.Limits.limitCompWhiskeringLeftIsoCompLimit` | 0 – 2 | yes |
+| `CategoryTheory.Limits.colimitFlipIsoCompColim` | `CategoryTheory.Limits.limitFlipIsoCompLim` | 0 – 4 | yes |
+| `CategoryTheory.Limits.colimitIsoFlipCompColim` | `CategoryTheory.Limits.limitIsoFlipCompLim` | 0 – 4 | yes |
+| `CategoryTheory.Limits.colimitIsoSwapCompColim` | `CategoryTheory.Limits.limitIsoSwapCompLim` |  | yes |
+| `CategoryTheory.Limits.colimitObjIsoColimitCompEvaluation` | `CategoryTheory.Limits.limitObjIsoLimitCompEvaluation` | 0 – 8 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/FunctorCategory/Shapes/Pullbacks.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.Limits.pullbackObjIso` | `CategoryTheory.Limits.pushoutObjIso` | `5 6 7` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.Limits.pullbackObjIso` | `CategoryTheory.Limits.pushoutObjIso` | 0 – 4 | yes | `5 6 7` |
 
 ### [`Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/HasExactLimitsOfShape.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.HasExactColimitsOfShape` | `CategoryTheory.HasExactLimitsOfShape` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.HasExactColimitsOfShape` | `CategoryTheory.HasExactLimitsOfShape` | 1 – 7 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Lattice`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Lattice.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Limits.CompleteLattice.colimitCocone` | `CategoryTheory.Limits.CompleteLattice.limitCone` |
-| `CategoryTheory.Limits.CompleteLattice.finiteColimitCocone` | `CategoryTheory.Limits.CompleteLattice.finiteLimitCone` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Limits.CompleteLattice.colimitCocone` | `CategoryTheory.Limits.CompleteLattice.limitCone` | 2 – 0 | yes |
+| `CategoryTheory.Limits.CompleteLattice.finiteColimitCocone` | `CategoryTheory.Limits.CompleteLattice.finiteLimitCone` | 2 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Over`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Over.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Over.isColimitLiftCocone` | `CategoryTheory.Under.isLimitLiftCone` |
-| `CategoryTheory.Over.liftCocone` | `CategoryTheory.Under.liftCone` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Over.isColimitLiftCocone` | `CategoryTheory.Under.isLimitLiftCone` |  | yes |
+| `CategoryTheory.Over.liftCocone` | `CategoryTheory.Under.liftCone` | 2 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Pi`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Pi.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.pi.coconeCompEval` | `CategoryTheory.pi.coneCompEval` |
-| `CategoryTheory.pi.coconeOfCoconeCompEval` | `CategoryTheory.pi.coneOfConeCompEval` |
-| `CategoryTheory.pi.coconeOfCoconeEvalIsColimit` | `CategoryTheory.pi.coneOfConeEvalIsLimit` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.pi.coconeCompEval` | `CategoryTheory.pi.coneCompEval` |  | yes |
+| `CategoryTheory.pi.coconeOfCoconeCompEval` | `CategoryTheory.pi.coneOfConeCompEval` |  | yes |
+| `CategoryTheory.pi.coconeOfCoconeEvalIsColimit` | `CategoryTheory.pi.coneOfConeEvalIsLimit` |  | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Preorder`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Preorder.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Limits.IsInitial.orderBot` | `CategoryTheory.Limits.IsTerminal.orderTop` |
-| `Preorder.coconeOfUpperBound` | `Preorder.coneOfLowerBound` |
-| `Preorder.colimitCoconeOfIsLUB` | `Preorder.limitConeOfIsGLB` |
-| `Preorder.isColimitOfIsLUB` | `Preorder.isLimitOfIsGLB` |
-| `Preorder.isInitialBot` | `Preorder.isTerminalTop` |
-| `Preorder.orderBotOfHasInitial` | `Preorder.orderTopOfHasTerminal` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Limits.IsInitial.orderBot` | `CategoryTheory.Limits.IsTerminal.orderTop` |  | yes |
+| `Preorder.coconeOfUpperBound` | `Preorder.coneOfLowerBound` | 4 – 0 | yes |
+| `Preorder.colimitCoconeOfIsLUB` | `Preorder.limitConeOfIsGLB` | 2 – 0 | yes |
+| `Preorder.isColimitOfIsLUB` | `Preorder.isLimitOfIsGLB` | 1 – 0 | yes |
+| `Preorder.isInitialBot` | `Preorder.isTerminalTop` |  | yes |
+| `Preorder.orderBotOfHasInitial` | `Preorder.orderTopOfHasTerminal` |  | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Presentation`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Presentation.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Limits.ColimitPresentation` | `CategoryTheory.Limits.LimitPresentation` |
-| `CategoryTheory.Limits.ColimitPresentation.changeDiag` | `CategoryTheory.Limits.LimitPresentation.changeDiag` |
-| `CategoryTheory.Limits.ColimitPresentation.cocone` | `CategoryTheory.Limits.LimitPresentation.cone` |
-| `CategoryTheory.Limits.ColimitPresentation.colimit` | `CategoryTheory.Limits.LimitPresentation.limit` |
-| `CategoryTheory.Limits.ColimitPresentation.map` | `CategoryTheory.Limits.LimitPresentation.map` |
-| `CategoryTheory.Limits.ColimitPresentation.ofIso` | `CategoryTheory.Limits.LimitPresentation.ofIso` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Limits.ColimitPresentation` | `CategoryTheory.Limits.LimitPresentation` | 10 – 0 | yes |
+| `CategoryTheory.Limits.ColimitPresentation.changeDiag` | `CategoryTheory.Limits.LimitPresentation.changeDiag` | 2 – 0 | yes |
+| `CategoryTheory.Limits.ColimitPresentation.cocone` | `CategoryTheory.Limits.LimitPresentation.cone` |  | yes |
+| `CategoryTheory.Limits.ColimitPresentation.colimit` | `CategoryTheory.Limits.LimitPresentation.limit` |  | yes |
+| `CategoryTheory.Limits.ColimitPresentation.map` | `CategoryTheory.Limits.LimitPresentation.map` | 2 – 0 | yes |
+| `CategoryTheory.Limits.ColimitPresentation.ofIso` | `CategoryTheory.Limits.LimitPresentation.ofIso` | 3 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Preserves/Creates/Finite.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Limits.CreatesFiniteColimits` | `CategoryTheory.Limits.CreatesFiniteLimits` |
-| `CategoryTheory.Limits.compCreatesFiniteColimits` | `CategoryTheory.Limits.compCreatesFiniteLimits` |
-| `CategoryTheory.Limits.createsColimitsOfShapeOfCreatesFiniteColimits` | `CategoryTheory.Limits.createsLimitsOfShapeOfCreatesFiniteLimits` |
-| `CategoryTheory.Limits.createsFiniteColimitsOfCreatesFiniteColimitsOfSize` | `CategoryTheory.Limits.createsFiniteLimitsOfCreatesFiniteLimitsOfSize` |
-| `CategoryTheory.Limits.createsFiniteColimitsOfNatIso` | `CategoryTheory.Limits.createsFiniteLimitsOfNatIso` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Limits.CreatesFiniteColimits` | `CategoryTheory.Limits.CreatesFiniteLimits` | 2 – 0 | yes |
+| `CategoryTheory.Limits.compCreatesFiniteColimits` | `CategoryTheory.Limits.compCreatesFiniteLimits` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfShapeOfCreatesFiniteColimits` | `CategoryTheory.Limits.createsLimitsOfShapeOfCreatesFiniteLimits` |  | yes |
+| `CategoryTheory.Limits.createsFiniteColimitsOfCreatesFiniteColimitsOfSize` | `CategoryTheory.Limits.createsFiniteLimitsOfCreatesFiniteLimitsOfSize` |  | yes |
+| `CategoryTheory.Limits.createsFiniteColimitsOfNatIso` | `CategoryTheory.Limits.createsFiniteLimitsOfNatIso` |  | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Preserves.Creates.Opposites`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Preserves/Creates/Opposites.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Limits.createsColimitLeftOp` | `CategoryTheory.Limits.createsLimitLeftOp` |
-| `CategoryTheory.Limits.createsColimitOfLeftOp` | `CategoryTheory.Limits.createsLimitOfLeftOp` |
-| `CategoryTheory.Limits.createsColimitOfOp` | `CategoryTheory.Limits.createsLimitOfOp` |
-| `CategoryTheory.Limits.createsColimitOfRightOp` | `CategoryTheory.Limits.createsLimitOfRightOp` |
-| `CategoryTheory.Limits.createsColimitOfUnop` | `CategoryTheory.Limits.createsLimitOfUnop` |
-| `CategoryTheory.Limits.createsColimitOp` | `CategoryTheory.Limits.createsLimitOp` |
-| `CategoryTheory.Limits.createsColimitRightOp` | `CategoryTheory.Limits.createsLimitRightOp` |
-| `CategoryTheory.Limits.createsColimitUnop` | `CategoryTheory.Limits.createsLimitUnop` |
-| `CategoryTheory.Limits.createsColimitsLeftOp` | `CategoryTheory.Limits.createsLimitsLeftOp` |
-| `CategoryTheory.Limits.createsColimitsOfLeftOp` | `CategoryTheory.Limits.createsLimitsOfLeftOp` |
-| `CategoryTheory.Limits.createsColimitsOfOp` | `CategoryTheory.Limits.createsLimitsOfOp` |
-| `CategoryTheory.Limits.createsColimitsOfRightOp` | `CategoryTheory.Limits.createsLimitsOfRightOp` |
-| `CategoryTheory.Limits.createsColimitsOfShapeLeftOp` | `CategoryTheory.Limits.createsLimitsOfShapeLeftOp` |
-| `CategoryTheory.Limits.createsColimitsOfShapeOfLeftOp` | `CategoryTheory.Limits.createsLimitsOfShapeOfLeftOp` |
-| `CategoryTheory.Limits.createsColimitsOfShapeOfOp` | `CategoryTheory.Limits.createsLimitsOfShapeOfOp` |
-| `CategoryTheory.Limits.createsColimitsOfShapeOfRightOp` | `CategoryTheory.Limits.createsLimitsOfShapeOfRightOp` |
-| `CategoryTheory.Limits.createsColimitsOfShapeOfUnop` | `CategoryTheory.Limits.createsLimitsOfShapeOfUnop` |
-| `CategoryTheory.Limits.createsColimitsOfShapeOp` | `CategoryTheory.Limits.createsLimitsOfShapeOp` |
-| `CategoryTheory.Limits.createsColimitsOfShapeRightOp` | `CategoryTheory.Limits.createsLimitsOfShapeRightOp` |
-| `CategoryTheory.Limits.createsColimitsOfShapeUnop` | `CategoryTheory.Limits.createsLimitsOfShapeUnop` |
-| `CategoryTheory.Limits.createsColimitsOfSizeLeftOp` | `CategoryTheory.Limits.createsLimitsOfSizeLeftOp` |
-| `CategoryTheory.Limits.createsColimitsOfSizeOfLeftOp` | `CategoryTheory.Limits.createsLimitsOfSizeOfLeftOp` |
-| `CategoryTheory.Limits.createsColimitsOfSizeOfOp` | `CategoryTheory.Limits.createsLimitsOfSizeOfOp` |
-| `CategoryTheory.Limits.createsColimitsOfSizeOfRightOp` | `CategoryTheory.Limits.createsLimitsOfSizeOfRightOp` |
-| `CategoryTheory.Limits.createsColimitsOfSizeOfUnop` | `CategoryTheory.Limits.createsLimitsOfSizeOfUnop` |
-| `CategoryTheory.Limits.createsColimitsOfSizeOp` | `CategoryTheory.Limits.createsLimitsOfSizeOp` |
-| `CategoryTheory.Limits.createsColimitsOfSizeRightOp` | `CategoryTheory.Limits.createsLimitsOfSizeRightOp` |
-| `CategoryTheory.Limits.createsColimitsOfSizeUnop` | `CategoryTheory.Limits.createsLimitsOfSizeUnop` |
-| `CategoryTheory.Limits.createsColimitsOfUnop` | `CategoryTheory.Limits.createsLimitsOfUnop` |
-| `CategoryTheory.Limits.createsColimitsOp` | `CategoryTheory.Limits.createsLimitsOp` |
-| `CategoryTheory.Limits.createsColimitsRightOp` | `CategoryTheory.Limits.createsLimitsRightOp` |
-| `CategoryTheory.Limits.createsColimitsUnop` | `CategoryTheory.Limits.createsLimitsUnop` |
-| `CategoryTheory.Limits.createsFiniteColimitsLeftOp` | `CategoryTheory.Limits.createsFiniteLimitsLeftOp` |
-| `CategoryTheory.Limits.createsFiniteColimitsOfLeftOp` | `CategoryTheory.Limits.createsFiniteLimitsOfLeftOp` |
-| `CategoryTheory.Limits.createsFiniteColimitsOfOp` | `CategoryTheory.Limits.createsFiniteLimitsOfOp` |
-| `CategoryTheory.Limits.createsFiniteColimitsOfRightOp` | `CategoryTheory.Limits.createsFiniteLimitsOfRightOp` |
-| `CategoryTheory.Limits.createsFiniteColimitsOfUnop` | `CategoryTheory.Limits.createsFiniteLimitsOfUnop` |
-| `CategoryTheory.Limits.createsFiniteColimitsOp` | `CategoryTheory.Limits.createsFiniteLimitsOp` |
-| `CategoryTheory.Limits.createsFiniteColimitsRightOp` | `CategoryTheory.Limits.createsFiniteLimitsRightOp` |
-| `CategoryTheory.Limits.createsFiniteColimitsUnop` | `CategoryTheory.Limits.createsFiniteLimitsUnop` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Limits.createsColimitLeftOp` | `CategoryTheory.Limits.createsLimitLeftOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitOfLeftOp` | `CategoryTheory.Limits.createsLimitOfLeftOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitOfOp` | `CategoryTheory.Limits.createsLimitOfOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitOfRightOp` | `CategoryTheory.Limits.createsLimitOfRightOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitOfUnop` | `CategoryTheory.Limits.createsLimitOfUnop` |  | yes |
+| `CategoryTheory.Limits.createsColimitOp` | `CategoryTheory.Limits.createsLimitOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitRightOp` | `CategoryTheory.Limits.createsLimitRightOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitUnop` | `CategoryTheory.Limits.createsLimitUnop` |  | yes |
+| `CategoryTheory.Limits.createsColimitsLeftOp` | `CategoryTheory.Limits.createsLimitsLeftOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfLeftOp` | `CategoryTheory.Limits.createsLimitsOfLeftOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfOp` | `CategoryTheory.Limits.createsLimitsOfOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfRightOp` | `CategoryTheory.Limits.createsLimitsOfRightOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfShapeLeftOp` | `CategoryTheory.Limits.createsLimitsOfShapeLeftOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfShapeOfLeftOp` | `CategoryTheory.Limits.createsLimitsOfShapeOfLeftOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfShapeOfOp` | `CategoryTheory.Limits.createsLimitsOfShapeOfOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfShapeOfRightOp` | `CategoryTheory.Limits.createsLimitsOfShapeOfRightOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfShapeOfUnop` | `CategoryTheory.Limits.createsLimitsOfShapeOfUnop` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfShapeOp` | `CategoryTheory.Limits.createsLimitsOfShapeOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfShapeRightOp` | `CategoryTheory.Limits.createsLimitsOfShapeRightOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfShapeUnop` | `CategoryTheory.Limits.createsLimitsOfShapeUnop` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfSizeLeftOp` | `CategoryTheory.Limits.createsLimitsOfSizeLeftOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfSizeOfLeftOp` | `CategoryTheory.Limits.createsLimitsOfSizeOfLeftOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfSizeOfOp` | `CategoryTheory.Limits.createsLimitsOfSizeOfOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfSizeOfRightOp` | `CategoryTheory.Limits.createsLimitsOfSizeOfRightOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfSizeOfUnop` | `CategoryTheory.Limits.createsLimitsOfSizeOfUnop` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfSizeOp` | `CategoryTheory.Limits.createsLimitsOfSizeOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfSizeRightOp` | `CategoryTheory.Limits.createsLimitsOfSizeRightOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfSizeUnop` | `CategoryTheory.Limits.createsLimitsOfSizeUnop` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOfUnop` | `CategoryTheory.Limits.createsLimitsOfUnop` |  | yes |
+| `CategoryTheory.Limits.createsColimitsOp` | `CategoryTheory.Limits.createsLimitsOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsRightOp` | `CategoryTheory.Limits.createsLimitsRightOp` |  | yes |
+| `CategoryTheory.Limits.createsColimitsUnop` | `CategoryTheory.Limits.createsLimitsUnop` |  | yes |
+| `CategoryTheory.Limits.createsFiniteColimitsLeftOp` | `CategoryTheory.Limits.createsFiniteLimitsLeftOp` |  | yes |
+| `CategoryTheory.Limits.createsFiniteColimitsOfLeftOp` | `CategoryTheory.Limits.createsFiniteLimitsOfLeftOp` |  | yes |
+| `CategoryTheory.Limits.createsFiniteColimitsOfOp` | `CategoryTheory.Limits.createsFiniteLimitsOfOp` |  | yes |
+| `CategoryTheory.Limits.createsFiniteColimitsOfRightOp` | `CategoryTheory.Limits.createsFiniteLimitsOfRightOp` |  | yes |
+| `CategoryTheory.Limits.createsFiniteColimitsOfUnop` | `CategoryTheory.Limits.createsFiniteLimitsOfUnop` |  | yes |
+| `CategoryTheory.Limits.createsFiniteColimitsOp` | `CategoryTheory.Limits.createsFiniteLimitsOp` |  | yes |
+| `CategoryTheory.Limits.createsFiniteColimitsRightOp` | `CategoryTheory.Limits.createsFiniteLimitsRightOp` |  | yes |
+| `CategoryTheory.Limits.createsFiniteColimitsUnop` | `CategoryTheory.Limits.createsFiniteLimitsUnop` |  | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Preserves/FunctorCategory.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.colimitCompWhiskeringRightIsoColimitComp` | `CategoryTheory.limitCompWhiskeringRightIsoLimitComp` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.colimitCompWhiskeringRightIsoColimitComp` | `CategoryTheory.limitCompWhiskeringRightIsoLimitComp` | 0 – 2 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Preserves.Limits`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Preserves/Limits.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.preservesColimitIso` | `CategoryTheory.preservesLimitIso` |
-| `CategoryTheory.preservesColimitNatIso` | `CategoryTheory.preservesLimitNatIso` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.preservesColimitIso` | `CategoryTheory.preservesLimitIso` | 5 – 0 | yes |
+| `CategoryTheory.preservesColimitNatIso` | `CategoryTheory.preservesLimitNatIso` | 2 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Pullbacks.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.Limits.PullbackCone.isLimitMapConeEquiv` | `CategoryTheory.Limits.PushoutCocone.isColimitMapCoconeEquiv` | `5 6 7` |
-| `CategoryTheory.Limits.PullbackCone.map` | `CategoryTheory.Limits.PushoutCocone.map` | `5 6 7` |
-| `CategoryTheory.Limits.isColimitMapCoconePushoutCoconeEquiv` | `CategoryTheory.Limits.isLimitMapConePullbackConeEquiv` | `6 9, 10 12, 11 13` |
-| `CategoryTheory.Limits.isColimitOfIsColimitPushoutCoconeMap` | `CategoryTheory.Limits.isLimitOfIsLimitPullbackConeMap` | `6 9, 10 12, 11 13` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.Limits.PullbackCone.isLimitMapConeEquiv` | `CategoryTheory.Limits.PushoutCocone.isColimitMapCoconeEquiv` |  | yes | `5 6 7` |
+| `CategoryTheory.Limits.PullbackCone.map` | `CategoryTheory.Limits.PushoutCocone.map` |  | yes | `5 6 7` |
+| `CategoryTheory.Limits.isColimitMapCoconePushoutCoconeEquiv` | `CategoryTheory.Limits.isLimitMapConePullbackConeEquiv` |  | yes | `6 9, 10 12, 11 13` |
+| `CategoryTheory.Limits.isColimitOfIsColimitPushoutCoconeMap` | `CategoryTheory.Limits.isLimitOfIsLimitPullbackConeMap` |  | yes | `6 9, 10 12, 11 13` |
 
 ### [`Mathlib.CategoryTheory.Limits.Shapes.Countable`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Shapes/Countable.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Limits.IsCofiltered.sequentialFunctor_obj` | `CategoryTheory.Limits.IsFiltered.sequentialFunctor_obj` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Limits.IsCofiltered.sequentialFunctor_obj` | `CategoryTheory.Limits.IsFiltered.sequentialFunctor_obj` | 1 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Shapes.Diagonal`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Shapes/Diagonal.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.Limits.pullback.diagonal` | `CategoryTheory.Limits.pushout.codiagonal` | `3 4` |
-| `CategoryTheory.Limits.pullback.diagonalObj` | `CategoryTheory.Limits.pushout.codiagonalObj` | `3 4` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.Limits.pullback.diagonal` | `CategoryTheory.Limits.pushout.codiagonal` | 2 – 1 | yes | `3 4` |
+| `CategoryTheory.Limits.pullback.diagonalObj` | `CategoryTheory.Limits.pushout.codiagonalObj` | 2 – 1 | yes | `3 4` |
 
 ### [`Mathlib.CategoryTheory.Limits.Shapes.Pullback.Assoc`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Shapes/Pullback/Assoc.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Limits.pullbackAssoc` | `CategoryTheory.Limits.pushoutAssoc` |
-| `CategoryTheory.Limits.pullbackAssocIsPullback` | `CategoryTheory.Limits.pushoutAssocIsPushout` |
-| `CategoryTheory.Limits.pullbackAssocSymmIsPullback` | `CategoryTheory.Limits.pushoutAssocSymmIsPushout` |
-| `CategoryTheory.Limits.pullbackPullbackLeftIsPullback` | `CategoryTheory.Limits.pushoutPushoutLeftIsPushout` |
-| `CategoryTheory.Limits.pullbackPullbackRightIsPullback` | `CategoryTheory.Limits.pushoutPushoutRightIsPushout` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Limits.pullbackAssoc` | `CategoryTheory.Limits.pushoutAssoc` | 2 – 0 | yes |
+| `CategoryTheory.Limits.pullbackAssocIsPullback` | `CategoryTheory.Limits.pushoutAssocIsPushout` |  | yes |
+| `CategoryTheory.Limits.pullbackAssocSymmIsPullback` | `CategoryTheory.Limits.pushoutAssocSymmIsPushout` |  | yes |
+| `CategoryTheory.Limits.pullbackPullbackLeftIsPullback` | `CategoryTheory.Limits.pushoutPushoutLeftIsPushout` |  | yes |
+| `CategoryTheory.Limits.pullbackPullbackRightIsPullback` | `CategoryTheory.Limits.pushoutPushoutRightIsPushout` |  | yes |
 
 ### [`Mathlib.CategoryTheory.Limits.Shapes.Reflexive`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Shapes/Reflexive.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.IsCoreflexivePair` | `CategoryTheory.IsReflexivePair` | `3 4` |
-| `CategoryTheory.Limits.HasCoreflexiveEqualizers` | `CategoryTheory.Limits.HasReflexiveCoequalizers` |  |
-| `CategoryTheory.commonRetraction` | `CategoryTheory.commonSection` | `3 4` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.IsCoreflexivePair` | `CategoryTheory.IsReflexivePair` | 13 – 0 | yes | `3 4` |
+| `CategoryTheory.Limits.HasCoreflexiveEqualizers` | `CategoryTheory.Limits.HasReflexiveCoequalizers` | 3 – 0 | yes |  |
+| `CategoryTheory.commonRetraction` | `CategoryTheory.commonSection` | 4 – 0 | yes | `3 4` |
 
 ### [`Mathlib.CategoryTheory.Limits.Shapes.StrictInitial`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Shapes/StrictInitial.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.Limits.HasStrictInitialObjects` | `CategoryTheory.Limits.HasStrictTerminalObjects` |  |
-| `CategoryTheory.Limits.IsInitial.ofStrict` | `CategoryTheory.Limits.IsTerminal.ofStrict` | `4 5` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.Limits.HasStrictInitialObjects` | `CategoryTheory.Limits.HasStrictTerminalObjects` | 9 – 1 | yes |  |
+| `CategoryTheory.Limits.IsInitial.ofStrict` | `CategoryTheory.Limits.IsTerminal.ofStrict` |  | yes | `4 5` |
 
 ### [`Mathlib.CategoryTheory.Limits.Shapes.Terminal`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Limits/Shapes/Terminal.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Limits.colimitConstInitial` | `CategoryTheory.Limits.limitConstTerminal` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Limits.colimitConstInitial` | `CategoryTheory.Limits.limitConstTerminal` | 2 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Monad.Adjunction`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Monad/Adjunction.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.Adjunction.toComonad` | `CategoryTheory.Adjunction.toMonad` | `1 3, 2 4, 5 6` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.Adjunction.toComonad` | `CategoryTheory.Adjunction.toMonad` | 7 – 1 | yes | `1 3, 2 4, 5 6` |
 
 ### [`Mathlib.CategoryTheory.Monad.Comonadicity`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Monad/Comonadicity.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.Comonad.ComonadicityInternal.counitFork` | `CategoryTheory.Monad.MonadicityInternal.unitCofork` | `1 2, 3 4` |
-| `CategoryTheory.Comonad.ComonadicityInternal.unitFork` | `CategoryTheory.Monad.MonadicityInternal.counitCofork` | `1 2, 3 4` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.Comonad.ComonadicityInternal.counitFork` | `CategoryTheory.Monad.MonadicityInternal.unitCofork` | 2 – 0 |  | `1 2, 3 4` |
+| `CategoryTheory.Comonad.ComonadicityInternal.unitFork` | `CategoryTheory.Monad.MonadicityInternal.counitCofork` | 2 – 0 |  | `1 2, 3 4` |
 
 ### [`Mathlib.CategoryTheory.Monad.Equalizer`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Monad/Equalizer.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Comonad.CofreeEqualizer.bottomMap` | `CategoryTheory.Monad.FreeCoequalizer.bottomMap` |
-| `CategoryTheory.Comonad.CofreeEqualizer.topMap` | `CategoryTheory.Monad.FreeCoequalizer.topMap` |
-| `CategoryTheory.Comonad.CofreeEqualizer.ι` | `CategoryTheory.Monad.FreeCoequalizer.π` |
-| `CategoryTheory.Comonad.beckCoalgebraFork` | `CategoryTheory.Monad.beckAlgebraCofork` |
-| `CategoryTheory.Comonad.beckFork` | `CategoryTheory.Monad.beckCofork` |
-| `CategoryTheory.Comonad.beckSplitEqualizer` | `CategoryTheory.Monad.beckSplitCoequalizer` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Comonad.CofreeEqualizer.bottomMap` | `CategoryTheory.Monad.FreeCoequalizer.bottomMap` | 5 – 0 |  |
+| `CategoryTheory.Comonad.CofreeEqualizer.topMap` | `CategoryTheory.Monad.FreeCoequalizer.topMap` | 5 – 0 |  |
+| `CategoryTheory.Comonad.CofreeEqualizer.ι` | `CategoryTheory.Monad.FreeCoequalizer.π` | 3 – 0 |  |
+| `CategoryTheory.Comonad.beckCoalgebraFork` | `CategoryTheory.Monad.beckAlgebraCofork` | 2 – 0 |  |
+| `CategoryTheory.Comonad.beckFork` | `CategoryTheory.Monad.beckCofork` | 2 – 0 |  |
+| `CategoryTheory.Comonad.beckSplitEqualizer` | `CategoryTheory.Monad.beckSplitCoequalizer` |  |  |
 
 ### [`Mathlib.CategoryTheory.Monad.Limits`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Monad/Limits.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.Comonad.ForgetCreatesColimits'.γ` | `CategoryTheory.Monad.ForgetCreatesLimits.γ` | `3 4 5` |
-| `CategoryTheory.Comonad.ForgetCreatesLimits'.conePoint` | `CategoryTheory.Monad.ForgetCreatesColimits.coconePoint` | `3 4 5` |
-| `CategoryTheory.Comonad.ForgetCreatesLimits'.lambda` | `CategoryTheory.Monad.ForgetCreatesColimits.lambda` | `3 4 5` |
-| `CategoryTheory.Comonad.ForgetCreatesLimits'.liftedCone` | `CategoryTheory.Monad.ForgetCreatesColimits.liftedCocone` | `3 4 5` |
-| `CategoryTheory.Comonad.ForgetCreatesLimits'.liftedConeIsLimit` | `CategoryTheory.Monad.ForgetCreatesColimits.liftedCoconeIsColimit` | `3 4 5` |
-| `CategoryTheory.Comonad.ForgetCreatesLimits'.newCone` | `CategoryTheory.Monad.ForgetCreatesColimits.newCocone` | `3 4 5` |
-| `CategoryTheory.Comonad.ForgetCreatesLimits'.γ` | `CategoryTheory.Monad.ForgetCreatesColimits.γ` | `3 4 5` |
-| `CategoryTheory.Comonad.forgetCreatesLimit` | `CategoryTheory.Monad.forgetCreatesColimit` | `3 4 5` |
-| `CategoryTheory.Comonad.forgetCreatesLimits` | `CategoryTheory.Monad.forgetCreatesColimits` |  |
-| `CategoryTheory.Comonad.forgetCreatesLimitsOfShape` | `CategoryTheory.Monad.forgetCreatesColimitsOfShape` | `3 4 5` |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.Comonad.ForgetCreatesColimits'.γ` | `CategoryTheory.Monad.ForgetCreatesLimits.γ` | 1 – 0 | yes | `3 4 5` |
+| `CategoryTheory.Comonad.ForgetCreatesLimits'.conePoint` | `CategoryTheory.Monad.ForgetCreatesColimits.coconePoint` | 4 – 0 | yes | `3 4 5` |
+| `CategoryTheory.Comonad.ForgetCreatesLimits'.lambda` | `CategoryTheory.Monad.ForgetCreatesColimits.lambda` | 1 – 0 | yes | `3 4 5` |
+| `CategoryTheory.Comonad.ForgetCreatesLimits'.liftedCone` | `CategoryTheory.Monad.ForgetCreatesColimits.liftedCocone` | 3 – 0 | yes | `3 4 5` |
+| `CategoryTheory.Comonad.ForgetCreatesLimits'.liftedConeIsLimit` | `CategoryTheory.Monad.ForgetCreatesColimits.liftedCoconeIsColimit` | 1 – 0 | yes | `3 4 5` |
+| `CategoryTheory.Comonad.ForgetCreatesLimits'.newCone` | `CategoryTheory.Monad.ForgetCreatesColimits.newCocone` | 2 – 0 | yes | `3 4 5` |
+| `CategoryTheory.Comonad.ForgetCreatesLimits'.γ` | `CategoryTheory.Monad.ForgetCreatesColimits.γ` | 2 – 0 | yes | `3 4 5` |
+| `CategoryTheory.Comonad.forgetCreatesLimit` | `CategoryTheory.Monad.forgetCreatesColimit` |  | yes | `3 4 5` |
+| `CategoryTheory.Comonad.forgetCreatesLimits` | `CategoryTheory.Monad.forgetCreatesColimits` |  | yes |  |
+| `CategoryTheory.Comonad.forgetCreatesLimitsOfShape` | `CategoryTheory.Monad.forgetCreatesColimitsOfShape` |  | yes | `3 4 5` |
 
 ### [`Mathlib.CategoryTheory.Monad.Products`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Monad/Products.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.coprodMonad` | `CategoryTheory.prodComonad` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.coprodMonad` | `CategoryTheory.prodComonad` | 3 – 0 | yes |
 
 ### [`Mathlib.CategoryTheory.Monoidal.Multifunctor`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Monoidal/Multifunctor.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.bottomMapᵣ` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.topMapᵣ` |
-| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.bottomMapₗ` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.topMapₗ` |
-| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.firstMap₁` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.firstMap₂` |
-| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.firstMap₂` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.firstMap₁` |
-| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.leftMapᵣ` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.leftMapᵣ` |
-| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.leftMapₗ` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.leftMapₗ` |
-| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.secondMap₂` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.secondMap₃` |
-| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.secondMap₃` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.secondMap₂` |
-| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.topMapᵣ` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.bottomMapᵣ` |
-| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.topMapₗ` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.bottomMapₗ` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.bottomMapᵣ` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.topMapᵣ` | 1 – 0 | yes |
+| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.bottomMapₗ` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.topMapₗ` | 1 – 0 | yes |
+| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.firstMap₁` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.firstMap₂` |  | yes |
+| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.firstMap₂` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.firstMap₁` | 1 – 0 | yes |
+| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.leftMapᵣ` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.leftMapᵣ` | 1 – 0 | yes |
+| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.leftMapₗ` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.leftMapₗ` | 1 – 0 | yes |
+| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.secondMap₂` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.secondMap₃` |  | yes |
+| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.secondMap₃` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.secondMap₂` | 1 – 0 | yes |
+| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.topMapᵣ` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.bottomMapᵣ` |  | yes |
+| `CategoryTheory.Functor.LaxMonoidal.ofBifunctor.topMapₗ` | `CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.bottomMapₗ` |  | yes |
 
 ### [`Mathlib.CategoryTheory.ObjectProperty.ColimitsClosure`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/ObjectProperty/ColimitsClosure.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.ObjectProperty.colimitClosure` | `CategoryTheory.ObjectProperty.limitClosure` |
-| `CategoryTheory.ObjectProperty.colimitsClosure` | `CategoryTheory.ObjectProperty.limitsClosure` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.ObjectProperty.colimitClosure` | `CategoryTheory.ObjectProperty.limitClosure` |  | yes |
+| `CategoryTheory.ObjectProperty.colimitsClosure` | `CategoryTheory.ObjectProperty.limitsClosure` | 1 – 3 | yes |
 
 ### [`Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/ObjectProperty/ColimitsOfShape.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.ObjectProperty.ColimitOfShape` | `CategoryTheory.ObjectProperty.LimitOfShape` |
-| `CategoryTheory.ObjectProperty.ColimitOfShape.colimit` | `CategoryTheory.ObjectProperty.LimitOfShape.limit` |
-| `CategoryTheory.ObjectProperty.ColimitOfShape.ofIso` | `CategoryTheory.ObjectProperty.LimitOfShape.ofIso` |
-| `CategoryTheory.ObjectProperty.colimitsOfShape` | `CategoryTheory.ObjectProperty.limitsOfShape` |
-| `CategoryTheory.ObjectProperty.strictColimitsOfShape` | `CategoryTheory.ObjectProperty.strictLimitsOfShape` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.ObjectProperty.ColimitOfShape` | `CategoryTheory.ObjectProperty.LimitOfShape` | 3 – 0 | yes |
+| `CategoryTheory.ObjectProperty.ColimitOfShape.colimit` | `CategoryTheory.ObjectProperty.LimitOfShape.limit` |  | yes |
+| `CategoryTheory.ObjectProperty.ColimitOfShape.ofIso` | `CategoryTheory.ObjectProperty.LimitOfShape.ofIso` | 1 – 0 | yes |
+| `CategoryTheory.ObjectProperty.colimitsOfShape` | `CategoryTheory.ObjectProperty.limitsOfShape` | 5 – 4 | yes |
+| `CategoryTheory.ObjectProperty.strictColimitsOfShape` | `CategoryTheory.ObjectProperty.strictLimitsOfShape` | 1 – 1 | yes |
 
 ### [`Mathlib.CategoryTheory.ObjectProperty.EpiMono`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/ObjectProperty/EpiMono.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.ObjectProperty.IsClosedUnderQuotients` | `CategoryTheory.ObjectProperty.IsClosedUnderSubobjects` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.ObjectProperty.IsClosedUnderQuotients` | `CategoryTheory.ObjectProperty.IsClosedUnderSubobjects` | 10 – 2 | yes |
 
 ### [`Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/ObjectProperty/FunctorCategory/PreservesLimits.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.ObjectProperty.preservesColimit` | `CategoryTheory.ObjectProperty.preservesLimit` |
-| `CategoryTheory.ObjectProperty.preservesColimitsOfShape` | `CategoryTheory.ObjectProperty.preservesLimitsOfShape` |
-| `CategoryTheory.ObjectProperty.preservesFiniteColimits` | `CategoryTheory.ObjectProperty.preservesFiniteLimits` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.ObjectProperty.preservesColimit` | `CategoryTheory.ObjectProperty.preservesLimit` | 3 – 1 | yes |
+| `CategoryTheory.ObjectProperty.preservesColimitsOfShape` | `CategoryTheory.ObjectProperty.preservesLimitsOfShape` | 2 – 2 | yes |
+| `CategoryTheory.ObjectProperty.preservesFiniteColimits` | `CategoryTheory.ObjectProperty.preservesFiniteLimits` | 4 – 1 | yes |
 
 ### [`Mathlib.CategoryTheory.ObjectProperty.Orthogonal`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/ObjectProperty/Orthogonal.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.ObjectProperty.leftOrthogonal` | `CategoryTheory.ObjectProperty.rightOrthogonal` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.ObjectProperty.leftOrthogonal` | `CategoryTheory.ObjectProperty.rightOrthogonal` | 8 – 5 | yes |
 
 ### [`Mathlib.CategoryTheory.Preadditive.Injective.Basic`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Preadditive/Injective/Basic.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `CategoryTheory.Adjunction.mapInjectivePresentation` | `CategoryTheory.Adjunction.mapProjectivePresentation` | `1 3, 2 4, 5 6` |
-| `CategoryTheory.EnoughInjectives` | `CategoryTheory.EnoughProjectives` |  |
-| `CategoryTheory.Equivalence.injectivePresentationOfMapInjectivePresentation` | `CategoryTheory.Equivalence.projectivePresentationOfMapProjectivePresentation` |  |
-| `CategoryTheory.Injective` | `CategoryTheory.Projective` |  |
-| `CategoryTheory.InjectivePresentation` | `CategoryTheory.ProjectivePresentation` |  |
-| `CategoryTheory.isInjective` | `CategoryTheory.isProjective` |  |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `CategoryTheory.Adjunction.mapInjectivePresentation` | `CategoryTheory.Adjunction.mapProjectivePresentation` |  | yes | `1 3, 2 4, 5 6` |
+| `CategoryTheory.EnoughInjectives` | `CategoryTheory.EnoughProjectives` | 1 – 8 | yes |  |
+| `CategoryTheory.Equivalence.injectivePresentationOfMapInjectivePresentation` | `CategoryTheory.Equivalence.projectivePresentationOfMapProjectivePresentation` |  | yes |  |
+| `CategoryTheory.Injective` | `CategoryTheory.Projective` | 17 – 14 | yes |  |
+| `CategoryTheory.InjectivePresentation` | `CategoryTheory.ProjectivePresentation` | 3 – 0 | yes |  |
+| `CategoryTheory.isInjective` | `CategoryTheory.isProjective` |  | yes |  |
 
 ### [`Mathlib.CategoryTheory.Preadditive.Injective.Preserves`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.Functor.PreservesInjectiveObjects` | `CategoryTheory.Functor.PreservesProjectiveObjects` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.Functor.PreservesInjectiveObjects` | `CategoryTheory.Functor.PreservesProjectiveObjects` | 7 – 3 |  |
 
 ### [`Mathlib.CategoryTheory.WithTerminal.Basic`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/WithTerminal/Basic.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.instInhabitedWithInitial.default` | `CategoryTheory.instInhabitedWithTerminal.default` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.instInhabitedWithInitial.default` | `CategoryTheory.instInhabitedWithTerminal.default` |  |  |
 
 ### [`Mathlib.CategoryTheory.WithTerminal.FinCategory`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/CategoryTheory/WithTerminal/FinCategory.lean)
 
-| definition | dual |
-|---|---|
-| `CategoryTheory.WithInitial.optionEquiv` | `CategoryTheory.WithTerminal.optionEquiv` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `CategoryTheory.WithInitial.optionEquiv` | `CategoryTheory.WithTerminal.optionEquiv` |  | yes |
 
 ### [`Mathlib.Combinatorics.Quiver.Covering`](https://github.com/leanprover-community/mathlib4/blob/6399571e4b113b940d98cb355d26a333b5bddaa8/Mathlib/Combinatorics/Quiver/Covering.lean)
 
-| definition | dual | reorder |
-|---|---|---|
-| `Prefunctor.costar` | `Prefunctor.star` |  |
-| `Quiver.Costar` | `Quiver.Star` |  |
-| `Quiver.Costar.mk` | `Quiver.Star.mk` | `3 4` |
-| `Quiver.symmetrifyCostar` | `Quiver.symmetrifyStar` |  |
+| definition | dual | theorems | in place | reorder |
+|---|---|---|---|---|
+| `Prefunctor.costar` | `Prefunctor.star` |  |  |  |
+| `Quiver.Costar` | `Quiver.Star` |  |  |  |
+| `Quiver.Costar.mk` | `Quiver.Star.mk` |  |  | `3 4` |
+| `Quiver.symmetrifyCostar` | `Quiver.symmetrifyStar` |  |  |  |
 
 ## Lean core and Batteries
 
 ### `Batteries.Data.List.Basic`
 
-| definition | dual |
-|---|---|
-| `List.max!` | `List.min!` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `List.max!` | `List.min!` |  |  |
 
 ### `Init.Data.Array.MinMax`
 
-| definition | dual |
-|---|---|
-| `Array.max` | `Array.min` |
-| `Array.max?` | `Array.min?` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Array.max` | `Array.min` |  |  |
+| `Array.max?` | `Array.min?` |  |  |
 
 ### `Init.Data.List.Basic`
 
-| definition | dual |
-|---|---|
-| `List.max` | `List.min` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `List.max` | `List.min` |  |  |
 
 ### `Init.Data.Order.Opposite`
 
-| definition | dual |
-|---|---|
-| `Max.oppositeMin` | `Min.oppositeMax` |
+| definition | dual | theorems | in place |
+|---|---|---|---|
+| `Max.oppositeMin` | `Min.oppositeMax` |  |  |

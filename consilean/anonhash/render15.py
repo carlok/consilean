@@ -59,12 +59,12 @@ def rule_of(change: dict) -> str:
     return change["causes"][0].split(",")[0] if change["causes"] else ""
 
 
-def run_table(result: dict, title: str) -> list[str]:
+def run_table(result: dict, title: str, left_out: bool = True) -> list[str]:
     lines = [f"## {title}", "", "| change | put in | still there when Mathlib builds | share |", "|---|---:|---:|---:|"]
     for kind, label in (("tag", "tags"), ("theorem", "replaced theorems"), ("link", "links between other theorems, not counted"), ("self", "supporting entries, not counted")):
         if changes := counted(result, kind):
             lines.append(f"| {label} | {len(changes)} | {sum(map(survived, changes))} | {share(changes):.4f} |")
-    back = [c for c in result["changes"] if c["kind"] in ("tag", "theorem") and not survived(c)]
+    back = [c for c in result["changes"][result["start"] :] if c["kind"] in ("tag", "theorem") and not survived(c)]
     compared, size = result["compare"], result["lines"]
     lines += [
         "", f"Builds: {len(result['rounds'])}. The last one is complete.", "",
@@ -79,7 +79,7 @@ def run_table(result: dict, title: str) -> list[str]:
         f"| lines of the deleted theorems | {size['deleted']} |", f"| lines that all changes add | {size['added']} |",
         *([f"| lines that the replacements alone add, an import included | {result['lines_replacements']['added']} |"] if "lines_replacements" in result else []), "",
     ]
-    if left := {reason: n for part in result["left_out"].values() for reason, n in part.items() if n}:
+    if left_out and (left := {reason: n for part in result["left_out"].values() for reason, n in part.items() if n}):
         lines += ["Left out before the run:", "", "| reason | number |", "|---|---:|", *(f"| {reason} | {n} |" for reason, n in sorted(left.items(), key=lambda x: (-x[1], x[0]))), ""]
     if back:
         rules = Counter((c["kind"], rule_of(c)) for c in back)
@@ -146,7 +146,8 @@ def tests(votes: dict, runs: dict[str, dict], limits: tuple[float, float], meta:
     if "main" in runs:
         lines += run_table(runs["main"], "H15: clean links inside Mathlib's files")
     if "wide" in runs:
-        lines += run_table(runs["wide"], "H16: the rest of the clean links, in the whole of Mathlib")
+        lines += run_table(runs["wide"], "H16: the rest of the clean links, in the whole of Mathlib", left_out=False)
+        lines += ["It starts from the last state of the first run of H15. What it leaves out, H15 left out for reasons other than reach.", ""]
         lines += [*wide_extra(runs["wide"], runs["main"]), *lost_lines(runs["wide"], runs["main"])] if "main" in runs else []
     if "second" in runs:
         lines += run_table(runs["second"], "Second run: doubtful links, without a threshold")
@@ -170,7 +171,7 @@ def pairs(votes: dict, runs: dict[str, dict], meta: dict) -> str:
     place = place_of(runs)
     lines = head("Sprint 15: what is known about each link", "tables", meta) + [
         "*For* and *against* count pairs of theorems about the link, by whether `to_dual` makes the second from the first. A failure can have another cause, such as a link that is still missing. "
-        "*In place* says whether Mathlib still builds with the tag in its own file. It was not tried for files on which many others depend. No person has reviewed this list.", "",
+        "*In place* says whether Mathlib still builds with the tag in its own file. It was tried, with all the others together, wherever the file of one definition imports the other's; an empty cell means it was not. No person has reviewed this list.", "",
     ]
     for group in ("clean", "doubtful"):
         rows = [(tuple(p), votes[group]["votes"].get(tuple(p), (0, 0))) for p in votes[group]["links"]]
