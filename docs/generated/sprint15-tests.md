@@ -8,7 +8,7 @@ Predictions and rules are the H14, H15 and H16 amendments in `docs/PREREGISTRATI
 
 | test | prediction | found | |
 |---|---|---:|---|
-| H14: random links that are supported, bound | at most 0.05 | 0.0000 to 0.0078 | held |
+| H14: random links that are supported | at most 0.05 | 0.0000 | held |
 | H15 C: tags that survive | at least 0.90 | 0.8384 | missed |
 | H15 D: replaced theorems that survive | at least 0.60 | 0.9586 | held |
 | H16 E: tags that survive | at least 0.90 | 1.0000 | held |
@@ -22,15 +22,9 @@ A link is supported if at least 3 pairs of theorems count for it, and more than 
 |---|---:|---:|---:|---:|---:|---:|
 | clean | 340 | 67 | 86 | 9 | 178 | 0.1971 |
 | doubtful | 218 | 52 | 45 | 15 | 106 | 0.2385 |
-| random | 258 | 0 | 15 | 32 | 211 | 0.0000 |
+| random | 258 | 0 | 17 | 30 | 211 | 0.0000 |
 
 The counts for the clean and the doubtful links were roughly known before the rule was written. Only the row for random links is a test.
-
-The preregistered run of the random links had not ended. The row for random links is the low bound of the amendment of 21 December 2026: the theorem pairs it leaves out count against every link they mention. With them counted for those links:
-
-| links | number | supported | too few or too mixed | only against | no theorem mentions it | supported share |
-|---|---:|---:|---:|---:|---:|---:|
-| random, high bound | 258 | 2 | 16 | 29 | 211 | 0.0078 |
 
 ## H15: clean links inside Mathlib's files
 

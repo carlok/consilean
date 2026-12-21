@@ -20,14 +20,13 @@
    "random": {
     "links": 258,
     "supported": 0,
-    "too few or too mixed": 15,
-    "only against": 32,
+    "too few or too mixed": 17,
+    "only against": 30,
     "unmentioned": 211,
     "share": 0.0
    }
   },
-  "H14": "held",
-  "H14 high": 0.0078,
+  "H14": true,
   "C": 0.8384,
   "D": 0.9586,
   "C held": false,
@@ -4774,14 +4773,14 @@
    [
     "WeierstrassCurve.Affine.addY",
     "WeierstrassCurve.Affine.negAddY",
-    0,
-    4
+    1,
+    3
    ],
    [
     "WeierstrassCurve.pre\u03a8\u2084",
     "WeierstrassCurve.\u03a8\u2082Sq",
-    0,
-    2
+    1,
+    1
    ],
    [
     "WithZero.semilatticeInf",
