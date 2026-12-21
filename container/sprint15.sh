@@ -9,6 +9,7 @@
 #   sh container/sprint15.sh wide      H16: the rest of the clean links, in the whole of Mathlib, once
 #   sh container/sprint15.sh missing   statements Mathlib lacks, compared with all of Mathlib
 #   sh container/sprint15.sh tables    write docs/generated/sprint15-*.md from the records
+#   sh container/sprint15.sh patch     write the last state of H16 as docs/generated/sprint15-wide.patch
 #
 # Needs the recorded results of Sprints 12 to 14 in corpora/cache/sprint7.
 # The pinned Mathlib is never changed. Copies are Podman volumes named consilean-mathlib-v4.37.1-<name>.
@@ -53,5 +54,6 @@ case "${1:-}" in
     wide) fresh wide first; run 10 28g ro wide $main wide ;;
     missing) run 2 10g ro "" $main missing ;;
     tables) run 2 6g rw "" $main tables ;;
-    *) echo "usage: sh container/sprint15.sh random|bound|gate|first|second|wide|missing|tables" >&2; exit 2 ;;
+    patch) run 1 2g rw wide $main patch ;;
+    *) echo "usage: sh container/sprint15.sh random|bound|gate|first|second|wide|missing|tables|patch" >&2; exit 2 ;;
 esac

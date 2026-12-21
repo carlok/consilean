@@ -1,7 +1,7 @@
 """The plan of H15 and the comparison of two libraries."""
 
 from consilean.anonhash import sprint15
-from consilean.anonhash.inplace import IN, REPLACE, Change, Place
+from consilean.anonhash.inplace import IN, OUT, REPLACE, Change, Place
 
 TEXT = {
     "Mathlib.A": "theorem a : True := trivial\ntheorem b : True :=\n  trivial\n@[simps] def c : Nat := 0\ntheorem a2 : True := trivial",
@@ -65,3 +65,15 @@ def test_the_comparison() -> None:
     assert (found["lost"], found["other_types"], found["another_type"]) == (["d"], ["c"], ["b"])
     assert (found["replaced"], found["same_type"], found["same_variables"]) == (2, 1, 0)
     assert found["bad_axioms"] == {"a": ["bad"]} and found["more_axioms"] == {"a": ["bad"], "b": ["propext"]}
+
+
+def test_a_later_run_keeps_what_survived() -> None:
+    before = [Change("link", "a", "b", "", "Mathlib.A"), Change("tag", "c", "d", "", "Mathlib.A", OUT), Change("theorem", "a", "a2", "", "Mathlib.A", REPLACE)]
+    start, stages = sprint15.on_top(before, [[Change("tag", "c", "d", "", "Mathlib.A")], [Change("link", "b", "a", "", "Mathlib.A"), Change("link", "a", "e", "", "Mathlib.A")]])
+    assert start == [before[0], before[2]]
+    assert stages == [[Change("tag", "c", "d", "", "Mathlib.A")], [Change("link", "a", "e", "", "Mathlib.A")]]
+
+
+def test_a_patch_gets_the_usual_paths() -> None:
+    found = "diff -ruN /pinned/Mathlib/A.lean /mathlib/Mathlib/A.lean\n--- /pinned/Mathlib/A.lean\t2026-01-01 00:00:00\n+++ /mathlib/Mathlib/A.lean\t2026-01-02 00:00:00\n@@ -1 +1 @@\n--- a comment\n"
+    assert sprint15.relabel(found, "/pinned", "/mathlib") == "diff -ruN a/Mathlib/A.lean b/Mathlib/A.lean\n--- a/Mathlib/A.lean\n+++ b/Mathlib/A.lean\n@@ -1 +1 @@\n--- a comment\n"

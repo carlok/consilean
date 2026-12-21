@@ -273,18 +273,28 @@ def first_run() -> None:
     run_in_place("main", source, [tags, theorems], {"tags": why, "theorems": others}, [])
 
 
+def on_top(before: list[Change], stages: list[list[Change]]) -> tuple[list[Change], list[list[Change]]]:
+    """Everything that survived an earlier run, and the stages without the pairs it has already."""
+    start = [c for c in before if c.state != OUT]
+    present = {frozenset(c.names) for c in start}
+    return start, [[c for c in stage if frozenset(c.names) not in present] for stage in stages]
+
+
 def second_run() -> None:
-    """The doubtful links and what only they regenerate, on top of what survived the first run."""
+    """The doubtful links and what only they regenerate, on top of everything that survived the first run.
+
+    A first version left out the links of the first run whose pairs the doubtful theorems mention, to add them again
+    in the second stage. The replacements that needed them failed in the first stage. It is kept as `h15-second-v1`."""
     cache, found = lean.cache_dir(), sprint14.populations()
     source = known_source(cache)
     before = [Change(**c) for c in json.loads((cache / "h15-main-result.json").read_text(encoding="utf-8"))["changes"]]
     tags, why = tag_changes(found, "doubtful", source, {c.source for c in before if c.kind == "self"})
     done = evidence.regenerated(cache / "h12-main")
     rows = [row for row in sprint14.outcomes(cache / "h12-doubtful") if row["kind"] == "pair" and (row["source"], row["target"]) not in done]
-    again = {frozenset((row["source"], row["target"])) for row in rows}
-    start = [c for c in before if c.state != OUT and not (c.kind == "link" and frozenset(c.names) in again)]
+    start, _ = on_top(before, [])
     theorems, others = theorem_changes(rows, source, {n for c in start if c.state == REPLACE for n in c.names})
-    run_in_place("second", source, [tags, theorems], {"tags": why, "theorems": others}, start)
+    start, stages = on_top(before, [tags, theorems])
+    run_in_place("second", source, stages, {"tags": why, "theorems": others}, start)
 
 
 def wide_run() -> None:
@@ -407,9 +417,39 @@ def gate() -> dict:
     return {"rows": rows, "development": [asdict(c) for c in list(changes.values())[4:]], "compare": good, "rounds": rounds, "passed": all(r["expected"] == r["found"] for r in rows)}
 
 
+# The changes as a patch
+
+
+PATCH_HEAD = """The source of the last state of H16 against the pinned Mathlib, written by `sh container/sprint15.sh patch`.
+A program made every change; no person has reviewed them. Applies with `git apply` in a checkout of the pinned revision.
+
+"""
+
+
+def relabel(found: str, old: str, new: str) -> str:
+    """Turns the paths of two directories in the headers of `diff -ruN` into `a/` and `b/`."""
+    lines = []
+    for line in found.splitlines(keepends=True):
+        if line.startswith("diff -ruN "):
+            line = line.replace(f" {old}/", " a/").replace(f" {new}/", " b/")
+        elif line.startswith("--- ") or line.startswith("+++ "):
+            head, rest = line[:4], line[4:].split("\t", 1)[0].rstrip("\n")
+            line = head + rest.replace(f"{old}/", "a/", 1).replace(f"{new}/", "b/", 1) + "\n"
+        lines.append(line)
+    return "".join(lines)
+
+
+def patch() -> None:
+    old, new = os.environ["CONSILEAN_SPRINT15_PINNED"], str(lean.mathlib_dir())
+    found = subprocess.run(["diff", "-ruN", f"{old}/Mathlib", f"{new}/Mathlib"], capture_output=True, text=True)
+    if found.returncode not in (0, 1):
+        raise SystemExit(found.stderr)
+    (repo_root() / "docs" / "generated" / "sprint15-wide.patch").write_text(PATCH_HEAD + relabel(found.stdout, old, new), encoding="utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("random", "bound", "gate", "first", "second", "wide", "missing", "tables"))
+    parser.add_argument("command", choices=("random", "bound", "gate", "first", "second", "wide", "missing", "tables", "patch"))
     command = parser.parse_args().command
     if not lean.in_container():
         raise SystemExit("run this through container/sprint15.sh")
@@ -423,6 +463,8 @@ def main() -> None:
         {"first": first_run, "second": second_run, "wide": wide_run}[command]()
     if command == "missing":
         missing()
+    if command == "patch":
+        patch()
     if command == "tables":
         tables({"mathlib": spec.mathlib, "revision": spec.revision})
     if command == "gate":
