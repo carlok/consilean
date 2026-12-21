@@ -2,6 +2,7 @@
 # Entry point of Sprint 15. Every command runs in Podman without network access.
 #
 #   sh container/sprint15.sh random    H14: the finder and `to_dual` with the random links, once
+#   sh container/sprint15.sh bound     H14: the bound of 21 December 2026, if the random run does not end
 #   sh container/sprint15.sh gate      H15: planted files and development links, in a copy of their own
 #   sh container/sprint15.sh first     H15: clean links and their theorems in Mathlib's source, once
 #   sh container/sprint15.sh second    H15: doubtful links on top of what survived, once
@@ -45,11 +46,12 @@ fresh() {
 main="python -m consilean.anonhash.sprint15"
 case "${1:-}" in
     random) run 5 19g ro "" $main random ;;
+    bound) run 2 8g ro "" $main bound ;;
     gate) fresh gate; run 6 12g ro gate $main gate ;;
     first) fresh first; run 9 28g ro first $main first ;;
     second) fresh second first; run 9 28g ro second $main second ;;
     wide) fresh wide first; run 10 28g ro wide $main wide ;;
     missing) run 2 10g ro "" $main missing ;;
     tables) run 2 6g rw "" $main tables ;;
-    *) echo "usage: sh container/sprint15.sh random|gate|first|second|wide|missing|tables" >&2; exit 2 ;;
+    *) echo "usage: sh container/sprint15.sh random|bound|gate|first|second|wide|missing|tables" >&2; exit 2 ;;
 esac

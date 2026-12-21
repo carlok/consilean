@@ -330,11 +330,21 @@ def tables(meta: dict[str, str]) -> None:
     if (cache / "h15-gates.json").is_file():
         files["sprint15-gates.md"] = render15.gates(json.loads((cache / "h15-gates.json").read_text(encoding="utf-8")), meta)
     runs = {name: json.loads(path.read_text(encoding="utf-8")) for name in ("main", "second", "wide") if (path := cache / f"h15-{name}-result.json").is_file()}
+    if runs:
+        source = known_source(cache)
+        for run in runs.values():
+            final = [Change(**c) for c in run["changes"]]
+            # Replacements alone: the theorems deleted and the attributes that take their place, in files that had none of them.
+            run["lines_replacements"] = lines_saved([c for c in final if c.kind == "theorem"], source)
+    high = None
     if (cache / "h14-random.json").is_file():
         votes = evidence.votes()
-        files["sprint15-tests.md"] = render15.tests(votes, runs, limits, meta)
+    elif (cache / "h14b-random.json").is_file():
+        votes, high = evidence.bound()
+    if (cache / "h14-random.json").is_file() or high is not None:
+        files["sprint15-tests.md"] = render15.tests(votes, runs, limits, meta, high)
         files["sprint15-pairs.md"] = render15.pairs(votes, runs, meta)
-        scores = render15.scores(votes, runs, limits)
+        scores = render15.scores(votes, runs, limits, high)
         print(json.dumps(scores, indent=1))
         plain = {name: [[*pair, *group["votes"].get(pair, (0, 0))] for pair in group["links"]] for name, group in votes.items()}
         files["sprint15-tests.json"] = json.dumps({"scores": scores, "votes": plain, "runs": runs}, indent=1) + "\n"
@@ -399,7 +409,7 @@ def gate() -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("random", "gate", "first", "second", "wide", "missing", "tables"))
+    parser.add_argument("command", choices=("random", "bound", "gate", "first", "second", "wide", "missing", "tables"))
     command = parser.parse_args().command
     if not lean.in_container():
         raise SystemExit("run this through container/sprint15.sh")
@@ -407,6 +417,8 @@ def main() -> None:
     lean.require_pin(spec)
     if command == "random":
         evidence.random_run(spec.namespace)
+    if command == "bound":
+        evidence.random_bound()
     if command in ("first", "second", "wide"):
         {"first": first_run, "second": second_run, "wide": wide_run}[command]()
     if command == "missing":

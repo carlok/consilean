@@ -40,9 +40,13 @@ def share(changes: list[dict]) -> float:
     return round(sum(map(survived, changes)) / len(changes), 4) if changes else 0.0
 
 
-def scores(votes: dict, runs: dict[str, dict], limits: tuple[float, float]) -> dict:
+def scores(votes: dict, runs: dict[str, dict], limits: tuple[float, float], high: dict | None = None) -> dict:
+    """With `high`, `votes` is the low bound of the amendment of 21 December 2026 and `high` the high one."""
     table = evidence.summary(votes)
     found: dict = {"evidence": table, "H14": table["random"]["share"] <= evidence.AT_MOST}
+    if high is not None:
+        top = evidence.summary(high)["random"]["share"]
+        found |= {"H14 high": top, "H14": "held" if top <= evidence.AT_MOST else "missed" if table["random"]["share"] > evidence.AT_MOST else "undecided"}
     for run, (a, b) in (("main", "CD"), ("wide", "EF")):
         if run in runs:
             tags, theorems = (counted(runs[run], kind) for kind in ("tag", "theorem"))
@@ -72,7 +76,8 @@ def run_table(result: dict, title: str) -> list[str]:
         f"| of those, with the same names of variables too | {compared['same_variables']} |",
         f"| generated theorems with an axiom that the one written by hand does not use | {len(compared['more_axioms'])} |",
         f"| generated theorems with an axiom other than Lean's usual ones | {len(compared['bad_axioms'])} |",
-        f"| lines of the deleted theorems | {size['deleted']} |", f"| lines that all changes add | {size['added']} |", "",
+        f"| lines of the deleted theorems | {size['deleted']} |", f"| lines that all changes add | {size['added']} |",
+        *([f"| lines that the replacements alone add, an import included | {result['lines_replacements']['added']} |"] if "lines_replacements" in result else []), "",
     ]
     if left := {reason: n for part in result["left_out"].values() for reason, n in part.items() if n}:
         lines += ["Left out before the run:", "", "| reason | number |", "|---|---:|", *(f"| {reason} | {n} |" for reason, n in sorted(left.items(), key=lambda x: (-x[1], x[0]))), ""]
@@ -84,24 +89,38 @@ def run_table(result: dict, title: str) -> list[str]:
     return lines
 
 
+def undone(later: dict, main: dict) -> list[dict]:
+    """Changes of the first run that a later run, which started from them, took back."""
+    before = {(c["kind"], c["source"], c["target"]): c for c in main["changes"]}
+    return [c for c in later["changes"][: later["start"]] if len(c["causes"]) > len(before[c["kind"], c["source"], c["target"]]["causes"])]
+
+
 def wide_extra(wide: dict, main: dict) -> list[str]:
     """What H16 reports without a threshold."""
     gone = {(c["source"], c["target"]) for c in counted(main, "tag") if not survived(c)}
     again = [c for c in counted(wide, "tag") if (c["source"], c["target"]) in gone]
-    before = {(c["kind"], c["source"], c["target"]): c for c in main["changes"]}
-    lost = [c for c in wide["changes"][: wide["start"]] if len(c["causes"]) > len(before[c["kind"], c["source"], c["target"]]["causes"])]
     return [
         "| reported without a threshold | |", "|---|---:|",
         f"| tags taken back by H15 and tried again | {len(again)} |", f"| of those, still there now | {sum(map(survived, again))} |",
-        f"| changes of the first run of H15 taken back because of the new ones | {len(lost)} |", "",
+        f"| changes of the first run of H15 taken back because of the new ones | {len(undone(wide, main))} |", "",
     ]
 
 
-def tests(votes: dict, runs: dict[str, dict], limits: tuple[float, float], meta: dict) -> str:
-    found = scores(votes, runs, limits)
+def lost_lines(later: dict, main: dict) -> list[str]:
+    lost = Counter(c["kind"] for c in undone(later, main))
+    if not lost:
+        return ["No change of the first run was taken back.", ""]
+    return ["Changes of the first run that this run took back:", "", "| change | number |", "|---|---:|", *(f"| {kind} | {n} |" for kind, n in sorted(lost.items())), ""]
+
+
+def tests(votes: dict, runs: dict[str, dict], limits: tuple[float, float], meta: dict, high: dict | None = None) -> str:
+    found = scores(votes, runs, limits, high)
     table = found["evidence"]
-    lines = head("Sprint 15 results", "tables", meta) + ["Predictions and rules are the H14 and H15 amendments in `docs/PREREGISTRATION.md`.", "", "| test | prediction | found | |", "|---|---|---:|---|"]
-    lines.append(f"| H14: random links that are supported | at most {evidence.AT_MOST:.2f} | {table['random']['share']:.4f} | {said(found['H14'])} |")
+    lines = head("Sprint 15 results", "tables", meta) + ["Predictions and rules are the H14, H15 and H16 amendments in `docs/PREREGISTRATION.md`.", "", "| test | prediction | found | |", "|---|---|---:|---|"]
+    if high is None:
+        lines.append(f"| H14: random links that are supported | at most {evidence.AT_MOST:.2f} | {table['random']['share']:.4f} | {said(found['H14'])} |")
+    else:
+        lines.append(f"| H14: random links that are supported, bound | at most {evidence.AT_MOST:.2f} | {table['random']['share']:.4f} to {found['H14 high']:.4f} | {found['H14']} |")
     for run, (a, b), name in (("main", "CD", "H15"), ("wide", "EF", "H16")):
         if run in runs:
             void = "void" if runs[run]["void"] else ""
@@ -116,13 +135,22 @@ def tests(votes: dict, runs: dict[str, dict], limits: tuple[float, float], meta:
         *(f"| {label} | {t['links']} | {t['supported']} | {t['too few or too mixed']} | {t['only against']} | {t['unmentioned']} | {t['share']:.4f} |" for key, label in GROUPS.items() for t in (table[key],)), "",
         "The counts for the clean and the doubtful links were roughly known before the rule was written. Only the row for random links is a test.", "",
     ]
+    if high is not None:
+        t = evidence.summary(high)["random"]
+        lines += [
+            "The preregistered run of the random links had not ended. The row for random links is the low bound of the amendment of 21 December 2026: "
+            "the theorem pairs it leaves out count against every link they mention. With them counted for those links:", "",
+            "| links | number | supported | too few or too mixed | only against | no theorem mentions it | supported share |", "|---|---:|---:|---:|---:|---:|---:|",
+            f"| random, high bound | {t['links']} | {t['supported']} | {t['too few or too mixed']} | {t['only against']} | {t['unmentioned']} | {t['share']:.4f} |", "",
+        ]
     if "main" in runs:
         lines += run_table(runs["main"], "H15: clean links inside Mathlib's files")
     if "wide" in runs:
         lines += run_table(runs["wide"], "H16: the rest of the clean links, in the whole of Mathlib")
-        lines += wide_extra(runs["wide"], runs["main"]) if "main" in runs else []
+        lines += [*wide_extra(runs["wide"], runs["main"]), *lost_lines(runs["wide"], runs["main"])] if "main" in runs else []
     if "second" in runs:
         lines += run_table(runs["second"], "Second run: doubtful links, without a threshold")
+        lines += lost_lines(runs["second"], runs["main"]) if "main" in runs else []
         good = {tuple(p) for p in votes["doubtful"]["links"] if evidence.supported(*votes["doubtful"]["votes"].get(tuple(p), (0, 0)))}
         tags = counted(runs["second"], "tag")
         parts = [("supported by H14", [c for c in tags if (c["source"], c["target"]) in good]), ("not supported", [c for c in tags if (c["source"], c["target"]) not in good])]

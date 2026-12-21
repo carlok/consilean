@@ -60,6 +60,26 @@ def random_run(namespace: str) -> None:
     sprint11.save(cache / "h14-random.json", {"links": len(rows), "pairs": len(theorems), "steps": steps})
 
 
+SLOW = ("WeierstrassCurve.", "FormalGroup.")  # Theorem pairs that the bound of 21 December 2026 leaves out.
+
+
+def slow(task: list[str]) -> bool:
+    return task[1] == "pair" and any(name.startswith(SLOW) for name in task[2:4])
+
+
+def random_bound() -> None:
+    """The bound for H14: the same steps as `random_run`, without the slow theorem pairs. Its links and holes are reused."""
+    cache = lean.cache_dir()
+    sprint13.once(cache / "h14b-random.json")
+    tasks = [line.split("\t") for line in (cache / "h14-random.tasks").read_text(encoding="utf-8").splitlines() if line]
+    kept = [tuple(task) for task in tasks if not slow(task)]
+    steps = [sprint14.use_links(kept, cache / "h14b-random"), sprint14.use_links([task for task in kept if task[1] == "pair"], cache / "h14b-random-none")]
+    if not (cache / "h14-rest-none").is_file():
+        steps.append(rest_without_links(cache))
+    left = [{"kind": "pair", "source": task[2], "target": task[3]} for task in tasks if slow(task)]
+    sprint11.save(cache / "h14b-random.json", {"left_out": left, "pairs": sum(task[1] == "pair" for task in kept), "steps": steps})
+
+
 def rest_without_links(cache: Path) -> lean.Step:
     """The theorem pairs that only the doubtful links reach, with no learned link. Sprint 14 did not need this."""
     rest = {tuple(pair) for pair in json.loads((cache / "h12-score.json").read_text(encoding="utf-8"))["rest"]}
@@ -108,19 +128,28 @@ def regenerated(path: Path) -> set[Pair]:
     return {(row["source"], row["target"]) for row in sprint14.outcomes(path) if row["kind"] == "pair" and row["same"] == "same"}
 
 
-def votes() -> dict[str, dict]:
-    """The votes for the clean, the doubtful and the random links. The slow part is kept in the cache."""
+def votes(random: str = "h14-random", extra: tuple[dict[str, str], ...] = ()) -> dict[str, dict]:
+    """The votes for the clean, the doubtful and the random links. The slow part is kept in the cache.
+
+    `random` names the run of the random links, and `extra` adds made-up outcomes to it, for the bound."""
     cache, found = lean.cache_dir(), sprint14.populations()
     library, groups = found["library"], {name: set(found["groups"][name]) for name in ("clean", "doubtful")}
     groups["random"] = {(row["source"], row["target"]) for row in random_links(cache)}
-    runs = {"clean": ("h12-main", ("h12-none",)), "doubtful": ("h12-doubtful", ("h12-none", "h14-rest-none")), "random": ("h14-random", ("h14-random-none",))}
+    runs = {"clean": ("h12-main", ("h12-none",)), "doubtful": ("h12-doubtful", ("h12-none", "h14-rest-none")), "random": (random, (f"{random}-none",))}
     result = {}
     for name, (run, without) in runs.items():
         inside = statements(cache, groups[name], name)
         of = owners(library, groups[name], {used for uses in inside.values() for used in uses})
         free = set().union(*(regenerated(cache / path) for path in without))
-        result[name] = {"links": sorted(groups[name]), "votes": count(sprint14.outcomes(cache / run), free, inside, of)}
+        rows = [*sprint14.outcomes(cache / run), *(extra if name == "random" else ())]
+        result[name] = {"links": sorted(groups[name]), "votes": count(rows, free, inside, of)}
     return result
+
+
+def bound() -> tuple[dict, dict]:
+    """The votes with the slow pairs counted against every link they mention, and for it."""
+    left = json.loads((lean.cache_dir() / "h14b-random.json").read_text(encoding="utf-8"))["left_out"]
+    return tuple(votes("h14b-random", tuple({**row, "same": same} for row in left)) for same in ("other", "same"))
 
 
 def summary(found: dict[str, dict]) -> dict[str, dict]:

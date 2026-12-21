@@ -46,9 +46,12 @@ where
 def same (a b : ConstantInfo) : MetaM Bool := do
   try return (← withoutModifyingState (gives a b)) && (← withoutModifyingState (gives b a)) catch _ => return false
 
-/-- The constants of a statement, without order or repetition. -/
-def speaksOf (type : Expr) : UInt64 :=
-  let names := type.getUsedConstants.map fun n => if n == ``GE.ge then ``LE.le else if n == ``GT.gt then ``LT.lt else n
+/-- The constants of a statement, without order or repetition. Theorems and instances are left out. In a statement theorems
+stand inside proofs, such as the proof in `⟨min a x, min_le_left a x⟩`, and instances can reach the same class by another
+path, such as `SemilatticeSup.toPartialOrder` for `SemilatticeInf.toPartialOrder`. Two statements can differ there and
+still be the same. -/
+def speaksOf (leftOut : Name → Bool) (type : Expr) : UInt64 :=
+  let names := type.getUsedConstants.filter (!leftOut ·) |>.map fun n => if n == ``GE.ge then ``LE.le else if n == ``GT.gt then ``LT.lt else n
   let names := names.foldl (init := ({} : NameSet)) (·.insert ·)
   names.foldl (init := 7) fun h n => mixHash h (hash n)
 
@@ -62,6 +65,11 @@ run_meta do
   let wanted := (← IO.FS.lines list).map (·.splitOn "\t") |>.filter (·.length == 2)
   let texts := wanted.foldl (init := (∅ : Std.HashSet String)) fun s row => s.insert row[0]!
   let env ← getEnv
+  let leftOut := fun n => match env.find? n with
+    | some (.thmInfo _) => true
+    | some _ => isInstanceCore env n
+    | none => (duals[n.toString]?.map (· matches .thmInfo _)).getD false
+  let speaksOf := speaksOf leftOut
   let mut sources : Std.HashMap String ConstantInfo := ∅
   let mut near : Std.HashMap UInt64 (Array ConstantInfo) := ∅
   for row in wanted do

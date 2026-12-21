@@ -60,6 +60,16 @@ def test_the_wide_run() -> None:
     text = render15.tests(VOTES, {"main": MAIN, "wide": WIDE}, (0.9, 0.5), META)
     assert "| H16 E: tags that survive | at least 0.90 | 0.5000 | missed |" in text
     assert "| tags taken back by H15 and tried again | 1 |" in text and "| of those, still there now | 1 |" in text
-    assert "| changes of the first run of H15 taken back because of the new ones | 1 |" in text
+    assert "| changes of the first run of H15 taken back because of the new ones | 1 |" in text and "| tag | 1 |" in text
     assert render15.place_of({"main": MAIN, "wide": WIDE})[("A", "B")] == "taken back"
     assert render15.place_of({"main": MAIN, "wide": WIDE})[("C", "D")] == "works"
+
+
+def test_the_bound_of_h14() -> None:
+    high = {**VOTES, "random": {"links": VOTES["random"]["links"], "votes": {("r0", "s0"): [3, 0]}}}
+    found = render15.scores(VOTES, {}, (0.9, 0.5), high)
+    assert (found["H14 high"], found["H14"]) == (0.1, "undecided")
+    assert render15.scores(VOTES, {}, (0.9, 0.5), VOTES)["H14"] == "held"
+    text = render15.tests(VOTES, {}, (0.9, 0.5), META, high)
+    assert "| H14: random links that are supported, bound | at most 0.05 | 0.0000 to 0.1000 | undecided |" in text
+    assert "| random, high bound | 10 | 1 | 0 | 0 | 9 | 0.1000 |" in text

@@ -40,3 +40,8 @@ def test_summary_counts_every_link_once() -> None:
 def test_links_are_written_both_ways(tmp_path: Path) -> None:
     evidence.write_links([{"source": "a", "target": "b", "found_order": "1 2"}], tmp_path / "x")
     assert (tmp_path / "x.links").read_text().splitlines()[1:] == ["a\tb\t1 2\t0", "b\ta\t1 2\t0"]
+
+
+def test_slow_pairs_are_named_by_their_prefix() -> None:
+    assert evidence.slow(["4", "pair", "WeierstrassCurve.a", "b", ""]) and evidence.slow(["4", "pair", "a", "FormalGroup.b", ""])
+    assert not evidence.slow(["1", "link", "WeierstrassCurve.a", "b", ""]) and not evidence.slow(["4", "pair", "a", "b", ""])
