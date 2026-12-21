@@ -132,7 +132,7 @@ Changes of the first run that this run took back:
 |---|---:|---:|---:|
 | tags | 162 | 157 | 0.9691 |
 | replaced theorems | 91 | 67 | 0.7363 |
-| links between other theorems, not counted | 323 | 291 | 0.9009 |
+| links between other theorems, not counted | 234 | 202 | 0.8632 |
 | supporting entries, not counted | 4 | 4 | 1.0000 |
 
 Builds: 10. The last one is complete.
@@ -141,14 +141,14 @@ Builds: 10. The last one is complete.
 |---|---:|
 | declarations of the pinned library that are missing | 0 |
 | other declarations with another type | 8 |
-| generated theorems | 178 |
-| of those, with exactly the type of the one written by hand | 138 |
-| of those, with the same names of variables too | 134 |
+| generated theorems | 206 |
+| of those, with exactly the type of the one written by hand | 166 |
+| of those, with the same names of variables too | 160 |
 | generated theorems with an axiom that the one written by hand does not use | 1 |
 | generated theorems with an axiom other than Lean's usual ones | 0 |
-| lines of the deleted theorems | 617 |
-| lines that all changes add | 1775 |
-| lines that the replacements alone add, an import included | 317 |
+| lines of the deleted theorems | 712 |
+| lines that all changes add | 1750 |
+| lines that the replacements alone add, an import included | 292 |
 
 Left out before the run:
 
@@ -172,13 +172,9 @@ Files with errors, over all builds, by the rule that treated them:
 
 | rule | files |
 |---|---:|
-| 1 | 31 |
+| 1 | 25 |
 
-Changes of the first run that this run took back:
-
-| change | number |
-|---|---:|
-| theorem | 28 |
+No change of the first run was taken back.
 
 | doubtful tags | put in | still there | share |
 |---|---:|---:|---:|

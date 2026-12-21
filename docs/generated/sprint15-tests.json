@@ -11397,7 +11397,7 @@
    }
   },
   "second": {
-   "start": 523,
+   "start": 612,
    "changes": [
     {
      "kind": "tag",
@@ -13182,6 +13182,15 @@
      "causes": []
     },
     {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.instIsStableUnderRetractsFunctorPreservesColimit",
+     "target": "CategoryTheory.ObjectProperty.instIsStableUnderRetractsFunctorPreservesLimit",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits",
+     "state": "in",
+     "causes": []
+    },
+    {
      "kind": "theorem",
      "source": "CategoryTheory.ObjectProperty.preservesLimitsOfShape_iff",
      "target": "CategoryTheory.ObjectProperty.preservesColimitsOfShape_iff",
@@ -13201,6 +13210,24 @@
     },
     {
      "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.instIsClosedUnderIsomorphismsFunctorPreservesColimitsOfShape",
+     "target": "CategoryTheory.ObjectProperty.instIsClosedUnderIsomorphismsFunctorPreservesLimitsOfShape",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.instIsStableUnderRetractsFunctorPreservesColimitsOfShape",
+     "target": "CategoryTheory.ObjectProperty.instIsStableUnderRetractsFunctorPreservesLimitsOfShape",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "CategoryTheory.ObjectProperty.instIsClosedUnderIsomorphismsFunctorPreservesFiniteColimits",
      "target": "CategoryTheory.ObjectProperty.instIsClosedUnderIsomorphismsFunctorPreservesFiniteLimits",
      "order": "",
@@ -13215,6 +13242,15 @@
      "order": "",
      "module": "Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits",
      "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.instIsStableUnderRetractsFunctorPreservesFiniteColimits",
+     "target": "CategoryTheory.ObjectProperty.instIsStableUnderRetractsFunctorPreservesFiniteLimits",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits",
+     "state": "in",
      "causes": []
     },
     {
@@ -13257,6 +13293,15 @@
      "kind": "link",
      "source": "CoheytingHomClass.toBoundedLatticeHomClass",
      "target": "HeytingHomClass.toBoundedLatticeHomClass",
+     "order": "",
+     "module": "Mathlib.Order.Heyting.Hom",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "BiheytingHomClass.toCoheytingHomClass",
+     "target": "BiheytingHomClass.toHeytingHomClass",
      "order": "",
      "module": "Mathlib.Order.Heyting.Hom",
      "state": "in",
@@ -13352,6 +13397,15 @@
      "order": "",
      "module": "Mathlib.CategoryTheory.Limits.Shapes.StrictInitial",
      "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Limits.instHasStrictInitialObjectsOfIsThin",
+     "target": "CategoryTheory.Limits.instHasStrictTerminalObjectsOfIsThin",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Limits.Shapes.StrictInitial",
+     "state": "in",
      "causes": []
     },
     {
@@ -13497,6 +13551,15 @@
     },
     {
      "kind": "link",
+     "source": "CategoryTheory.Limits.pullback.isIso_diagonal_iff",
+     "target": "CategoryTheory.Limits.pushout.isIso_codiagonal_iff",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Limits.Shapes.Diagonal",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "CategoryTheory.Functor.LeftExtension.mk_hom",
      "target": "CategoryTheory.Functor.RightExtension.mk_hom",
      "order": "",
@@ -13578,6 +13641,15 @@
     },
     {
      "kind": "link",
+     "source": "CategoryTheory.Functor.instIsLeftKanExtensionCompWhiskerLeftOfIsIso",
+     "target": "CategoryTheory.Functor.instIsRightKanExtensionCompWhiskerLeftOfIsIso",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "CategoryTheory.Functor.leftKanExtensionUniqueOfIso_hom",
      "target": "CategoryTheory.Functor.rightKanExtensionUniqueOfIso_inv",
      "order": "",
@@ -13607,6 +13679,15 @@
      "kind": "link",
      "source": "CategoryTheory.Functor.leftKanExtensionUnique_inv",
      "target": "CategoryTheory.Functor.rightKanExtensionUnique_hom",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.isLeftKanExtension_iff_isIso",
+     "target": "CategoryTheory.Functor.isRightKanExtension_iff_isIso",
      "order": "",
      "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
      "state": "in",
@@ -13650,6 +13731,15 @@
     },
     {
      "kind": "link",
+     "source": "CategoryTheory.Functor.LeftExtension.postcomp\u2081_obj_hom_app",
+     "target": "CategoryTheory.Functor.RightExtension.postcomp\u2081_obj_hom_app",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "CategoryTheory.Functor.LeftExtension.postcomp\u2081_obj_left",
      "target": "CategoryTheory.Functor.RightExtension.postcomp\u2081_obj_right",
      "order": "",
@@ -13679,6 +13769,33 @@
      "kind": "link",
      "source": "CategoryTheory.Functor.instIsEquivalenceLeftExtensionPostcomp\u2081OfIsIso",
      "target": "CategoryTheory.Functor.instIsEquivalenceRightExtensionPostcomp\u2081OfIsIso",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.hasLeftExtension_iff_postcomp\u2081",
+     "target": "CategoryTheory.Functor.hasRightExtension_iff_postcomp\u2081",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.instIsLeftKanExtensionCompWhiskerRightOfIsIso",
+     "target": "CategoryTheory.Functor.instIsRightKanExtensionCompWhiskerRightOfIsIso",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.LeftExtension.postcompose\u2082_obj_hom_app",
+     "target": "CategoryTheory.Functor.RightExtension.postcompose\u2082_obj_hom_app",
      "order": "",
      "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
      "state": "in",
@@ -13722,6 +13839,15 @@
     },
     {
      "kind": "link",
+     "source": "CategoryTheory.Functor.LeftExtension.precomp_obj_hom_app",
+     "target": "CategoryTheory.Functor.RightExtension.precomp_obj_hom_app",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "CategoryTheory.Functor.LeftExtension.precomp_obj_left",
      "target": "CategoryTheory.Functor.RightExtension.precomp_obj_right",
      "order": "",
@@ -13742,6 +13868,51 @@
      "kind": "link",
      "source": "CategoryTheory.Functor.instIsEquivalenceLeftExtensionCompPrecomp",
      "target": "CategoryTheory.Functor.instIsEquivalenceRightExtensionCompPrecomp",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.isLeftKanExtension_iff_precomp",
+     "target": "CategoryTheory.Functor.isRightKanExtension_iff_precomp",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.hasLeftExtension_iff_of_iso\u2081",
+     "target": "CategoryTheory.Functor.hasRightExtension_iff_of_iso\u2081",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.hasLeftExtension_iff_of_iso\u2082",
+     "target": "CategoryTheory.Functor.hasRightExtension_iff_of_iso\u2082",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.instIsLeftKanExtensionCompOfIsIso",
+     "target": "CategoryTheory.Functor.instIsRightKanExtensionCompOfIsIso",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.isLeftKanExtension_postcompose\u2082_iff",
+     "target": "CategoryTheory.Functor.isRightKanExtension_postcompose\u2082_iff",
      "order": "",
      "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
      "state": "in",
@@ -13802,15 +13973,31 @@
      "causes": []
     },
     {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.hasPointwiseLeftKanExtensionAt_of_equivalence",
+     "target": "CategoryTheory.Functor.hasPointwiseRightKanExtensionAt_of_equivalence",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Pointwise",
+     "state": "in",
+     "causes": []
+    },
+    {
      "kind": "theorem",
      "source": "CategoryTheory.Functor.hasPointwiseLeftKanExtensionAt_iff_of_equivalence",
      "target": "CategoryTheory.Functor.hasPointwiseRightKanExtensionAt_iff_of_equivalence",
      "order": "",
      "module": "Mathlib.CategoryTheory.Functor.KanExtension.Pointwise",
+     "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.HasPointwiseLeftKanExtensionAt.of_natIso",
+     "target": "CategoryTheory.Functor.HasPointwiseRightKanExtensionAt.of_natIso",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Pointwise",
      "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Functor.KanExtension.Pointwise: `@[to_dual]` failed to add declaration `hasPointwiseRightKanExtensionAt_iff_of_equivalence`."
-     ]
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -13931,6 +14118,15 @@
     },
     {
      "kind": "link",
+     "source": "CategoryTheory.Functor.instHasLeftKanExtension",
+     "target": "CategoryTheory.Functor.instHasRightKanExtension",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Pointwise",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "CategoryTheory.Functor.costructuredArrowMapCocone_pt",
      "target": "CategoryTheory.Functor.structuredArrowMapCone_pt",
      "order": "",
@@ -13940,8 +14136,53 @@
     },
     {
      "kind": "link",
+     "source": "CategoryTheory.limitCompWhiskeringRightIsoLimitComp_inv_\u03c0",
+     "target": "CategoryTheory.\u03b9_colimitCompWhiskeringRightIsoColimitComp_hom",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.limitCompWhiskeringRightIsoLimitComp_hom_whiskerRight_\u03c0",
+     "target": "CategoryTheory.whiskerRight_\u03b9_colimitCompWhiskeringRightIsoColimitComp_inv",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "CategoryTheory.HasExactColimitsOfShape.preservesFiniteLimits",
      "target": "CategoryTheory.HasExactLimitsOfShape.preservesFiniteColimits",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.HasExactColimitsOfShape.domain_of_functor",
+     "target": "CategoryTheory.HasExactLimitsOfShape.domain_of_functor",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.HasExactColimitsOfShape.of_domain_equivalence",
+     "target": "CategoryTheory.HasExactLimitsOfShape.of_domain_equivalence",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.HasExactColimitsOfShape.of_codomain_equivalence",
+     "target": "CategoryTheory.HasExactLimitsOfShape.of_codomain_equivalence",
      "order": "",
      "module": "Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape",
      "state": "in",
@@ -14029,20 +14270,90 @@
      "causes": []
     },
     {
+     "kind": "link",
+     "source": "CategoryTheory.Injective.instProd",
+     "target": "CategoryTheory.Projective.instCoprod",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Injective.instBiprod",
+     "target": "CategoryTheory.Projective.instBiprod",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Injective.instProjectiveUnopOfOpposite",
+     "target": "CategoryTheory.Injective.instUnopOfProjectiveOpposite",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Injective.instOppositeOpOfProjective",
+     "target": "CategoryTheory.Injective.instProjectiveOppositeOp",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
      "kind": "theorem",
      "source": "CategoryTheory.Injective.injective_iff_projective_op",
      "target": "CategoryTheory.Injective.projective_iff_injective_op",
      "order": "",
      "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
+     "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Injective.instEnoughInjectivesOppositeOfEnoughProjectives",
+     "target": "CategoryTheory.Injective.instEnoughProjectivesOppositeOfEnoughInjectives",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
      "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Preadditive.Injective.Basic: `@[to_dual]` failed to add declaration `projective_iff_injective_op`."
-     ]
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Injective.enoughInjectives_of_enoughProjectives_op",
+     "target": "CategoryTheory.Injective.enoughProjectives_of_enoughInjectives_op",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
+     "state": "in",
+     "causes": []
     },
     {
      "kind": "link",
      "source": "CategoryTheory.Functor.injective_of_map_injective",
      "target": "CategoryTheory.Functor.projective_of_map_projective",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Equivalence.map_injective_iff",
+     "target": "CategoryTheory.Equivalence.map_projective_iff",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Equivalence.enoughInjectives_iff",
+     "target": "CategoryTheory.Equivalence.enoughProjectives_iff",
      "order": "",
      "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
      "state": "in",
@@ -14076,15 +14387,58 @@
      "causes": []
     },
     {
+     "kind": "link",
+     "source": "CategoryTheory.hasExactColimitsOfShape_discrete_finite",
+     "target": "CategoryTheory.hasExactLimitsOfShape_discrete_finite",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.hasExactColimitsOfShape_of_preservesMono",
+     "target": "CategoryTheory.hasExactLimitsOfShape_of_preservesEpi",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.IsCoseparating.of_equivalence",
+     "target": "CategoryTheory.ObjectProperty.IsSeparating.of_equivalence",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.isCoseparating_op_iff",
+     "target": "CategoryTheory.ObjectProperty.isSeparating_op_iff",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
      "kind": "theorem",
      "source": "CategoryTheory.ObjectProperty.isCoseparating_unop_iff",
      "target": "CategoryTheory.ObjectProperty.isSeparating_unop_iff",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.isCodetecting_op_iff",
+     "target": "CategoryTheory.ObjectProperty.isDetecting_op_iff",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
      "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14092,10 +14446,44 @@
      "target": "CategoryTheory.ObjectProperty.isCodetecting_unop_iff",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.IsCoseparating.strictMap_rightAdjoint",
+     "target": "CategoryTheory.ObjectProperty.IsSeparating.strictMap_leftAdjoint",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
      "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.IsCodetecting.isCoseparating",
+     "target": "CategoryTheory.ObjectProperty.IsDetecting.isSeparating",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.IsCoseparating.epi_iff",
+     "target": "CategoryTheory.ObjectProperty.IsSeparating.mono_iff",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.IsCoseparating.isCodetecting",
+     "target": "CategoryTheory.ObjectProperty.IsSeparating.isDetecting",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "in",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14103,10 +14491,26 @@
      "target": "CategoryTheory.ObjectProperty.isCodetecting_iff_isCoseparating",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.IsCoseparating.mk_of_exists_mono",
+     "target": "CategoryTheory.ObjectProperty.IsSeparating.mk_of_exists_epi",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
      "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.CostructuredArrow.isSeparating_inverseImage_proj",
+     "target": "CategoryTheory.StructuredArrow.isCoseparating_inverseImage_proj",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "in",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14123,10 +14527,8 @@
      "target": "CategoryTheory.IsCoseparator.rightAdjoint_obj",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14134,10 +14536,8 @@
      "target": "CategoryTheory.isCoseparator_op_iff",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14145,10 +14545,8 @@
      "target": "CategoryTheory.isSeparator_unop_iff",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14156,10 +14554,8 @@
      "target": "CategoryTheory.isCodetector_op_iff",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14167,10 +14563,8 @@
      "target": "CategoryTheory.isDetector_unop_iff",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14178,10 +14572,8 @@
      "target": "CategoryTheory.IsCodetector.isCoseparator",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14189,10 +14581,53 @@
      "target": "CategoryTheory.IsCoseparator.isCodetector",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.IsCoseparator.def",
+     "target": "CategoryTheory.IsSeparator.def",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
      "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.IsCodetector.def",
+     "target": "CategoryTheory.IsDetector.def",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.isCoseparator_iff_mono",
+     "target": "CategoryTheory.isSeparator_iff_epi",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.isCoseparator_of_isLimit_fan",
+     "target": "CategoryTheory.isSeparator_of_isColimit_cofan",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.isCoseparator_iff_of_isLimit_fan",
+     "target": "CategoryTheory.isSeparator_iff_of_isColimit_cofan",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "in",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14200,10 +14635,8 @@
      "target": "CategoryTheory.isCoseparator_pi",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14211,10 +14644,35 @@
      "target": "CategoryTheory.isCoseparator_prod",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.isCoseparator_prod_of_isCoseparator_left",
+     "target": "CategoryTheory.isSeparator_coprod_of_isSeparator_left",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
      "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.isCoseparator_prod_of_isCoseparator_right",
+     "target": "CategoryTheory.isSeparator_coprod_of_isSeparator_right",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.isCoseparator_pi_of_isCoseparator",
+     "target": "CategoryTheory.isSeparator_sigma_of_isSeparator",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Basic",
+     "state": "in",
+     "causes": []
     },
     {
      "kind": "link",
@@ -14249,10 +14707,8 @@
      "target": "CategoryTheory.isCodetector_coseparator",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14269,10 +14725,8 @@
      "target": "CategoryTheory.isCoseparator_codetector",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14280,10 +14734,8 @@
      "target": "CategoryTheory.HasCoseparator.hasCodetector",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14291,10 +14743,8 @@
      "target": "CategoryTheory.HasCodetector.hasCoseparator",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14311,10 +14761,8 @@
      "target": "CategoryTheory.hasCoseparator_op_iff",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14322,10 +14770,8 @@
      "target": "CategoryTheory.hasCodetector_op_iff",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "link",
@@ -14342,10 +14788,8 @@
      "target": "CategoryTheory.HasCoseparator.hasSeparator_of_hasCoseparator_op",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "link",
@@ -14362,10 +14806,8 @@
      "target": "CategoryTheory.HasCodetector.hasDetector_of_hasCodetector_op",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14373,10 +14815,8 @@
      "target": "CategoryTheory.HasCoseparator.of_adjunction",
      "order": "",
      "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Generator.Basic: `@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "link",
@@ -14403,6 +14843,24 @@
      "order": "",
      "module": "Mathlib.CategoryTheory.ObjectProperty.EpiMono",
      "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.instIsClosedUnderIsomorphisms",
+     "target": "CategoryTheory.ObjectProperty.instIsClosedUnderIsomorphisms_1",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.ObjectProperty.EpiMono",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.prop_X\u2081_of_shortExact",
+     "target": "CategoryTheory.ObjectProperty.prop_X\u2083_of_shortExact",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.ObjectProperty.EpiMono",
+     "state": "in",
      "causes": []
     },
     {
@@ -14721,15 +15179,22 @@
      "causes": []
     },
     {
+     "kind": "link",
+     "source": "CategoryTheory.RepresentablyCoflat.of_isLeftAdjoint",
+     "target": "CategoryTheory.RepresentablyFlat.of_isRightAdjoint",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.Flat",
+     "state": "in",
+     "causes": []
+    },
+    {
      "kind": "theorem",
      "source": "CategoryTheory.RepresentablyFlat.id",
      "target": "CategoryTheory.RepresentablyCoflat.id",
      "order": "",
      "module": "Mathlib.CategoryTheory.Functor.Flat",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Functor.Flat: `@[to_dual]` failed to add declaration `RepresentablyCoflat.id`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -14738,6 +15203,15 @@
      "order": "",
      "module": "Mathlib.CategoryTheory.Functor.Flat",
      "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.representablyCoflat_op_iff",
+     "target": "CategoryTheory.representablyFlat_op_iff",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.Flat",
+     "state": "in",
      "causes": []
     },
     {
@@ -14759,15 +15233,31 @@
      "causes": []
     },
     {
+     "kind": "link",
+     "source": "CategoryTheory.coflat_of_preservesFiniteColimits",
+     "target": "CategoryTheory.flat_of_preservesFiniteLimits",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.Flat",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.preservesFiniteColimits_of_coflat",
+     "target": "CategoryTheory.preservesFiniteLimits_of_flat",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.Flat",
+     "state": "in",
+     "causes": []
+    },
+    {
      "kind": "theorem",
      "source": "CategoryTheory.preservesFiniteLimits_iff_flat",
      "target": "CategoryTheory.preservesFiniteColimits_iff_coflat",
      "order": "",
      "module": "Mathlib.CategoryTheory.Functor.Flat",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Functor.Flat: `@[to_dual]` failed to add declaration `RepresentablyCoflat.id`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "link",
@@ -14794,6 +15284,15 @@
      "order": "",
      "module": "Mathlib.CategoryTheory.Functor.KanExtension.Preserves",
      "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.PreservesLeftKanExtension.mk_of_preserves_isLeftKanExtension",
+     "target": "CategoryTheory.Functor.PreservesRightKanExtension.mk_of_preserves_isRightKanExtension",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Preserves",
+     "state": "in",
      "causes": []
     },
     {
@@ -14851,6 +15350,15 @@
      "causes": []
     },
     {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_preserves",
+     "target": "CategoryTheory.Functor.hasPointwiseRightKanExtension_of_preserves",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Preserves",
+     "state": "in",
+     "causes": []
+    },
+    {
      "kind": "theorem",
      "source": "CategoryTheory.Functor.leftKanExtensionCompIsoOfPreserves_inv_fac",
      "target": "CategoryTheory.Functor.rightKanExtensionCompIsoOfPreserves_hom_fac",
@@ -14863,6 +15371,15 @@
      "kind": "link",
      "source": "CategoryTheory.Functor.preservesPointwiseLeftKanExtensionAtOfPreservesColimit",
      "target": "CategoryTheory.Functor.preservesPointwiseRightKanExtensionAtOfPreservesLimit",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Preserves",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Functor.preservesPointwiseLKEOfHasPointwiseAndPreservesPointwise",
+     "target": "CategoryTheory.Functor.preservesPointwiseRKEOfHasPointwiseAndPreservesPointwise",
      "order": "",
      "module": "Mathlib.CategoryTheory.Functor.KanExtension.Preserves",
      "state": "in",
@@ -15005,6 +15522,15 @@
     },
     {
      "kind": "link",
+     "source": "CategoryTheory.Functor.IsEventuallyConstantFrom.cocone\u03b9App_eq_id",
+     "target": "CategoryTheory.Functor.IsEventuallyConstantTo.cone\u03c0App_eq_id",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "CategoryTheory.Functor.IsEventuallyConstantFrom.cocone_pt",
      "target": "CategoryTheory.Functor.IsEventuallyConstantTo.cone_pt",
      "order": "",
@@ -15036,10 +15562,8 @@
      "target": "CategoryTheory.Functor.IsEventuallyConstantFrom.isIso_\u03b9_of_isColimit",
      "order": "",
      "module": "Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant: `@[to_dual]` failed to add declaration `isIso_\u03b9_of_isColimit`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -15047,10 +15571,8 @@
      "target": "CategoryTheory.Functor.IsEventuallyConstantFrom.isIso_\u03b9_of_isColimit'",
      "order": "",
      "module": "Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant: `@[to_dual]` failed to add declaration `isIso_\u03b9_of_isColimit`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "link",
@@ -15077,6 +15599,24 @@
      "order": "",
      "module": "Mathlib.CategoryTheory.ObjectProperty.Orthogonal",
      "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.antitone_leftOrthogonal",
+     "target": "CategoryTheory.ObjectProperty.antitone_rightOrthogonal",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.ObjectProperty.Orthogonal",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.leftOrthogonal_rightOrthogonal_leftOrthogonal",
+     "target": "CategoryTheory.ObjectProperty.rightOrthogonal_leftOrthogonal_rightOrthogonal",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.ObjectProperty.Orthogonal",
+     "state": "in",
      "causes": []
     },
     {
@@ -15126,8 +15666,26 @@
     },
     {
      "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.instIsTriangulatedClosed\u2082LeftOrthogonal",
+     "target": "CategoryTheory.ObjectProperty.instIsTriangulatedClosed\u2082RightOrthogonal",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Triangulated.Orthogonal",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "CategoryTheory.ObjectProperty.instIsTriangulatedLeftOrthogonalOfIsStableUnderShiftInt",
      "target": "CategoryTheory.ObjectProperty.instIsTriangulatedRightOrthogonalOfIsStableUnderShiftInt",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Triangulated.Orthogonal",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.leftOrthogonal.map_bijective_of_isTriangulated",
+     "target": "CategoryTheory.ObjectProperty.rightOrthogonal.map_bijective_of_isTriangulated",
      "order": "",
      "module": "Mathlib.CategoryTheory.Triangulated.Orthogonal",
      "state": "in",
@@ -15423,6 +15981,15 @@
     },
     {
      "kind": "link",
+     "source": "CategoryTheory.Functor.instPreservesLeftKanExtensionOfIsLeftAdjoint",
+     "target": "CategoryTheory.Functor.instPreservesRightKanExtensionOfIsRightAdjoint",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.KanExtension.AdjunctionPreserves",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "MeasurableInf.measurable_const_inf",
      "target": "MeasurableSup.measurable_const_sup",
      "order": "",
@@ -15504,8 +16071,26 @@
     },
     {
      "kind": "link",
+     "source": "CategoryTheory.instHasExactColimitsOfShapeFunctorOfHasFiniteLimits",
+     "target": "CategoryTheory.instHasExactLimitsOfShapeFunctorOfHasFiniteColimits",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "CategoryTheory.JointlyReflectEpimorphisms.epi",
      "target": "CategoryTheory.JointlyReflectMonomorphisms.mono",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.JointlyReflectIsomorphisms.jointlyReflectEpimorphisms",
+     "target": "CategoryTheory.JointlyReflectIsomorphisms.jointlyReflectMonomorphisms",
      "order": "",
      "module": "Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly",
      "state": "in",
@@ -15522,10 +16107,109 @@
     },
     {
      "kind": "link",
+     "source": "CategoryTheory.JointlyFaithful.jointlyReflectEpimorphisms",
+     "target": "CategoryTheory.JointlyFaithful.jointlyReflectMonomorphisms",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.instNonemptyColimitsClosure",
+     "target": "CategoryTheory.ObjectProperty.instNonemptyLimitsClosure",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.ObjectProperty.ColimitsClosure",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "CategoryTheory.ObjectProperty.instIsClosedUnderIsomorphismsColimitsClosure",
      "target": "CategoryTheory.ObjectProperty.instIsClosedUnderIsomorphismsLimitsClosure",
      "order": "",
      "module": "Mathlib.CategoryTheory.ObjectProperty.ColimitsClosure",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.colimitsClosure_isoClosure",
+     "target": "CategoryTheory.ObjectProperty.limitsClosure_isoClosure",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.ObjectProperty.ColimitsClosure",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.instEssentiallySmallColimitsClosureOfSmallOfLocallySmall",
+     "target": "CategoryTheory.ObjectProperty.instEssentiallySmallLimitsClosureOfSmallOfLocallySmall",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.ObjectProperty.ColimitsClosure",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Limits.inl_comp_pushoutObjIso_hom",
+     "target": "CategoryTheory.Limits.pullbackObjIso_inv_comp_fst",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Limits.inr_comp_pushoutObjIso_hom",
+     "target": "CategoryTheory.Limits.pullbackObjIso_inv_comp_snd",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Limits.inl_comp_pushoutObjIso_inv",
+     "target": "CategoryTheory.Limits.pullbackObjIso_hom_comp_fst",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Limits.inr_comp_pushoutObjIso_inv",
+     "target": "CategoryTheory.Limits.pullbackObjIso_hom_comp_snd",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.Abelian.has_injective_coseparator",
+     "target": "CategoryTheory.Abelian.has_projective_separator",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Generator.Abelian",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.IsGrothendieckAbelian.hasSeparator",
+     "target": "CategoryTheory.IsGrothendieckAbelian.instHasCoseparator",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Coseparator",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.ObjectProperty.instIsClosedUnderExtensionsLeftOrthogonal",
+     "target": "CategoryTheory.ObjectProperty.instIsClosedUnderExtensionsRightOrthogonal",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Abelian.OrthogonalClosed",
      "state": "in",
      "causes": []
     },
@@ -15589,6 +16273,15 @@
      "target": "CategoryTheory.Functor.OplaxMonoidal.ofBifunctor.topMap\u1d63_app",
      "order": "",
      "module": "Mathlib.CategoryTheory.Monoidal.Multifunctor",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "CategoryTheory.isCofiltered_of_representablyFlat",
+     "target": "CategoryTheory.isFiltered_of_representablyCoflat",
+     "order": "",
+     "module": "Mathlib.CategoryTheory.Filtered.Flat",
      "state": "in",
      "causes": []
     },
@@ -15864,6 +16557,15 @@
     },
     {
      "kind": "link",
+     "source": "FDRep.instInjectiveOfNeZeroCastCard",
+     "target": "FDRep.instProjectiveOfNeZeroCastCard",
+     "order": "",
+     "module": "Mathlib.RepresentationTheory.FinGroupCharZero",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
      "source": "Topology.IsUpper.topology_eq_upperTopology",
      "target": "Topology.IsLower.topology_eq",
      "order": "",
@@ -15998,6 +16700,15 @@
      "causes": []
     },
     {
+     "kind": "link",
+     "source": "Topology.instIsLowerProd",
+     "target": "Topology.instIsUpperProd",
+     "order": "",
+     "module": "Mathlib.Topology.Order.LowerUpperTopology",
+     "state": "in",
+     "causes": []
+    },
+    {
      "kind": "theorem",
      "source": "sInfHom.continuous",
      "target": "sSupHom.continuous",
@@ -16010,6 +16721,15 @@
      "kind": "link",
      "source": "Topology.IsLower.toContinuousInf",
      "target": "Topology.IsUpper.toContinuousInf",
+     "order": "",
+     "module": "Mathlib.Topology.Order.LowerUpperTopology",
+     "state": "in",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "Topology.isLower_orderDual",
+     "target": "Topology.isUpper_orderDual",
      "order": "",
      "module": "Mathlib.Topology.Order.LowerUpperTopology",
      "state": "in",
@@ -16088,15 +16808,22 @@
      "causes": []
     },
     {
+     "kind": "link",
+     "source": "Topology.IsLowerSet.closure_eq_upperClosure",
+     "target": "Topology.IsUpperSet.closure_eq_lowerClosure",
+     "order": "",
+     "module": "Mathlib.Topology.Order.UpperLowerSetTopology",
+     "state": "in",
+     "causes": []
+    },
+    {
      "kind": "theorem",
      "source": "Topology.IsUpperSet.closure_singleton",
      "target": "Topology.IsLowerSet.closure_singleton",
      "order": "",
      "module": "Mathlib.Topology.Order.UpperLowerSetTopology",
-     "state": "in",
-     "causes": [
-      "rule 1, Mathlib.Topology.Order.UpperLowerSetTopology: `@[to_dual]` failed to add declaration `closure_singleton`."
-     ]
+     "state": "replace",
+     "causes": []
     },
     {
      "kind": "theorem",
@@ -16162,12 +16889,30 @@
      "causes": []
     },
     {
+     "kind": "link",
+     "source": "Topology.IsLowerSet.monotone_to_lowerTopology_continuous",
+     "target": "Topology.IsUpperSet.monotone_to_upperTopology_continuous",
+     "order": "",
+     "module": "Mathlib.Topology.Order.UpperLowerSetTopology",
+     "state": "in",
+     "causes": []
+    },
+    {
      "kind": "theorem",
      "source": "Topology.IsUpperSet.upperSet_le_upper",
      "target": "Topology.IsLowerSet.lowerSet_le_lower",
      "order": "",
      "module": "Mathlib.Topology.Order.UpperLowerSetTopology",
      "state": "replace",
+     "causes": []
+    },
+    {
+     "kind": "link",
+     "source": "Topology.isLowerSet_orderDual",
+     "target": "Topology.isUpperSet_orderDual",
+     "order": "",
+     "module": "Mathlib.Topology.Order.UpperLowerSetTopology",
+     "state": "in",
      "causes": []
     },
     {
@@ -17675,42 +18420,6 @@
      "causes": []
     },
     {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.instIsStableUnderRetractsFunctorPreservesColimit",
-     "target": "CategoryTheory.ObjectProperty.instIsStableUnderRetractsFunctorPreservesLimit",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.instIsClosedUnderIsomorphismsFunctorPreservesColimitsOfShape",
-     "target": "CategoryTheory.ObjectProperty.instIsClosedUnderIsomorphismsFunctorPreservesLimitsOfShape",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.instIsStableUnderRetractsFunctorPreservesColimitsOfShape",
-     "target": "CategoryTheory.ObjectProperty.instIsStableUnderRetractsFunctorPreservesLimitsOfShape",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.instIsStableUnderRetractsFunctorPreservesFiniteColimits",
-     "target": "CategoryTheory.ObjectProperty.instIsStableUnderRetractsFunctorPreservesFiniteLimits",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits",
-     "state": "in",
-     "causes": []
-    },
-    {
      "kind": "theorem",
      "source": "CategoryTheory.LeftExactFunctor.forget_obj",
      "target": "CategoryTheory.RightExactFunctor.forget_obj",
@@ -17741,30 +18450,12 @@
      "causes": []
     },
     {
-     "kind": "link",
-     "source": "BiheytingHomClass.toCoheytingHomClass",
-     "target": "BiheytingHomClass.toHeytingHomClass",
-     "order": "",
-     "module": "Mathlib.Order.Heyting.Hom",
-     "state": "in",
-     "causes": []
-    },
-    {
      "kind": "theorem",
      "source": "DFinsupp.support_inf_union_support_sup",
      "target": "DFinsupp.support_sup_union_support_inf",
      "order": "",
      "module": "Mathlib.Data.DFinsupp.Order",
      "state": "replace",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Limits.instHasStrictInitialObjectsOfIsThin",
-     "target": "CategoryTheory.Limits.instHasStrictTerminalObjectsOfIsThin",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Limits.Shapes.StrictInitial",
-     "state": "in",
      "causes": []
     },
     {
@@ -17783,15 +18474,6 @@
      "order": "",
      "module": "Mathlib.CategoryTheory.Limits.ConeCategory",
      "state": "replace",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Limits.pullback.isIso_diagonal_iff",
-     "target": "CategoryTheory.Limits.pushout.isIso_codiagonal_iff",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Limits.Shapes.Diagonal",
-     "state": "in",
      "causes": []
     },
     {
@@ -18754,186 +19436,6 @@
     },
     {
      "kind": "link",
-     "source": "CategoryTheory.Functor.instIsLeftKanExtensionCompWhiskerLeftOfIsIso",
-     "target": "CategoryTheory.Functor.instIsRightKanExtensionCompWhiskerLeftOfIsIso",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.isLeftKanExtension_iff_isIso",
-     "target": "CategoryTheory.Functor.isRightKanExtension_iff_isIso",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.LeftExtension.postcomp\u2081_obj_hom_app",
-     "target": "CategoryTheory.Functor.RightExtension.postcomp\u2081_obj_hom_app",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.hasLeftExtension_iff_postcomp\u2081",
-     "target": "CategoryTheory.Functor.hasRightExtension_iff_postcomp\u2081",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.instIsLeftKanExtensionCompWhiskerRightOfIsIso",
-     "target": "CategoryTheory.Functor.instIsRightKanExtensionCompWhiskerRightOfIsIso",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.LeftExtension.postcompose\u2082_obj_hom_app",
-     "target": "CategoryTheory.Functor.RightExtension.postcompose\u2082_obj_hom_app",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.LeftExtension.precomp_obj_hom_app",
-     "target": "CategoryTheory.Functor.RightExtension.precomp_obj_hom_app",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.isLeftKanExtension_iff_precomp",
-     "target": "CategoryTheory.Functor.isRightKanExtension_iff_precomp",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.hasLeftExtension_iff_of_iso\u2081",
-     "target": "CategoryTheory.Functor.hasRightExtension_iff_of_iso\u2081",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.hasLeftExtension_iff_of_iso\u2082",
-     "target": "CategoryTheory.Functor.hasRightExtension_iff_of_iso\u2082",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.instIsLeftKanExtensionCompOfIsIso",
-     "target": "CategoryTheory.Functor.instIsRightKanExtensionCompOfIsIso",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.isLeftKanExtension_postcompose\u2082_iff",
-     "target": "CategoryTheory.Functor.isRightKanExtension_postcompose\u2082_iff",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.hasPointwiseLeftKanExtensionAt_of_equivalence",
-     "target": "CategoryTheory.Functor.hasPointwiseRightKanExtensionAt_of_equivalence",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Pointwise",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.HasPointwiseLeftKanExtensionAt.of_natIso",
-     "target": "CategoryTheory.Functor.HasPointwiseRightKanExtensionAt.of_natIso",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Pointwise",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.instHasLeftKanExtension",
-     "target": "CategoryTheory.Functor.instHasRightKanExtension",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Pointwise",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.limitCompWhiskeringRightIsoLimitComp_inv_\u03c0",
-     "target": "CategoryTheory.\u03b9_colimitCompWhiskeringRightIsoColimitComp_hom",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.limitCompWhiskeringRightIsoLimitComp_hom_whiskerRight_\u03c0",
-     "target": "CategoryTheory.whiskerRight_\u03b9_colimitCompWhiskeringRightIsoColimitComp_inv",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.HasExactColimitsOfShape.domain_of_functor",
-     "target": "CategoryTheory.HasExactLimitsOfShape.domain_of_functor",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.HasExactColimitsOfShape.of_domain_equivalence",
-     "target": "CategoryTheory.HasExactLimitsOfShape.of_domain_equivalence",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.HasExactColimitsOfShape.of_codomain_equivalence",
-     "target": "CategoryTheory.HasExactLimitsOfShape.of_codomain_equivalence",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
      "source": "CategoryTheory.ShortComplex.abelianImageToKernel_comp_kernel_\u03b9",
      "target": "CategoryTheory.ShortComplex.cokernel_\u03c0_comp_cokernelToAbelianCoimage",
      "order": "",
@@ -18975,78 +19477,6 @@
      "order": "",
      "module": "Mathlib.Algebra.Homology.ShortComplex.Abelian",
      "state": "replace",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Injective.instProd",
-     "target": "CategoryTheory.Projective.instCoprod",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Injective.instBiprod",
-     "target": "CategoryTheory.Projective.instBiprod",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Injective.instProjectiveUnopOfOpposite",
-     "target": "CategoryTheory.Injective.instUnopOfProjectiveOpposite",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Injective.instOppositeOpOfProjective",
-     "target": "CategoryTheory.Injective.instProjectiveOppositeOp",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Injective.instEnoughInjectivesOppositeOfEnoughProjectives",
-     "target": "CategoryTheory.Injective.instEnoughProjectivesOppositeOfEnoughInjectives",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Injective.enoughInjectives_of_enoughProjectives_op",
-     "target": "CategoryTheory.Injective.enoughProjectives_of_enoughInjectives_op",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Equivalence.map_injective_iff",
-     "target": "CategoryTheory.Equivalence.map_projective_iff",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Equivalence.enoughInjectives_iff",
-     "target": "CategoryTheory.Equivalence.enoughProjectives_iff",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
-     "state": "in",
      "causes": []
     },
     {
@@ -19284,102 +19714,12 @@
      "causes": []
     },
     {
-     "kind": "link",
-     "source": "CategoryTheory.hasExactColimitsOfShape_discrete_finite",
-     "target": "CategoryTheory.hasExactLimitsOfShape_discrete_finite",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
      "kind": "theorem",
      "source": "CategoryTheory.CountableAB4.of_hasExactColimitsOfShape_nat",
      "target": "CategoryTheory.CountableAB4Star.of_hasExactLimitsOfShape_nat",
      "order": "",
      "module": "Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic",
      "state": "replace",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.hasExactColimitsOfShape_of_preservesMono",
-     "target": "CategoryTheory.hasExactLimitsOfShape_of_preservesEpi",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.IsCoseparating.of_equivalence",
-     "target": "CategoryTheory.ObjectProperty.IsSeparating.of_equivalence",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.isCoseparating_op_iff",
-     "target": "CategoryTheory.ObjectProperty.isSeparating_op_iff",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.isCodetecting_op_iff",
-     "target": "CategoryTheory.ObjectProperty.isDetecting_op_iff",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.IsCoseparating.strictMap_rightAdjoint",
-     "target": "CategoryTheory.ObjectProperty.IsSeparating.strictMap_leftAdjoint",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.IsCodetecting.isCoseparating",
-     "target": "CategoryTheory.ObjectProperty.IsDetecting.isSeparating",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.IsCoseparating.epi_iff",
-     "target": "CategoryTheory.ObjectProperty.IsSeparating.mono_iff",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.IsCoseparating.isCodetecting",
-     "target": "CategoryTheory.ObjectProperty.IsSeparating.isDetecting",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.IsCoseparating.mk_of_exists_mono",
-     "target": "CategoryTheory.ObjectProperty.IsSeparating.mk_of_exists_epi",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
      "causes": []
     },
     {
@@ -19413,109 +19753,10 @@
     },
     {
      "kind": "link",
-     "source": "CategoryTheory.CostructuredArrow.isSeparating_inverseImage_proj",
-     "target": "CategoryTheory.StructuredArrow.isCoseparating_inverseImage_proj",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.IsCoseparator.def",
-     "target": "CategoryTheory.IsSeparator.def",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.IsCodetector.def",
-     "target": "CategoryTheory.IsDetector.def",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.isCoseparator_iff_mono",
-     "target": "CategoryTheory.isSeparator_iff_epi",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.isCoseparator_of_isLimit_fan",
-     "target": "CategoryTheory.isSeparator_of_isColimit_cofan",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.isCoseparator_iff_of_isLimit_fan",
-     "target": "CategoryTheory.isSeparator_iff_of_isColimit_cofan",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.isCoseparator_prod_of_isCoseparator_left",
-     "target": "CategoryTheory.isSeparator_coprod_of_isSeparator_left",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.isCoseparator_prod_of_isCoseparator_right",
-     "target": "CategoryTheory.isSeparator_coprod_of_isSeparator_right",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.isCoseparator_pi_of_isCoseparator",
-     "target": "CategoryTheory.isSeparator_sigma_of_isSeparator",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
      "source": "CategoryTheory.Limits.hasCoequalizers_of_hasWideCoequalizers",
      "target": "CategoryTheory.Limits.hasEqualizers_of_hasWideEqualizers",
      "order": "",
      "module": "Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.instIsClosedUnderIsomorphisms",
-     "target": "CategoryTheory.ObjectProperty.instIsClosedUnderIsomorphisms_1",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.ObjectProperty.EpiMono",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.prop_X\u2081_of_shortExact",
-     "target": "CategoryTheory.ObjectProperty.prop_X\u2083_of_shortExact",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.ObjectProperty.EpiMono",
      "state": "in",
      "causes": []
     },
@@ -20188,42 +20429,6 @@
     },
     {
      "kind": "link",
-     "source": "CategoryTheory.RepresentablyCoflat.of_isLeftAdjoint",
-     "target": "CategoryTheory.RepresentablyFlat.of_isRightAdjoint",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.Flat",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.representablyCoflat_op_iff",
-     "target": "CategoryTheory.representablyFlat_op_iff",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.Flat",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.coflat_of_preservesFiniteColimits",
-     "target": "CategoryTheory.flat_of_preservesFiniteLimits",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.Flat",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.preservesFiniteColimits_of_coflat",
-     "target": "CategoryTheory.preservesFiniteLimits_of_flat",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.Flat",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
      "source": "CategoryTheory.instFinalStructuredArrowCompPreOfRepresentablyFlat",
      "target": "CategoryTheory.instInitialCostructuredArrowCompPreOfRepresentablyCoflat",
      "order": "",
@@ -20235,33 +20440,6 @@
     },
     {
      "kind": "link",
-     "source": "CategoryTheory.Functor.PreservesLeftKanExtension.mk_of_preserves_isLeftKanExtension",
-     "target": "CategoryTheory.Functor.PreservesRightKanExtension.mk_of_preserves_isRightKanExtension",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Preserves",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_preserves",
-     "target": "CategoryTheory.Functor.hasPointwiseRightKanExtension_of_preserves",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Preserves",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.preservesPointwiseLKEOfHasPointwiseAndPreservesPointwise",
-     "target": "CategoryTheory.Functor.preservesPointwiseRKEOfHasPointwiseAndPreservesPointwise",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.Preserves",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
      "source": "ModuleCat.instPreservesInjectiveObjectsUliftFunctorOfSmall",
      "target": "ModuleCat.instPreservesProjectiveObjectsUliftFunctorOfSmall",
      "order": "",
@@ -20270,15 +20448,6 @@
      "causes": [
       "rule 1, Mathlib.Algebra.Category.ModuleCat.Ulift: `to_dual` validation failed: expected"
      ]
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.IsEventuallyConstantFrom.cocone\u03b9App_eq_id",
-     "target": "CategoryTheory.Functor.IsEventuallyConstantTo.cone\u03c0App_eq_id",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant",
-     "state": "in",
-     "causes": []
     },
     {
      "kind": "link",
@@ -20295,42 +20464,6 @@
      "target": "ComplexShape.instIsRelIffIntEmbeddingUpIntDownInt",
      "order": "",
      "module": "Mathlib.Algebra.Homology.CochainComplexOpposite",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.antitone_leftOrthogonal",
-     "target": "CategoryTheory.ObjectProperty.antitone_rightOrthogonal",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.ObjectProperty.Orthogonal",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.leftOrthogonal_rightOrthogonal_leftOrthogonal",
-     "target": "CategoryTheory.ObjectProperty.rightOrthogonal_leftOrthogonal_rightOrthogonal",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.ObjectProperty.Orthogonal",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.instIsTriangulatedClosed\u2082LeftOrthogonal",
-     "target": "CategoryTheory.ObjectProperty.instIsTriangulatedClosed\u2082RightOrthogonal",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Triangulated.Orthogonal",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.leftOrthogonal.map_bijective_of_isTriangulated",
-     "target": "CategoryTheory.ObjectProperty.rightOrthogonal.map_bijective_of_isTriangulated",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Triangulated.Orthogonal",
      "state": "in",
      "causes": []
     },
@@ -20393,15 +20526,6 @@
      "causes": [
       "rule 1, Mathlib.AlgebraicTopology.ModelCategory.PathObject: `to_dual` validation failed: expected"
      ]
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Functor.instPreservesLeftKanExtensionOfIsLeftAdjoint",
-     "target": "CategoryTheory.Functor.instPreservesRightKanExtensionOfIsRightAdjoint",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.KanExtension.AdjunctionPreserves",
-     "state": "in",
-     "causes": []
     },
     {
      "kind": "theorem",
@@ -20841,15 +20965,6 @@
      "causes": []
     },
     {
-     "kind": "link",
-     "source": "CategoryTheory.instHasExactColimitsOfShapeFunctorOfHasFiniteLimits",
-     "target": "CategoryTheory.instHasExactLimitsOfShapeFunctorOfHasFiniteColimits",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory",
-     "state": "in",
-     "causes": []
-    },
-    {
      "kind": "theorem",
      "source": "Set.Iic.coe_succ_of_not_isMax",
      "target": "Set.Ici.coe_pred_of_not_isMin",
@@ -20872,24 +20987,6 @@
       "rule 1, Mathlib.Order.Interval.Set.SuccOrder: `@[to_dual]` failed to add declaration `Ici.coe_pred_of_not_isMin`.",
       "rule 1, Mathlib.Order.Interval.Set.SuccOrder: `to_dual` validation failed: expected"
      ]
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.JointlyReflectIsomorphisms.jointlyReflectEpimorphisms",
-     "target": "CategoryTheory.JointlyReflectIsomorphisms.jointlyReflectMonomorphisms",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.JointlyFaithful.jointlyReflectEpimorphisms",
-     "target": "CategoryTheory.JointlyFaithful.jointlyReflectMonomorphisms",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly",
-     "state": "in",
-     "causes": []
     },
     {
      "kind": "link",
@@ -20924,69 +21021,6 @@
      "target": "CategoryTheory.EnrichedFunctor.isoMk_inv_out",
      "order": "",
      "module": "Mathlib.CategoryTheory.Enriched.Basic",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.instNonemptyColimitsClosure",
-     "target": "CategoryTheory.ObjectProperty.instNonemptyLimitsClosure",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.ObjectProperty.ColimitsClosure",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.colimitsClosure_isoClosure",
-     "target": "CategoryTheory.ObjectProperty.limitsClosure_isoClosure",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.ObjectProperty.ColimitsClosure",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.instEssentiallySmallColimitsClosureOfSmallOfLocallySmall",
-     "target": "CategoryTheory.ObjectProperty.instEssentiallySmallLimitsClosureOfSmallOfLocallySmall",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.ObjectProperty.ColimitsClosure",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Limits.inl_comp_pushoutObjIso_hom",
-     "target": "CategoryTheory.Limits.pullbackObjIso_inv_comp_fst",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Limits.inr_comp_pushoutObjIso_hom",
-     "target": "CategoryTheory.Limits.pullbackObjIso_inv_comp_snd",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Limits.inl_comp_pushoutObjIso_inv",
-     "target": "CategoryTheory.Limits.pullbackObjIso_hom_comp_fst",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Limits.inr_comp_pushoutObjIso_inv",
-     "target": "CategoryTheory.Limits.pullbackObjIso_hom_comp_snd",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks",
      "state": "in",
      "causes": []
     },
@@ -21041,33 +21075,6 @@
      "target": "Matrix.IsHyperbolic.of_neg",
      "order": "",
      "module": "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.Abelian.has_injective_coseparator",
-     "target": "CategoryTheory.Abelian.has_projective_separator",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Generator.Abelian",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.IsGrothendieckAbelian.hasSeparator",
-     "target": "CategoryTheory.IsGrothendieckAbelian.instHasCoseparator",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Coseparator",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.ObjectProperty.instIsClosedUnderExtensionsLeftOrthogonal",
-     "target": "CategoryTheory.ObjectProperty.instIsClosedUnderExtensionsRightOrthogonal",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Abelian.OrthogonalClosed",
      "state": "in",
      "causes": []
     },
@@ -21149,15 +21156,6 @@
      "target": "CategoryTheory.EnrichedCat.associator_inv_out_app",
      "order": "",
      "module": "Mathlib.CategoryTheory.Enriched.EnrichedCat",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "CategoryTheory.isCofiltered_of_representablyFlat",
-     "target": "CategoryTheory.isFiltered_of_representablyCoflat",
-     "order": "",
-     "module": "Mathlib.CategoryTheory.Filtered.Flat",
      "state": "in",
      "causes": []
     },
@@ -21388,15 +21386,6 @@
     },
     {
      "kind": "link",
-     "source": "FDRep.instInjectiveOfNeZeroCastCard",
-     "target": "FDRep.instProjectiveOfNeZeroCastCard",
-     "order": "",
-     "module": "Mathlib.RepresentationTheory.FinGroupCharZero",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
      "source": "OrdinalApprox.gfpApprox_le",
      "target": "OrdinalApprox.le_lfpApprox",
      "order": "",
@@ -21484,51 +21473,6 @@
      "module": "Mathlib.SetTheory.Ordinal.FixedPointApproximants",
      "state": "in",
      "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "Topology.instIsLowerProd",
-     "target": "Topology.instIsUpperProd",
-     "order": "",
-     "module": "Mathlib.Topology.Order.LowerUpperTopology",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "Topology.isLower_orderDual",
-     "target": "Topology.isUpper_orderDual",
-     "order": "",
-     "module": "Mathlib.Topology.Order.LowerUpperTopology",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "Topology.IsLowerSet.closure_eq_upperClosure",
-     "target": "Topology.IsUpperSet.closure_eq_lowerClosure",
-     "order": "",
-     "module": "Mathlib.Topology.Order.UpperLowerSetTopology",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "Topology.IsLowerSet.monotone_to_lowerTopology_continuous",
-     "target": "Topology.IsUpperSet.monotone_to_upperTopology_continuous",
-     "order": "",
-     "module": "Mathlib.Topology.Order.UpperLowerSetTopology",
-     "state": "in",
-     "causes": []
-    },
-    {
-     "kind": "link",
-     "source": "Topology.isLowerSet_orderDual",
-     "target": "Topology.isUpperSet_orderDual",
-     "order": "",
-     "module": "Mathlib.Topology.Order.UpperLowerSetTopology",
-     "state": "in",
-     "causes": []
     }
    ],
    "left_out": {
@@ -21548,146 +21492,6 @@
     {
      "files": [
       {
-       "module": "Mathlib.CategoryTheory.Functor.KanExtension.Pointwise",
-       "rule": 1,
-       "errors": [
-        [
-         148,
-         "`@[to_dual]` failed to add declaration `hasPointwiseRightKanExtensionAt_iff_of_equivalence`."
-        ]
-       ],
-       "taken_back": [
-        266
-       ]
-      },
-      {
-       "module": "Mathlib.CategoryTheory.Generator.Basic",
-       "rule": 1,
-       "errors": [
-        [
-         151,
-         "`@[to_dual]` failed to add declaration `isSeparating_unop_iff`."
-        ],
-        [
-         178,
-         "`@[to_dual]` failed to add declaration `isCodetecting_unop_iff`."
-        ],
-        [
-         278,
-         "`@[to_dual]` failed to add declaration `isCodetecting_iff_isCoseparating`."
-        ],
-        [
-         588,
-         "`@[to_dual]` failed to add declaration `IsCoseparator.rightAdjoint_obj`."
-        ],
-        [
-         599,
-         "`@[to_dual]` failed to add declaration `isCoseparator_op_iff`."
-        ],
-        [
-         604,
-         "`@[to_dual]` failed to add declaration `isSeparator_unop_iff`."
-        ],
-        [
-         609,
-         "`@[to_dual]` failed to add declaration `isCodetector_op_iff`."
-        ],
-        [
-         614,
-         "`@[to_dual]` failed to add declaration `isDetector_unop_iff`."
-        ],
-        [
-         621,
-         "`@[to_dual]` failed to add declaration `IsCodetector.isCoseparator`."
-        ],
-        [
-         626,
-         "`@[to_dual]` failed to add declaration `IsCoseparator.isCodetector`."
-        ],
-        [
-         772,
-         "`@[to_dual]` failed to add declaration `isCoseparator_pi`."
-        ],
-        [
-         774,
-         "`@[to_dual]` failed to add declaration `isCoseparator_prod`."
-        ],
-        [
-         920,
-         "`@[to_dual]` failed to add declaration `isCodetector_coseparator`."
-        ],
-        [
-         930,
-         "`@[to_dual]` failed to add declaration `isCoseparator_codetector`."
-        ],
-        [
-         942,
-         "`@[to_dual]` failed to add declaration `HasCoseparator.hasCodetector`."
-        ],
-        [
-         944,
-         "`@[to_dual]` failed to add declaration `HasCodetector.hasCoseparator`."
-        ],
-        [
-         970,
-         "`@[to_dual]` failed to add declaration `hasCoseparator_op_iff`."
-        ],
-        [
-         978,
-         "`@[to_dual]` failed to add declaration `hasCodetector_op_iff`."
-        ],
-        [
-         988,
-         "`@[to_dual]` failed to add declaration `HasCoseparator.hasSeparator_of_hasCoseparator_op`."
-        ],
-        [
-         997,
-         "`@[to_dual]` failed to add declaration `HasCodetector.hasDetector_of_hasCodetector_op`."
-        ]
-       ],
-       "taken_back": [
-        296,
-        297,
-        298,
-        300,
-        301,
-        302,
-        303,
-        304,
-        305,
-        306,
-        307,
-        308,
-        312,
-        314,
-        315,
-        316,
-        318,
-        319,
-        321,
-        323,
-        324
-       ]
-      },
-      {
-       "module": "Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant",
-       "rule": 1,
-       "errors": [
-        [
-         249,
-         "`@[to_dual]` failed to add declaration `isIso_\u03b9_of_isColimit`."
-        ],
-        [
-         251,
-         "`@[to_dual]` failed to add declaration `isIso_\u03b9_of_isColimit'`."
-        ]
-       ],
-       "taken_back": [
-        397,
-        398
-       ]
-      },
-      {
        "module": "Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite",
        "rule": 1,
        "errors": [
@@ -21705,9 +21509,9 @@
         ]
        ],
        "taken_back": [
-        556,
-        557,
-        558
+        645,
+        646,
+        647
        ]
       },
       {
@@ -21720,58 +21524,14 @@
         ]
        ],
        "taken_back": [
-        579
-       ]
-      },
-      {
-       "module": "Mathlib.CategoryTheory.Preadditive.Injective.Basic",
-       "rule": 1,
-       "errors": [
-        [
-         200,
-         "`@[to_dual]` failed to add declaration `projective_iff_injective_op`."
-        ]
-       ],
-       "taken_back": [
-        291
-       ]
-      },
-      {
-       "module": "Mathlib.Topology.Order.UpperLowerSetTopology",
-       "rule": 1,
-       "errors": [
-        [
-         375,
-         "`@[to_dual]` failed to add declaration `closure_singleton`."
-        ]
-       ],
-       "taken_back": [
-        514
+        668
        ]
       }
      ],
-     "taken_back": 30
+     "taken_back": 4
     },
     {
      "files": [
-      {
-       "module": "Mathlib.CategoryTheory.Functor.Flat",
-       "rule": 1,
-       "errors": [
-        [
-         91,
-         "`@[to_dual]` failed to add declaration `RepresentablyCoflat.id`."
-        ],
-        [
-         279,
-         "`@[to_dual]` failed to add declaration `preservesFiniteColimits_iff_coflat`."
-        ]
-       ],
-       "taken_back": [
-        363,
-        367
-       ]
-      },
       {
        "module": "Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Equalizers",
        "rule": 1,
@@ -21782,11 +21542,11 @@
         ]
        ],
        "taken_back": [
-        681
+        770
        ]
       }
      ],
-     "taken_back": 3
+     "taken_back": 1
     },
     {
      "files": [],
@@ -21836,7 +21596,7 @@
         ]
        ],
        "taken_back": [
-        980
+        1000
        ]
       },
       {
@@ -21849,7 +21609,7 @@
         ]
        ],
        "taken_back": [
-        1010
+        1030
        ]
       },
       {
@@ -21870,9 +21630,9 @@
         ]
        ],
        "taken_back": [
-        976,
-        977,
-        978
+        997,
+        998,
+        999
        ]
       },
       {
@@ -21880,12 +21640,12 @@
        "rule": 1,
        "errors": [
         [
-         388,
+         380,
          "`to_dual` validation failed: expected"
         ]
        ],
        "taken_back": [
-        961
+        990
        ]
       },
       {
@@ -21893,12 +21653,12 @@
        "rule": 1,
        "errors": [
         [
-         389,
+         378,
          "`to_dual` validation failed: expected"
         ]
        ],
        "taken_back": [
-        878
+        922
        ]
       },
       {
@@ -21911,7 +21671,7 @@
         ]
        ],
        "taken_back": [
-        694
+        779
        ]
       },
       {
@@ -21936,10 +21696,10 @@
         ]
        ],
        "taken_back": [
-        912,
-        913,
-        914,
-        915
+        945,
+        946,
+        947,
+        948
        ]
       },
       {
@@ -21952,7 +21712,7 @@
         ]
        ],
        "taken_back": [
-        911
+        944
        ]
       },
       {
@@ -21969,8 +21729,8 @@
         ]
        ],
        "taken_back": [
-        704,
-        706
+        786,
+        788
        ]
       },
       {
@@ -21983,7 +21743,7 @@
         ]
        ],
        "taken_back": [
-        956
+        989
        ]
       },
       {
@@ -22004,9 +21764,9 @@
         ]
        ],
        "taken_back": [
-        1006,
-        1007,
-        1008
+        1026,
+        1027,
+        1028
        ]
       },
       {
@@ -22023,8 +21783,8 @@
         ]
        ],
        "taken_back": [
-        1028,
-        1029
+        1047,
+        1048
        ]
       }
      ],
@@ -22042,7 +21802,7 @@
         ]
        ],
        "taken_back": [
-        980
+        1000
        ]
       },
       {
@@ -22131,26 +21891,26 @@
         ]
        ],
        "taken_back": [
-        916,
-        917,
-        918,
-        919,
-        920,
-        921,
-        922,
-        923,
-        924,
-        925,
-        926,
-        927,
-        928,
-        929,
-        930,
-        931,
-        932,
-        933,
-        934,
-        935
+        949,
+        950,
+        951,
+        952,
+        953,
+        954,
+        955,
+        956,
+        957,
+        958,
+        959,
+        960,
+        961,
+        962,
+        963,
+        964,
+        965,
+        966,
+        967,
+        968
        ]
       },
       {
@@ -22163,7 +21923,7 @@
         ]
        ],
        "taken_back": [
-        694
+        779
        ]
       },
       {
@@ -22184,9 +21944,9 @@
         ]
        ],
        "taken_back": [
-        1006,
-        1007,
-        1008
+        1026,
+        1027,
+        1028
        ]
       },
       {
@@ -22203,8 +21963,8 @@
         ]
        ],
        "taken_back": [
-        1028,
-        1029
+        1047,
+        1048
        ]
       }
      ],
@@ -22222,7 +21982,7 @@
         ]
        ],
        "taken_back": [
-        965
+        991
        ]
       },
       {
@@ -22263,14 +22023,14 @@
         ]
        ],
        "taken_back": [
-        916,
-        918,
-        919,
-        921,
-        923,
-        926,
-        929,
-        935
+        949,
+        951,
+        952,
+        954,
+        956,
+        959,
+        962,
+        968
        ]
       }
      ],
@@ -22348,18 +22108,18 @@
         ]
        ],
        "taken_back": [
-        936,
-        937,
-        938,
-        939,
-        940,
-        942,
-        943,
-        948,
-        949,
-        950,
-        951,
-        952
+        969,
+        970,
+        971,
+        972,
+        973,
+        975,
+        976,
+        981,
+        982,
+        983,
+        984,
+        985
        ]
       }
      ],
@@ -22385,9 +22145,9 @@
         ]
        ],
        "taken_back": [
-        937,
-        942,
-        943
+        970,
+        975,
+        976
        ]
       }
      ],
@@ -22409,8 +22169,8 @@
         ]
        ],
        "taken_back": [
-        953,
-        955
+        986,
+        988
        ]
       }
      ],
@@ -22438,9 +22198,9 @@
      "CategoryTheory.right_comp_retraction_assoc",
      "HomologicalComplex.\u03c0StupidTrunc_f_naturality_assoc"
     ],
-    "replaced": 178,
-    "same_type": 138,
-    "same_variables": 134,
+    "replaced": 206,
+    "same_type": 166,
+    "same_variables": 160,
     "another_type": [
      "BooleanSubalgebra.val_inf",
      "BoundedContinuousFunction.coe_inf",
@@ -22491,15 +22251,15 @@
     }
    },
    "lines": {
-    "deleted": 617,
-    "added": 1775,
-    "net": -1158
+    "deleted": 712,
+    "added": 1750,
+    "net": -1038
    },
    "void": false,
    "lines_replacements": {
-    "deleted": 617,
-    "added": 317,
-    "net": 300
+    "deleted": 712,
+    "added": 292,
+    "net": 420
    }
   },
   "wide": {
