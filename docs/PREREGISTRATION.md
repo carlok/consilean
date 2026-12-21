@@ -810,6 +810,18 @@ The same as H15, without the limit on dependent files. One copy of Mathlib start
 
 If the whole of Mathlib does not build after 8 hours of wall clock, the run stops, nothing is scored, and the state reached is reported.
 
+## Amendment 2026-12-21 — H14, if its run does not end
+
+Written while the run of H14 was still going, before any outcome of it was seen.
+
+After seven hours the run of H14 was still translating theorems about Weierstrass curves and formal groups, through random links such as `WeierstrassCurve.Affine.addY` with `negAddY`. A second process timed every other item of the same list: none took more than nine seconds. Four pairs about formal groups take long too.
+
+So a bound is computed beside the preregistered run, which keeps going. The bound runs the same steps without the theorem pairs whose names begin with `WeierstrassCurve.` or `FormalGroup.`, 10 of 283 pairs. Those pairs are then counted twice. For the high bound, each counts for every link it mentions. For the low bound, each counts against them. The supported share of the random links lies between the two.
+
+- H14 held if the high bound is at most `0.05`.
+- H14 missed if the low bound is above `0.05`.
+- Otherwise it is undecided until the preregistered run ends. If that run ends, its result replaces the bound.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
