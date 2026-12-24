@@ -1,6 +1,8 @@
 """The list of open pairs, from a small diff."""
 
+import io
 import json
+import urllib.error
 
 import pytest
 
@@ -114,3 +116,20 @@ def test_the_list_shows_what_was_tried() -> None:
     assert "Mathlib/Order/A.lean) | 1 |" in text
     plain = openpairs.render(rows, record, meta)
     assert "| `a` | `b` |\n" in plain and "Where to start" not in plain
+
+
+def test_a_page_is_asked_for_again_when_github_is_not_available(monkeypatch) -> None:
+    answers, waits = [503, 429, None, 404], []
+
+    def urlopen(request, timeout):
+        code = answers.pop(0)
+        if code:
+            raise urllib.error.HTTPError(request.full_url, code, "", {"Retry-After": "7"}, None)
+        return io.BytesIO(b"page")
+
+    monkeypatch.setattr(openpairs.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(openpairs.time, "sleep", waits.append)
+    assert openpairs.get("https://example.org") == "page"
+    assert waits == [openpairs.PAUSE, 7, openpairs.PAUSE, 7, openpairs.PAUSE]
+    with pytest.raises(urllib.error.HTTPError, match="404"):
+        openpairs.get("https://example.org")

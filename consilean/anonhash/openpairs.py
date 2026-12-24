@@ -38,6 +38,7 @@ WEB = "https://github.com/leanprover-community/mathlib4"
 API = "https://api.github.com/repos/leanprover-community/mathlib4"
 SEARCH = "https://api.github.com/search/issues"
 PAUSE, TRIES = 4, 5  # Seconds before each page, and how often a page is asked for.
+AGAIN = {429, 500, 502, 503, 504}  # Answers that say to ask again later.
 CLEAN, RECORD, LIST = "sprint13-clean-dual.md", "open-pairs.json", "open-pairs.md"
 
 # A section is a matter of the module alone. Whatever Mathlib does not define cannot be tagged there
@@ -183,7 +184,7 @@ def pairs_touched(diff: str, rows: list[dict]) -> list[list[str]]:
 
 
 def get(url: str) -> str:
-    """One public page. No account and no detail of this project is sent. Waits when GitHub asks for it."""
+    """One public page. No account and no detail of this project is sent. Waits when GitHub asks for it or is not available."""
     request = urllib.request.Request(url, headers={"User-Agent": "python-urllib"})
     for attempt in range(1, TRIES + 1):
         time.sleep(PAUSE)
@@ -191,10 +192,10 @@ def get(url: str) -> str:
             with urllib.request.urlopen(request, timeout=120) as answer:
                 return answer.read().decode("utf-8")
         except urllib.error.HTTPError as error:
-            if error.code != 429 or attempt == TRIES:
+            if error.code not in AGAIN or attempt == TRIES:
                 raise
             wait = int(error.headers.get("Retry-After") or 60)
-            print(f"GitHub asks for a pause: {wait} s", flush=True)
+            print(f"GitHub answers {error.code}, next try in {wait} s", flush=True)
             time.sleep(wait)
     raise AssertionError("unreachable")
 
