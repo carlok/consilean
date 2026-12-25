@@ -1,6 +1,33 @@
-# Sprint 16 (plan)
+# Sprint 16
 
 **Status: frozen on 25 December 2026, before any code or run.** The definitions are the H17 amendment in [`PREREGISTRATION.md`](PREREGISTRATION.md), and that text decides where the two differ.
+
+## Result
+
+**The sprint ended at its second gate. H17 was not tested, so nothing is known yet about the score.**
+
+- **Gate 1, reach: passed.** 1,353 of the 5,251 later theorems are within reach, where 100 were needed. See [`generated/sprint16-reach.md`](generated/sprint16-reach.md).
+- **Gate 2, planted seeds: failed.** Given the right parents, the generator rebuilt 82 of 200 hidden theorems, where 180 were needed: 54 of 100 by rule 1 and 28 of 100 by rule 2. See [`generated/sprint16-planted.md`](generated/sprint16-planted.md).
+- Gates 3 and 4 and the predictions were not run. No seed was compared with a later theorem, so both halves of the later theorems are still unused for that.
+
+The preregistration says that a failed gate ends the sprint. The generator was not changed and tried again.
+
+### Why it missed
+
+This comes from reading the list of misses. No cause was tested.
+
+- **Rule 2 keeps the variables of A fixed.** `Polynomial.natTrailingDegree_C` rewrites a bound by a general degree at the degree `0`. A generator that never puts `0` for that variable cannot find it.
+- **Many proofs of one step need a definition unfolded,** such as a composition or an order read backwards. The one-step test unfolds only reducible definitions.
+- **Some planted proofs hang on general logic,** such as `Eq.symm`, `funext` or `Exists.choose_spec`. Their conclusions fit almost anything, and rule 1 has little to hold on to.
+
+So the generator is too narrow, or the shape chosen for the planted theorems is too wide, or both. The gate does not tell these apart.
+
+### What else was learned
+
+- On a sample of 10,000 theorems the generator made about 1,000 seeds in half a minute. With all 304,332 theorems it did not finish loading before it was stopped, because the laptop was overloaded. Its speed at full size is not known.
+- The plan said that nothing had to be downloaded. That was wrong: the image with the older Lean was gone, and Lean 4.34.0 was downloaded again.
+
+The plan follows as it was frozen.
 
 ## Question
 

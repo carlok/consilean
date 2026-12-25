@@ -112,6 +112,12 @@ sh container/sprint15.sh wide
 sh container/sprint15.sh tables
 ```
 
+Sprint 16 asks whether a score can pick out, among theorems made by combining others mechanically, the ones that Mathlib later added. It ended at its second gate, so the question is still open. The generator rebuilt 82 of 200 hidden theorems from the right parents, and 180 were needed. The gate before it held: 1,353 of the theorems that Mathlib added between September and December 2026 have a proof from at most four theorems it already had. The plan and the result are in [`docs/sprint-16.md`](docs/sprint-16.md).
+
+```bash
+sh container/sprint16.sh reach
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).
