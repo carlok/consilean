@@ -867,6 +867,28 @@ This is a rough ceiling and not a promise. Mathlib's proof need not be the short
 
 **Limits.** Three months of additions show what people worked on, not what is worth having. A hit is a statement that somebody wanted, not a deep one. Nothing is proposed to Mathlib.
 
+## Amendment 2026-12-25 — H17 details: seeds, one step, planted seeds
+
+Written after gate 1 passed and before gates 2 to 4. The code is in `lean/Seeds.lean` and the drivers `lean/Seeds*.lean`.
+
+**What was seen.** Gate 1, with its 12 examples from the development half. A trial of the generator on every thirtieth theorem, about 10,000 of them, for speed and for errors. A few of its seeds were read. No seed was compared with a later theorem, and no planted theorem was tried.
+
+**Library.** The theorems of v4.34.0 that are neither auxiliary nor private: 304,332. Parents come from the `Mathlib` modules and are not deprecated. Partners, and the theorems of the one-step test, come from all of them.
+
+**A draw.** A is drawn first, then the rule, each with equal chance. For rule 1 a hypothesis of A is drawn, for rule 2 a part of its conclusion, with up to four tries. The partner B is drawn among the theorems that a discrimination tree finds to fit, again with up to four tries. Two theorems drawn blindly would almost never fit. "Crossed" draws, half of them, only accept a B from another top-level folder. B is not among the parents of A.
+
+- *Rule 1.* The hypothesis of A is unified with the conclusion of B. The types and instances of one of the two are fixed, and those of the other may be filled in. Both ways are tried.
+- *Rule 2.* The tactic `rw` with B, from left to right or from right to left, applied to the conclusion of A with its variables fixed.
+- Instances are looked for. One that is not found stays as an assumption when it is about a variable, and otherwise the draw fails. A hypothesis that occurs twice is kept once.
+- At levels 2 and 3, A is a seed of the level below and B is a library theorem. For one shard there are 600 draws at level 1, 200 at level 2 and 100 at level 3.
+- A statement of more than 1,500 nodes is dropped, and so is one seen before in its shard.
+
+**One step.** A theorem proves a statement in one step when its conclusion unifies with that of the statement, unfolding only reducible definitions and instances, when every instance is found, and when every other hypothesis is one of those the statement has. This one test serves for dropped seeds, for hits and for planted seeds. Each try has a limit of heartbeats, and one that runs out counts as no. So a few dropped seeds or hits can be lost.
+
+**Planted seeds.** The 200 hidden theorems are 100 for each rule, drawn at random with seed `0` among the theorems of Mathlib whose proof has the shape of one step: `A … (B …) …` for rule 1, and `Iff.mp (B …) (A …)` or the same with `Iff.mpr` for rule 2, where every other proof in it is a hypothesis or an instance. One counts as rebuilt when some seed made from A and B proves it in one step. The gate needs 180 of 200.
+
+**One change to gate 3.** It said that no seed may use an axiom that its parents do not. Rewriting with an equivalence needs `propext`, so rule 2 would break that by design. Now no seed may use an axiom other than Lean's three usual ones, `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
