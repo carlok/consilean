@@ -21,6 +21,7 @@ from consilean.anonhash.sprint11 import statement_rows
 from consilean.ingest.corpus import repo_root
 
 OLDER_ENV = "CONSILEAN_SPRINT11_OLDER"
+WORK_ENV = "CONSILEAN_SPRINT16_WORK"
 MOST = 4
 ENOUGH = 100
 EXAMPLES = 12
@@ -114,6 +115,41 @@ def premises(name: str, old: Library, new: Library, uses: Uses, *, through: bool
     return Premises(frozenset(older), frozenset(glue), frozenset(newer))
 
 
+def work_dir() -> Path:
+    return Path(os.environ[WORK_ENV])
+
+
+def compiled(root: Path, *modules: str) -> Path:
+    """The files of `lean/` that a driver imports, compiled for the Lean of this container."""
+    out = work_dir() / f"modules-{os.environ['CONSILEAN_SIDE']}"
+    for module in modules:
+        source, made = root / "lean" / f"{module}.lean", out / f"{module}.olean"
+        if not made.is_file() or made.stat().st_mtime < source.stat().st_mtime:
+            lean.compile_module(source, module, out)
+    return out
+
+
+def drive(name: str, out: Path, *, names: Path, modules: tuple[str, ...], env: dict[str, str] | None = None) -> lean.Step:
+    """Run a driver of `lean/` that imports some of our own files."""
+    root = repo_root()
+    path = lean.lean_path(compiled(root, *modules))
+    given = {**(env or {}), "LEAN_PATH": path, "CONSILEAN_OUT": str(out), "CONSILEAN_NAMES": str(names)}
+    return lean.run(f"h17-{name}", ["lean", str(root / "lean" / f"{name}.lean")], env=given)
+
+
+def later() -> dict:
+    """On the newer library: the statements of the later theorems, as text for the older Lean."""
+    work, older = work_dir(), Path(os.environ[OLDER_ENV])
+    old, new = load(older / "h7.tsv"), load(lean.cache_dir() / "h7.tsv")
+    stated = {statement for _, statement, _ in statement_rows(older / "compared.old").values() if statement}
+    names = later_theorems(old, new, stated, statement_rows(older / "compared.new"))
+    (work / "later.names").write_text("".join(f"{name}\n" for name in names), encoding="utf-8")
+    listed = [n for n, c in old.items() if c.kind == "theorem" and not c.auxiliary and not n.startswith("_private.")]
+    (work / "theorems.names").write_text("".join(f"{name}\n" for name in sorted(listed)), encoding="utf-8")
+    step = drive("SeedsLater", work / "later.txt", names=work / "later.names", modules=("AnonymousHash", "Holes"))
+    return {"later": len(names), "theorems": len(listed), "step": asdict(step)}
+
+
 def count(found: dict[str, Premises]) -> dict:
     """The gate and the counts that are reported with it."""
     settled = {name: p for name, p in found.items() if not p.newer}
@@ -188,8 +224,11 @@ def render(data: dict) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["reach"])
-    parser.parse_args()
+    parser.add_argument("command", choices=["reach", "later"])
+    command = parser.parse_args().command
+    if command != "reach":
+        print(json.dumps({"later": later}[command]()))
+        return
     data = reach()
     generated = repo_root() / "docs" / "generated"
     (generated / "sprint16-reach.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
