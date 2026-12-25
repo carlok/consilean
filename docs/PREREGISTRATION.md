@@ -822,6 +822,51 @@ So a bound is computed beside the preregistered run, which keeps going. The boun
 - H14 missed if the low bound is above `0.05`.
 - Otherwise it is undecided until the preregistered run ends. If that run ends, its result replaces the bound.
 
+## Amendment 2026-12-25 — H17: can a score pick out the theorems Mathlib later added?
+
+Written before any code or run of this sprint. The plan, with its question and reasons, is [`sprint-16.md`](sprint-16.md). Where the two differ, this amendment decides.
+
+**Versions.** Those of H9: Mathlib v4.34.0 and v4.37.1. Nothing is downloaded. No language model is used at any step.
+
+**Later theorems.** A theorem of v4.37.1 in a `Mathlib` module, not auxiliary and not private, whose name no constant of v4.34.0 has, whose statement no theorem of v4.34.0 has, and whose statement uses only constants that v4.34.0 has by name. "Same statement" is that of the H8 details. A later theorem is in the development half when the first hexadecimal digit of the SHA-256 of its name is even, and in the test half otherwise.
+
+**Seeds.** A seed is made by one use of one rule on two theorems A and B: B discharges a hypothesis of A, or B, an equation or an equivalence, rewrites the conclusion of A. At level 1 both come from v4.34.0. At levels 2 and 3 one is a seed of the level below. Parents are drawn at random with seed `0`, half of the draws from two different top-level folders of Mathlib. A seed is dropped when a theorem of v4.34.0 has its statement, or `simp` or a single theorem of v4.34.0 proves it. Generation stops at one million seeds or after 8 hours.
+
+**Hits.** A seed is a hit when it proves a later theorem in one step, with nothing left to show, and no theorem of v4.34.0 does.
+
+**Scores**, from v4.34.0 only: *surprise*, the effort of bounded automation divided by the length of the statement; *use*, the number of proofs that use both parents; *bridge*, the distance between the parents in the dependency graph. Their exact form, their limits and how they are combined are settled on the development half, written down as a further amendment, and not changed after that.
+
+**Gates, in this order.** A gate that fails ends the sprint, and that is written down.
+
+1. *Reach.* At least **100** later theorems are within reach, as defined below.
+2. *Planted seeds.* Given the right parents, the generator rebuilds at least `0.90` of 200 hidden theorems of one step.
+3. *Kernel.* A second process gives every scored seed to the kernel again. None is refused and none uses an axiom that its parents do not.
+4. *Enough hits.* Each half has at least **30** hits. A program reports only the count for the test half. With fewer, H17 is undecided, not missed.
+
+**Predictions.** All hits of the test half are ranked together with 3,000 random seeds that are not hits, by a program that is not told which are which. H17 holds if both are true.
+
+1. At least **0.50** of the hits score higher than nine tenths of the others. Chance gives 0.10.
+2. That share is at least **1.5** times the same share for the better of two dull scores: the shortest statement, and the most common constants.
+
+The thresholds are guesses. The test half is scored once.
+
+### Reach
+
+A later theorem is *within reach* when its proof in v4.37.1 uses at least one and at most four theorems of v4.34.0, and nothing newer. Three levels combine four theorems.
+
+- The constants are those that occur in the proof term. An auxiliary constant that is newer, such as `foo._proof_1`, is replaced by the constants of its own type and value.
+- An auxiliary theorem of v4.34.0, such as `foo._simp_1`, counts as the declaration it was made from, and not at all when that is not a theorem.
+- Theorems in the `Init` modules of Lean itself do not count. They are mostly the glue that `rw` and `simp` leave behind.
+- "Newer" means that no constant of v4.34.0 has the name.
+
+Reported without a threshold: the count when `Init` theorems do count; the later theorems with no counted theorem at all, which follow by unfolding and which the rule for seeds does not make; the distribution of the number of theorems; and the count when newer theorems are replaced by their own proofs too.
+
+This is a rough ceiling and not a promise. Mathlib's proof need not be the shortest. A seed must also meet the exact statement, and the right parents must be drawn. Steps by definition, by instances and by computation are not seen.
+
+**What was seen before writing this.** The number of later theorems, 5,254, their counts by top-level folder, and 25 names drawn at random. A count of premises was tried on the recorded hash table, which holds only the constants of statements, so it says nothing about proofs. No proof was looked at.
+
+**Limits.** Three months of additions show what people worked on, not what is worth having. A hit is a statement that somebody wanted, not a deep one. Nothing is proposed to Mathlib.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
