@@ -979,6 +979,45 @@ Written after Sprint 18 ended at its second gate, and before any code or run of 
 
 **One more limit.** Hits come in families, for example several lemmas that compose a continuous function with another. They are not independent, so the interval given for the share of hits is too narrow.
 
+## Amendment 2026-12-26 — H21: where drawing should start
+
+Written after Sprint 19, and before any draw that counts. The plan is [`sprint-20.md`](sprint-20.md). Where the two differ, this amendment decides. No language model is used at any step.
+
+**Question.** Do seeds that start from theorems which many proofs use hit later theorems more often than seeds that start anywhere? Hits are counted by what a seed proves, not by the names of its parents. The hits of Sprints 18 and 19 were found through the parents that later proofs name, and that favours much used theorems.
+
+**Two arms.** Both use the rules of `lean/Seeds.lean` at commit `3ad227c`, for seeds of level 1.
+
+- *Even.* The first parent A is any of the 251,283 theorems that can be one, all with the same chance. This is the drawing of Sprint 18.
+- *Much used.* The chance of A is proportional to 1 plus the number of proofs of v4.34.0 that use it.
+
+Everything after A is the same in both arms: the rule, the partner B, the four tries. Each arm gets **1,000,000** draws, in 500 pairs of shards of 2,000 draws, numbered from 1000. If the machine has to stop before the end, the pairs of which both shards are complete count, and no others.
+
+**Hit.** A seed of at most 1,500 nodes that proves a later theorem in one step, where no theorem of v4.34.0 proves the seed or the later theorem in one step, `simp` does not prove the seed, and the kernel accepts it in a second process with no axiom beyond `propext`, `Classical.choice` and `Quot.sound`. The later theorems are the 5,251 of H17 that are listed, as far as v4.34.0 can read their statements.
+
+**Order of the checks.** A seed is compared with the later theorems first, and the slow filters see only those that prove one. That changes which seeds are filtered and not which ones count. The drawing does not learn what was hit.
+
+**Tables.** To find what a seed may prove, a table of shapes is used, since trying every pair would take months. The table of Sprint 16 goes by the exact shape of a conclusion. A test before this amendment showed that it misses 21 of the 91 known hits: it cannot see that `Continuous (f ∘ g)` is `Continuous fun x => f (g x)`. So the later theorems are now looked up by a coarse shape. For an equation, an equivalence, an order, a membership or a negation it is the name in front of each side, and for everything else only the first name. This table misses 2 of the 91. The condition that no theorem of v4.34.0 proves the seed or the later theorem in one step has the same blind spot. It is checked with the exact table during the run, as in Sprint 18, and again with the coarse table afterwards, for every seed that is left. Only a seed that passes both is a hit.
+
+**What is counted.** The number of *different later theorems* that each arm proves. A theorem that is proved many times counts once in an arm. Nothing is fitted, so both halves count. Of the test half only numbers are reported, as before.
+
+**Gates, in this order.** A gate that fails ends the sprint, and that is written down.
+
+1. *Control.* With the coarse table the program finds at least **0.95** of the 91 hits of Sprint 18. Shard 59 of Sprint 18, drawn again, gives its one random hit again.
+2. *Enough hits.* The two arms together prove at least **10** different later theorems. With fewer, H21 is undecided.
+
+**Predictions.**
+
+1. The much used arm proves at least **2** times as many later theorems as the even arm.
+2. The difference is not chance: the exact two-sided binomial test of the two counts gives p under **0.05**.
+
+H21 holds if both are true.
+
+**What is known now.** The weight was chosen after a look at the 40 hits of level 1 in the development half. With the chance that each of them has to be drawn from its named parents, a million draws give 0.37 of them when A is even, 0.81 with the square root of the weight above, 1.20 with its power 0.75, and 1.53 with the weight itself. So about four times as many are expected by that route. The weight without a power was taken because it is the simplest. Sprint 18 found one hit in 50,500 even draws, by another route. For a speed test 1,800 draws were made in each arm. They have other numbers and do not count, and only their times were read. The coarse table was also tried on 1,382 random seeds of Sprint 18, and none of them proved a later theorem.
+
+**Reported without a threshold.** Hits in a million draws in each arm, with an interval; the time each arm takes; how many different pairs of parents and first parents are behind the hits; how many hits have the parents that the later proof names; and what was proved but does not count.
+
+**Limits.** Later theorems come in families, and one good pair of parents can prove several. They are not independent, so the p-value is too small. The numbers of different parents show how much. Seeds of level 2 are not drawn. The coarse table still misses some proofs, in both arms. A hit is a lemma that Mathlib wanted, which is not the same as interesting mathematics.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
