@@ -144,6 +144,16 @@ sh container/sprint19.sh final
 sh container/sprint19.sh tables
 ```
 
+Sprint 20 puts that dull rule where it would matter, in the drawing itself. H21 holds. A million draws from much used theorems prove 22 theorems that Mathlib added later, and a million even draws prove 7. The first count said 70, but the kernel refuses 49 of those proofs, and the report explains how they got in. See [`docs/sprint-20.md`](docs/sprint-20.md) and [`docs/generated/sprint20.md`](docs/generated/sprint20.md).
+
+```bash
+sh container/sprint20.sh control
+sh container/sprint20.sh draw
+sh container/sprint20.sh kernel
+sh container/sprint20.sh verify
+sh container/sprint20.sh count
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).

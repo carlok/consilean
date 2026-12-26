@@ -7,6 +7,7 @@
 - **Gate 1: passed** on 26 December. Of 1,001 real theorems of Mathlib, 0.96 pass the checks of form, and 0.80 were asked. Loose ends stop 29 of them, the other checks 7 or fewer each.
 - **Drawing: from much used theorems.** Sprint 20 ended on 27 December and found that it hits about three times as often. The chance of a first parent is 1 plus the number of December's proofs that use it.
 - **A repair before the pilot.** Sprint 20 also showed that the one-step test can say yes without a proof. Here it is replaced by the one of `lean/Sound.lean`, where the kernel checks every proof.
+- **Gate 2, first pilot: failed.** 50,000 draws made 19,721 different theorems. 26% of them pass the checks of form, and 187 of 400 of those pass the slow checks. Of 60 of these, 38 have grade 1 or more, and 45 were asked. One has grade 2. The statements and the grades are in [`generated/sprint21-pilot-1.md`](generated/sprint21-pilot-1.md). The filters are repaired once, as planned.
 
 ## Aim
 
