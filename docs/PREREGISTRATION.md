@@ -889,6 +889,39 @@ Written after gate 1 passed and before gates 2 to 4. The code is in `lean/Seeds.
 
 **One change to gate 3.** It said that no seed may use an axiom that its parents do not. Rewriting with an equivalence needs `propext`, so rule 2 would break that by design. Now no seed may use an axiom other than Lean's three usual ones, `propext`, `Classical.choice` and `Quot.sound`.
 
+## Amendment 2026-12-26 — H18: can a score tell hits from random seeds?
+
+Written after Sprint 16 ended at its second gate and before any code or run of this sprint. The plan, with its reasons, is [`sprint-17.md`](sprint-17.md). Where the two differ, this amendment decides. What is not said here is as in the two H17 amendments. No language model is used at any step.
+
+**Why a new hypothesis.** H17 looked for hits among a million random seeds. A rough count, made after Sprint 16 ended, gives between one and nine hits in each half, and 30 are needed. H18 asks the same of the score, but builds the hits from the parents that a later proof names.
+
+**Generator.** The 200 hidden theorems of Sprint 16 have been seen and are material for development. Three changes are tried on them, one at a time: rewriting may give values to the variables of A; the one-step test may unfold ordinary definitions within its limit of heartbeats; theorems of general logic are no parents and are not planted, by a fixed list of modules. A change that recovers nothing is left out. The generator, the list and the limits are then written down as a further amendment and not changed. When it rebuilds less than `0.90` of the old hidden theorems that are left, the sprint ends there, and no fresh ones are drawn.
+
+**Hits.** A later theorem is tried when its proof uses exactly two (level 1) or exactly three (level 2) theorems of v4.34.0 and nothing newer, counted as for reach. The generator applies its rules to those theorems in every order, at level 2 with the seed of level 1 as A. A seed is a hit when it proves the later theorem in one step and the filters keep it: no theorem of v4.34.0 has its statement or proves it in one step, and `simp` does not prove it. The later theorem must not be proved by a theorem of v4.34.0 in one step either. When several seeds qualify, one is chosen at random with seed `0`. Each later theorem gives at most one hit.
+
+**Others.** For each half, 3,000 seeds that the generator draws at random, in the same proportions of level and rule as the hits of that half. A seed that proves a later theorem in one step is replaced. A seed is used in one half only.
+
+**Scores.** Surprise, use and bridge, combined on the development half. Exact forms, limits and weights are written down as a further amendment before the test half is scored. The dull scores are three: the shortest statement, the most common constants, and the most used parents, which is the number of proofs of v4.34.0 that use each parent, averaged on a logarithmic scale.
+
+**Gates, in this order.** A gate that fails ends the sprint, and that is written down.
+
+1. *Planted seeds.* The generator rebuilds at least **180** of 200 fresh hidden theorems, 100 for each rule, drawn with seed `1`, none of them among the old ones. They are tried once.
+2. *Enough hits.* At least **30** in each half. For the test half a program reports only the count. With fewer, H18 is undecided.
+3. *Kernel.* A second process gives every scored seed to the kernel again. None is refused and none uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`.
+
+**Predictions.** The hits of the test half are ranked together with its 3,000 others by a program that is not told which are which. H18 holds if both are true.
+
+1. At least **0.50** of the hits score higher than nine tenths of the others. Chance gives 0.10.
+2. That share is at least **1.5** times the same share for the best of the three dull scores.
+
+The test half is scored once.
+
+**Reported without a threshold.** Each score alone; the shares for each level and rule; and the number of hits to expect from a million random draws, which is the sum over the development hits of the probability that one draw makes them.
+
+**What was seen before writing this.** Everything in the report of Sprint 16, with its 200 hidden theorems and 12 later theorems of the development half with their premises. No seed has been compared with a later theorem.
+
+**Limits.** The parents of a hit come from a proof that a person wrote. A seed from other parents that proves the same theorem is not found. A good result says that the score recognises combinations that people make, and not that it finds all useful ones.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
