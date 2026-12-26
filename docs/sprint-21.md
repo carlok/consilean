@@ -2,6 +2,10 @@
 
 **Status:** approved by Carlo and frozen on 26 December 2026, before any draw. One choice waits for the result of [Sprint 20](sprint-20.md): how the first theorem of a pair is drawn. If that sprint finds that drawing from much used theorems hits more often, it is used here too. If not, or if it is undecided, every theorem has the same chance.
 
+## Progress
+
+- **Gate 1: passed** on 26 December. Of 1,001 real theorems of Mathlib, 0.96 pass the checks of form, and 0.80 were asked. Loose ends stop 29 of them, the other checks 7 or fewer each.
+
 ## Aim
 
 Sprints 16 to 20 asked whether mechanical combinations meet what Mathlib later added. This sprint asks for something else: **theorems that nobody has stated and that Mathlib was not about to add.** They may be modest. They are made from two theorems (level 1), three (level 2) or four (level 3).
