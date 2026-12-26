@@ -2,6 +2,8 @@
 
 **Status:** frozen on 26 December 2026, before any run. The H18 amendment in [`PREREGISTRATION.md`](PREREGISTRATION.md) decides where the two differ.
 
+> **Correction, 26 December 2026.** The rough count below, one to nine hits in each half for a million random seeds, is too low. It counts only the parents that a later proof names. Sprint 18 found one hit in 17,454 random seeds, from other parents. See [`sprint-18.md`](sprint-18.md).
+
 ## Result
 
 **The sprint ended before its first gate. H18 was not tested, so nothing is known yet about the score.**

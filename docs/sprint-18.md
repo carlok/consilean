@@ -1,6 +1,30 @@
 # Sprint 18
 
-**Status:** frozen on 26 December 2026, before any run. The H19 amendment in [`PREREGISTRATION.md`](PREREGISTRATION.md) decides where the two differ.
+**Status:** ended on 26 December 2026. The plan below was frozen before any run. The H19 amendment in [`PREREGISTRATION.md`](PREREGISTRATION.md) decides where the two differ.
+
+## Result
+
+**The sprint ended at its second gate. H19 was not tested. No score was computed, for hits or for others, in either half.**
+
+- **Gate 1, enough hits: passed.** The development half has 50 hits and the test half 41, and 30 were needed in each. See [`generated/sprint18-hits.md`](generated/sprint18-hits.md).
+- **Gate 2, kernel: failed.** Of the 6,091 seeds to be scored, 6,089 were accepted, with no axiom beyond Lean's three usual ones. Two were refused, and the gate allows none.
+- The two are random seeds. All 91 hits were accepted.
+
+### The two refused seeds
+
+`Seed.19.1.396` and `Seed.79.1.34` are not well formed. In both, two types live in universes that would have to be equal, and the generator never settled whether they are. Lean's unifier may put such a question off, and the generator did not ask for the answer before it wrote the seed down. The first comes from `MvPowerSeries.hasSubst_of_constantCoeff_zero` and `Setoid.ext`, the second from `CategoryTheory.ObjectProperty.EssentiallySmall.of_functor` and `CategoryTheory.exists_equivalence_iff_of_locallySmall`.
+
+Two bad seeds among 3,000 could hardly change a share of hits. But the rule was written down before, and it says none.
+
+### A random seed that hit
+
+The pool has 17,454 random seeds, from about 40,000 draws that did not all succeed. One of them proves a later theorem in one step: `le_multiplicity_iff_replicate_subperm_primeFactorsList`, of the development half. It was made by rewriting `le_padicValNat_iff_replicate_subperm_primeFactorsList` with `Nat.padicValNat_def`. No theorem of September proves it in one step, so it is a hit in the sense of H17. Its proof in Mathlib does not use these two alone, so it is not among the 50.
+
+**This corrects a claim of Sprint 17.** There a rough count gave one to nine hits in each half for a million random seeds, too few for the gate of H17. It counted only the parents that a later proof names. By that route the development hits here give about 0.4 for a million draws, and at most eight times as many. But other parents can do as well. One hit in 17,454 seeds means about 57 in a million, with a 95% interval from 1.5 to 319. So a million seeds may or may not be enough, and one hit cannot decide it.
+
+### What is ready
+
+Everything the scores read has been computed and not looked at: the effort of automation on every seed, the proofs that use each parent, and the constants of each statement. What is missing is a rule for seeds that the kernel refuses. That is for a new hypothesis, written down first.
 
 ## Question
 

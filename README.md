@@ -124,6 +124,15 @@ Sprint 17 asks the same of the score, with hits built from the parents that late
 sh container/sprint17.sh changes
 ```
 
+Sprint 18 keeps the generator and fixes the formulas of the score. It has 50 hits in one half and 41 in the other, which is enough. It ended at the next gate: the kernel refused 2 of 6,091 seeds, both random ones, and none was allowed. No score was computed. One of 17,454 random seeds turned out to be a theorem that Mathlib added later. See [`docs/sprint-18.md`](docs/sprint-18.md).
+
+```bash
+sh container/sprint18.sh hits
+sh container/sprint18.sh listing
+sh container/sprint18.sh others
+sh container/sprint18.sh kernel
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).

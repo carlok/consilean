@@ -2,6 +2,7 @@
 # Entry point of Sprint 18. Every command runs in Podman without network access, on Mathlib v4.34.0.
 #
 #   sh container/sprint18.sh hits      H19, gate 1: seeds from the parents that later proofs name
+#   sh container/sprint18.sh listing   write the hits of the development half to docs/generated/sprint18-hits.md
 #   sh container/sprint18.sh others    random seeds, mixed with the hits under neutral names
 #   sh container/sprint18.sh kernel    H19, gate 2: every scored seed again, in a second process
 #   sh container/sprint18.sh facts     what the scores read: proofs, statements, effort of automation
@@ -67,6 +68,6 @@ case "${1:-}" in
         run 'CONSILEAN_NAMES=/work/theorems.names CONSILEAN_OUT=/work/proofs.tsv driver SeedsProofs
             CONSILEAN_NAMES=/work/theorems.names CONSILEAN_OUT=/work/statements.tsv driver SeedsStatements
             CONSILEAN_NAMES=/work/scored.names CONSILEAN_SEEDS=/work/all CONSILEAN_LIMIT=10000 CONSILEAN_OUT=/work/effort.tsv driver SeedsEffort' ;;
-    settle | final | tables) run "step $1" ;;
-    *) echo "usage: sh container/sprint18.sh hits|others|kernel|facts|settle|final|tables" >&2; exit 2 ;;
+    listing | settle | final | tables) run "step $1" ;;
+    *) echo "usage: sh container/sprint18.sh hits|listing|others|kernel|facts|settle|final|tables" >&2; exit 2 ;;
 esac
