@@ -31,6 +31,7 @@ So every claim was asked again, with the proof written down and the kernel as th
 - The kernel refused 80 of the 7,071 pairs. 49 had been counted as hits, all from the seed above. The other 31 had not been counted anyway.
 - No pair became a hit that was not one before.
 - All 91 known hits of Sprint 18 and its one random hit have real proofs. So the results of Sprints 18 and 19 do not rest on this fault.
+- The 17,454 random seeds of Sprint 18 were compared with the later theorems again, with the coarse table and the new test. The one known hit is still the only one, so that number stays.
 - Six of those 91 follow in one step from September's library by the coarse table, so by the rules of this sprint they would not count.
 
 The look at the total on 26 December, 36 seeds and 79 later theorems, was too high for the same reason.

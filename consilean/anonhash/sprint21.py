@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 from collections import Counter
 from dataclasses import dataclass
@@ -79,12 +80,16 @@ def different(seeds: list[Seed]) -> list[Seed]:
     return out
 
 
+def pilot_dir() -> Path:
+    return work_dir() / os.environ["PILOT"]
+
+
 def choose() -> dict:
     """A random choice of the seeds that pass the checks of form, for the slow checks of the pilot."""
-    work = work_dir()
-    passing = [s.name for s in different(read(work / "pilot")[0]) if s.form == "ok"]
+    work = pilot_dir()
+    passing = [s.name for s in different(read(work / "drawn")[0]) if s.form == "ok"]
     chosen = random.Random(SEED).sample(passing, min(CHOSEN, len(passing)))
-    (work / "pilot.chosen").write_text("".join(f"{n}\n" for n in chosen), encoding="utf-8")
+    (work / "chosen").write_text("".join(f"{n}\n" for n in chosen), encoding="utf-8")
     return {"pass the checks of form": len(passing), "chosen": len(chosen)}
 
 
@@ -101,9 +106,9 @@ def sifted(path: Path) -> list[tuple[str, str, str, tuple[str, str], int]]:
 
 
 def pilot() -> dict:
-    work = work_dir()
-    seeds, counts = read(work / "pilot")
-    rows = sifted(work / "pilot.sifted")
+    work = pilot_dir()
+    seeds, counts = read(work / "drawn")
+    rows = sifted(work / "sifted")
     ms = counts.pop("ms")
     once = different(seeds)
     out = {
@@ -117,9 +122,9 @@ def pilot() -> dict:
 
 def sixty() -> dict:
     """The first 60 that passed everything. The order was random before the slow checks."""
-    work = work_dir()
-    kept = [name for name, state, *_ in sifted(work / "pilot.sifted") if state == "kept"][:READ]
-    (work / "pilot.sixty").write_text("".join(f"{n}\n" for n in kept), encoding="utf-8")
+    work = pilot_dir()
+    kept = [name for name, state, *_ in sifted(work / "sifted") if state == "kept"][:READ]
+    (work / "sixty").write_text("".join(f"{n}\n" for n in kept), encoding="utf-8")
     return {"to read": len(kept)}
 
 

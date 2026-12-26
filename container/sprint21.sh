@@ -7,13 +7,15 @@
 #   sh container/sprint21.sh pilot     gate 2: 50,000 draws of level 1 and the slow checks on a random choice
 #   sh container/sprint21.sh sixty     print 60 random seeds that passed everything
 #
+# CONSILEAN_PILOT is the number of the pilot, 1 or 2. Each has shards of its own.
 # CONSILEAN_FIRST says how the first parent is drawn, `even` or `used`. Needs corpora/cache/sprint7/h7.tsv.
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 work=$root/corpora/cache/sprint21
 threads=${CONSILEAN_THREADS:-8}
-mkdir -p "$work/ol" "$work/pilot"
+pilot=pilot${CONSILEAN_PILOT:-2}
+mkdir -p "$work/ol" "$work/$pilot/drawn"
 
 run() {
     podman run --rm --network=none --read-only --read-only-tmpfs=false \
@@ -23,7 +25,7 @@ run() {
         --volume="$root/corpora/cache/sprint7:/cache:ro" --volume=consilean-mathlib-v4.37.1:/mathlib:ro \
         --env=PYTHONDONTWRITEBYTECODE=1 --env=PYTHONPATH=/src --env=HOME=/tmp --env=CONSILEAN_THREADS="$threads" \
         --env=CONSILEAN_SECONDS="${CONSILEAN_SECONDS:-43200}" --env=CONSILEAN_FIRST="${CONSILEAN_FIRST:-even}" \
-        --env=CONSILEAN_SPRINT16_WORK=/work --env=CONSILEAN_SPRINT7_CACHE=/cache --env=CONSILEAN_LOG=/work/log --env=CONSILEAN_LIMIT=10000 \
+        --env=PILOT="$pilot" --env=FROM=$((1950 + 50 * ${CONSILEAN_PILOT:-2})) --env=CONSILEAN_SPRINT16_WORK=/work --env=CONSILEAN_SPRINT7_CACHE=/cache --env=CONSILEAN_LOG=/work/log --env=CONSILEAN_LIMIT=10000 \
         --env=CONSILEAN_NAMES=/work/theorems.names --env=CONSILEAN_USES=/work/uses.tsv \
         localhost/consilean-sprint7:v4.37.1 sh -c "$setup$1"
 }
@@ -63,12 +65,12 @@ case "${1:-}" in
             CONSILEAN_CHOSEN=/work/check.chosen CONSILEAN_SEEDS=/work/check CONSILEAN_OUT=/work/check.sifted driver SearchSift
             CONSILEAN_CHOSEN=/work/check.chosen CONSILEAN_SEEDS=/work/check CONSILEAN_OUT=/work/check.printed driver SearchPrint' ;;
     pilot)
-        run 'CONSILEAN_OUT=/work/pilot CONSILEAN_LEVEL=1 CONSILEAN_SHARDS="2000 50" CONSILEAN_DRAWS=1000 driver SearchDraw
+        run 'CONSILEAN_OUT=/work/$PILOT/drawn CONSILEAN_LEVEL=1 CONSILEAN_SHARDS="$FROM 50" CONSILEAN_DRAWS=1000 driver SearchDraw
             step choose
-            CONSILEAN_CHOSEN=/work/pilot.chosen CONSILEAN_SEEDS=/work/pilot CONSILEAN_OUT=/work/pilot.sifted driver SearchSift
+            CONSILEAN_CHOSEN=/work/$PILOT/chosen CONSILEAN_SEEDS=/work/$PILOT/drawn CONSILEAN_OUT=/work/$PILOT/sifted driver SearchSift
             step pilot' ;;
     sixty)
         run 'step sixty
-            CONSILEAN_CHOSEN=/work/pilot.sixty CONSILEAN_SEEDS=/work/pilot CONSILEAN_OUT=/work/pilot.printed driver SearchPrint' ;;
+            CONSILEAN_CHOSEN=/work/$PILOT/sixty CONSILEAN_SEEDS=/work/$PILOT/drawn CONSILEAN_OUT=/work/$PILOT/printed driver SearchPrint' ;;
     *) echo "usage: sh container/sprint21.sh build|form|check|pilot|sixty" >&2; exit 2 ;;
 esac

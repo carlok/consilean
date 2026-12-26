@@ -8,6 +8,12 @@
 - **Drawing: from much used theorems.** Sprint 20 ended on 27 December and found that it hits about three times as often. The chance of a first parent is 1 plus the number of December's proofs that use it.
 - **A repair before the pilot.** Sprint 20 also showed that the one-step test can say yes without a proof. Here it is replaced by the one of `lean/Sound.lean`, where the kernel checks every proof.
 - **Gate 2, first pilot: failed.** 50,000 draws made 19,721 different theorems. 26% of them pass the checks of form, and 187 of 400 of those pass the slow checks. Of 60 of these, 38 have grade 1 or more, and 45 were asked. One has grade 2. The statements and the grades are in [`generated/sprint21-pilot-1.md`](generated/sprint21-pilot-1.md). The filters are repaired once, as planned.
+- **The repair.** One of the filters had an error. After `simp`, a seed lost the assumptions that its statement does not mention, such as that limits are unique, and then no theorem could prove it any more. So most disguises went through. Beyond that, the grades showed faults that a program can see, and these are new:
+  - Checks of form: a structure in the statement that is not the usual one, so that a reader cannot see it; two names for one object; both sides negated; objects from the inside of a proof.
+  - Checks with the parents in view: a parent about tactics or pure logic; a rewrite by a definition; a rewrite that brings in an object out of nowhere, such as 2 as the order of a swap; a seed that reads like one of its parents.
+  - Slow checks: the one-step test also reads an equation from right to left, and a hypothesis that always holds or never holds is a fault.
+- **Gate 1, again: passed.** With the new checks of form, 0.92 of 1,001 real theorems pass.
+- **A trial on old draws.** The seeds of the first pilot went through the repaired filters. 13 of the 22 with grade 0 fall to the checks of form and 3 to the slow ones, together with 9 of the 38 others. Another 92 seeds of that pilot were read quickly, and about 12 say nothing. This was for tuning and counts for nothing. The second pilot has draws of its own.
 
 ## Aim
 
