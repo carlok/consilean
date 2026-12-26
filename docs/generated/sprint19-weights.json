@@ -1,0 +1,64 @@
+{
+  "model": {
+    "mean": [
+      1.863457856212377,
+      0.018260398848762058,
+      0.8895582369449611
+    ],
+    "spread": [
+      1.2512078682422574,
+      0.14014879891375784,
+      0.1160151418681151
+    ],
+    "weights": [
+      0.022892397795879982,
+      0.49569329966738535,
+      -0.6189512079497771
+    ]
+  },
+  "development": {
+    "hits": 50,
+    "others": 3000,
+    "shares": {
+      "score": 0.54,
+      "surprise": 0.2,
+      "use": 0.32,
+      "bridge": 0.0,
+      "short": 0.5,
+      "common": 0.14,
+      "popular": 0.62
+    },
+    "interval": [
+      0.40398634328388083,
+      0.6703056539821737
+    ],
+    "best dull": "popular",
+    "strata": {
+      "level 1, discharge": [
+        30,
+        0.4
+      ],
+      "level 1, rewrite": [
+        10,
+        0.7
+      ],
+      "level 2, discharge": [
+        5,
+        0.6
+      ],
+      "level 2, rewrite": [
+        5,
+        1.0
+      ]
+    },
+    "parents already together": [
+      0.32,
+      0.01633333333333333
+    ],
+    "holds": [
+      true,
+      false
+    ],
+    "level 1 hits in a million draws": 0.3700648273062643
+  }
+}
