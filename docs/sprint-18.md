@@ -24,7 +24,7 @@ The pool has 17,454 random seeds, from 50,500 draws that did not all succeed. On
 
 ### What is ready
 
-Everything the scores read has been computed and not looked at: the effort of automation on every seed, the proofs that use each parent, and the constants of each statement. What is missing is a rule for seeds that the kernel refuses. That is for a new hypothesis, written down first.
+Everything the scores read has been computed and not looked at: the effort of automation on every seed, the proofs that use each parent, and the constants of each statement. What is missing is a rule for seeds that the kernel refuses. That is for a new hypothesis, written down first. It is H20, tested in [Sprint 19](sprint-19.md).
 
 ## Question
 

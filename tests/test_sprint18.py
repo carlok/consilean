@@ -45,3 +45,5 @@ def test_the_report_says_which_prediction_failed() -> None:
     fitted = {"model": {"weights": [0.1, 2.0, -1.0]}, "development": got | {"level 1 hits in a million draws": 0.4}}
     text = render(fitted, got)
     assert "**H19 does not hold.**" in text and "| 1.5 | 1.00 | fails |" in text and "| 0.50 | 0.75 | holds |" in text
+    later = render(fitted, got, 19)
+    assert "**H20 does not hold.**" in later and "container/sprint19.sh" in later and "H19" not in later

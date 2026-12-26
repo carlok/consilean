@@ -131,6 +131,17 @@ sh container/sprint18.sh hits
 sh container/sprint18.sh listing
 sh container/sprint18.sh others
 sh container/sprint18.sh kernel
+sh container/sprint18.sh facts
+```
+
+Sprint 19 adds one rule, that a seed the kernel refuses is not a seed, and reaches the test. H20 does not hold. The score puts 0.51 of the hits above nine tenths of the random seeds, where chance gives 0.10. Counting how many proofs already use the parents, a dull rule, puts 0.66 there. See [`docs/sprint-19.md`](docs/sprint-19.md) and [`docs/generated/sprint19.md`](docs/generated/sprint19.md).
+
+```bash
+sh container/sprint19.sh kernel
+sh container/sprint19.sh others
+sh container/sprint19.sh settle
+sh container/sprint19.sh final
+sh container/sprint19.sh tables
 ```
 
 H1 is not measured.
