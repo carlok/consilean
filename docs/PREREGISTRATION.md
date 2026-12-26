@@ -1020,6 +1020,8 @@ H21 holds if both are true.
 
 **Further draws, added on 26 December 2026 while the draws of H21 were running and before any hit was read.** After the 2,000,000 draws of H21, both arms get 600,000 more, in 300 pairs of shards numbered from 1500, in a folder of their own. The aim is that this sprint makes more than a million seeds in all. They do not count for H21, for its gates or for its predictions, whatever they show. They are reported apart: the number of seeds made, and the hits in a million draws.
 
+**A look at the total, 26 December 2026, 19:01.** With about six tenths of the 2,000,000 draws of H21 done, the hits so far were counted, for both arms together: 36 different seeds that prove 79 different later theorems, before the second look and before the kernel. No name was read and the arms were not told apart. The number of draws, the gates and the predictions stay as they are.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
