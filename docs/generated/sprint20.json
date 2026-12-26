@@ -1,0 +1,73 @@
+{
+  "pairs of shards": 500,
+  "arms": {
+    "even": {
+      "draws": 1000000,
+      "seeds made": 381771,
+      "hours of work": 32.7,
+      "seeds that prove a later theorem": 220,
+      "not counted": {
+        "later theorem in one step": 2,
+        "later theorem in one step, by the coarse table": 8,
+        "one step": 3135,
+        "simp": 17
+      },
+      "refused by the kernel": 0,
+      "seeds that hit": 7,
+      "later theorems": 7,
+      "by half": {
+        "development": 5,
+        "test": 2
+      },
+      "different pairs of parents": 7,
+      "different first parents": 7,
+      "named by the later proof": 1,
+      "a million draws": [
+        2.8,
+        7.0,
+        14.4
+      ]
+    },
+    "used": {
+      "draws": 1000000,
+      "seeds made": 416913,
+      "hours of work": 53.4,
+      "seeds that prove a later theorem": 262,
+      "not counted": {
+        "later theorem in one step": 8,
+        "later theorem in one step, by the coarse table": 15,
+        "no proof, by the kernel": 49,
+        "one step": 3720,
+        "simp": 81
+      },
+      "refused by the kernel": 0,
+      "seeds that hit": 27,
+      "later theorems": 22,
+      "by half": {
+        "development": 11,
+        "test": 11
+      },
+      "different pairs of parents": 21,
+      "different first parents": 21,
+      "named by the later proof": 4,
+      "a million draws": [
+        13.8,
+        22.0,
+        33.3
+      ]
+    }
+  },
+  "claimed": {
+    "even": 7,
+    "used": 70
+  },
+  "even": 7,
+  "used": 22,
+  "both": 1,
+  "decided": true,
+  "p": 0.008130058646202087,
+  "holds": [
+    true,
+    true
+  ]
+}

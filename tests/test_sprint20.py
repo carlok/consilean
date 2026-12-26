@@ -2,7 +2,7 @@
 
 import pytest
 
-from consilean.anonhash.sprint20 import Proof, compare, complete, poisson, render, second_look, tail
+from consilean.anonhash.sprint20 import NO_PROOF, Proof, compare, complete, poisson, render, second_look, tail, third_look, verdicts
 
 
 def test_only_pairs_of_shards_count() -> None:
@@ -37,8 +37,8 @@ def test_the_report_names_no_theorem_of_the_test_half() -> None:
     arm = {"draws": 1000, "seeds made": 400, "hours of work": 1.0, "seeds that prove a later theorem": 12, "not counted": {"simp": 2},
            "refused by the kernel": 0, "seeds that hit": 12, "later theorems": 12, "by half": {"development": 6, "test": 6},
            "different pairs of parents": 1, "different first parents": 1, "named by the later proof": 0, "a million draws": [1.0, 2.0, 3.0]}
-    text = render({"arms": {"even": arm, "used": arm}} | compare({"even": set(), "used": set(names)}), {"even": [], "used": proofs})
-    assert "**H21 holds.**" in text
+    text = render({"arms": {"even": arm, "used": arm}, "claimed": {"even": 0, "used": 61}} | compare({"even": set(), "used": set(names)}), {"even": [], "used": proofs})
+    assert "**H21 holds.**" in text and "the count was 61 and 0" in text
     for n in names:
         assert (f"`{n}`" in text) == (half(n) == "development")
 
@@ -49,3 +49,12 @@ def test_the_coarse_table_has_the_last_word() -> None:
     assert second_look(p, {("s", "t"): "one step"}).state == "one step, by the coarse table"
     simp = Proof("s", "simp", "rewrite", 9, ("A", "B"), "u")
     assert second_look(simp, {}) == simp
+
+
+def test_a_hit_needs_a_proof_that_the_kernel_accepts() -> None:
+    verdict = verdicts(["s\tt\tproved\t\t\t", "s\tu\trefused\t\t\t", "r\tt\tproved\tA\t\tsimp", "q\tt\tproved\t\tB\t", "p\tt\tproved\t\tB\tsimp"])
+    assert list(verdict.values()) == ["hit", NO_PROOF, "one step", "later theorem in one step", "simp"]
+    p = Proof("s", "hit", "rewrite", 9, ("A", "B"), "u")
+    assert third_look(p, verdict).state == NO_PROOF
+    simp = Proof("s", "simp", "rewrite", 9, ("A", "B"), "u")
+    assert third_look(simp, verdict) == simp

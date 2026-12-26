@@ -1,6 +1,45 @@
 # Sprint 20
 
-**Status:** frozen on 26 December 2026, before any draw that counts. The H21 amendment in [`PREREGISTRATION.md`](PREREGISTRATION.md) decides where the two differ.
+**Status:** done, 27 December 2026. **H21 holds**, after a correction of the count. The plan below was frozen on 26 December, before any draw that counts. The H21 amendment in [`PREREGISTRATION.md`](PREREGISTRATION.md) decides where the two differ.
+
+## Result
+
+| Out of 1,000,000 draws each | even | much used |
+|---|---:|---:|
+| seeds made | 381,771 | 416,913 |
+| later theorems proved | 7 | 22 |
+| different pairs of parents behind them | 7 | 21 |
+| hours of work, all threads added | 32.7 | 53.4 |
+
+- **Gate 1, control: passed.** 89 of the 91 known hits were found, and shard 59 gave its hit again.
+- **Gate 2, enough hits: passed.** 28 later theorems in all, one of them by both arms, where 10 were needed.
+- **Prediction 1 holds.** The much used arm proves 3.1 times as many, and 2 were asked.
+- **Prediction 2 holds.** p is 0.008, and under 0.05 was asked. The hits come from almost as many different pairs of parents, so families of theorems do not carry this.
+
+Drawing from much used theorems costs more time, because their seeds take longer to test. For an hour of work the gain is about twofold and not threefold.
+
+All numbers are in [`generated/sprint20.md`](generated/sprint20.md).
+
+### The first count was wrong
+
+The first count said 70 against 7. One seed was behind 49 of the 70. Its statement: if the ordinals of a universe are a small set in a certain other universe, then any proposition is false. The hypothesis never holds, so the seed is true and empty. Yet the program said that it proves 49 later theorems, all of them negations.
+
+The fault is in the one-step test, which is the same since Sprint 16. When Lean compares two statements it can put a question about universes off for later. The test never asked for the answer. Here it filled the impossible hypothesis with a fact about a different universe and called that a proof. The kernel had been asked about the seeds, and never about the proofs of the later theorems.
+
+So every claim was asked again, with the proof written down and the kernel as the judge (`lean/Sound.lean`, `lean/SeedsVerify.lean`). That covers all 7,071 pairs of a seed and a later theorem from the draws, whatever the first test had made of them, and the 92 known pairs of Sprint 18. It was done after the first count had been read. The definition of a hit did not change, since it always asked for a proof.
+
+- The kernel refused 80 of the 7,071 pairs. 49 had been counted as hits, all from the seed above. The other 31 had not been counted anyway.
+- No pair became a hit that was not one before.
+- All 91 known hits of Sprint 18 and its one random hit have real proofs. So the results of Sprints 18 and 19 do not rest on this fault.
+- Six of those 91 follow in one step from September's library by the coarse table, so by the rules of this sprint they would not count.
+
+The look at the total on 26 December, 36 seeds and 79 later theorems, was too high for the same reason.
+
+### What it means
+
+A million draws from much used theorems give about 22 theorems that Mathlib added within three months, with a 95% interval from 14 to 33. They are small lemmas, such as the continuity of the squared norm of a continuous function. That measures how often the machine meets what people wanted, and not whether any seed is interesting.
+
+[Sprint 21](sprint-21.md) draws from much used theorems, as its plan says for this outcome.
 
 ## Question
 

@@ -1022,6 +1022,8 @@ H21 holds if both are true.
 
 **A look at the total, 26 December 2026, 19:01.** With about six tenths of the 2,000,000 draws of H21 done, the hits so far were counted, for both arms together: 36 different seeds that prove 79 different later theorems, before the second look and before the kernel. No name was read and the arms were not told apart. The number of draws, the gates and the predictions stay as they are.
 
+**A fault found after the count, 27 December 2026.** The first count gave 70 later theorems for the much used arm and 7 for the even one. In 49 of the 70 there is no proof: the one-step test leaves questions about universes open, and one seed with an impossible hypothesis passed for a proof of 49 negations. A hit is a seed that *proves* a later theorem, so all claims were asked again with written proofs that the kernel checks. That gives 22 and 7. This was done with the first count known. Nothing else was changed, and both counts are in the report.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.

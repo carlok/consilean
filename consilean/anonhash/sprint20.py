@@ -22,6 +22,7 @@ CONTROL = 0.95
 ENOUGH = 10
 FACTOR = 2.0
 LEVEL = 0.05
+NO_PROOF = "no proof, by the kernel"
 
 
 @dataclass(frozen=True)
@@ -135,6 +136,55 @@ def second_look(p: Proof, strict: dict[tuple[str, str], str]) -> Proof:
     return replace(p, state=strict[p.seed, p.later] + ", by the coarse table")
 
 
+def claims() -> dict:
+    """Every pair of a seed and a later theorem that it seems to prove, whatever became of it, for `SeedsVerify.lean`."""
+    work, out = work_dir(), {}
+    for folder in ("drawn", "more"):
+        numbers = complete({p.stem for p in (work / folder).glob("*.tsv")})
+        pairs = sorted({(p.seed, p.later) for arm in ARMS for n in numbers for p in read(work / folder / f"{arm}.{n}.tsv")})
+        (work / "verify" / f"{folder}.pairs").write_text("".join(f"{seed}\t{later}\n" for seed, later in pairs), encoding="utf-8")
+        out[folder] = len(pairs)
+    return out
+
+
+def verdicts(lines: list[str]) -> dict[tuple[str, str], str]:
+    """What is left of each claim when the kernel has seen the proofs."""
+    out = {}
+    for line in lines:
+        seed, later, state, older, older_of_later, simp = line.split("\t")
+        out[seed, later] = (NO_PROOF if state != "proved" else "one step" if older else "simp" if simp
+                            else "later theorem in one step" if older_of_later else "hit")
+    return out
+
+
+def third_look(p: Proof, verdict: dict[tuple[str, str], str]) -> Proof:
+    """A seed that hits has to have a proof."""
+    return p if p.state != "hit" else replace(p, state=verdict[p.seed, p.later])
+
+
+def further() -> dict:
+    """The draws that do not count for H21: how many seeds, and how many hits with a proof."""
+    work = work_dir()
+    folder = work / "more"
+    numbers = complete({p.stem for p in folder.glob("*.tsv")})
+    verdict = verdicts((work / "verify" / "more.tsv").read_text(encoding="utf-8").splitlines())
+    out: dict = {"pairs of shards": len(numbers)}
+    for arm in ARMS:
+        made = draws = 0
+        for n in numbers:
+            for line in (folder / f"{arm}.{n}.counts").read_text(encoding="utf-8").splitlines():
+                what, k = line.split("\t")
+                made += int(k) if what == "made" else 0
+                draws += 0 if what.startswith("ms ") else int(k)
+        hits = [p for n in numbers for p in read(folder / f"{arm}.{n}.tsv") if verdict[p.seed, p.later] == "hit"]
+        later = {p.later for p in hits}
+        low, high = poisson(len(later))
+        out[arm] = {"draws": draws, "seeds made": made, "seeds that hit": len({p.seed for p in hits}), "later theorems": len(later),
+                    "a million draws": [round(1e6 * x / max(draws, 1), 1) for x in (low, len(later), high)]}
+    (repo_root() / "docs" / "generated" / "sprint20-more.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    return out
+
+
 def count() -> dict:
     """The result. Of the test half only numbers are given."""
     work = work_dir()
@@ -149,10 +199,13 @@ def count() -> dict:
     for line in (work / "tried.tsv").read_text(encoding="utf-8").splitlines():
         later, *parents = line.split("\t")
         named[later] = set(parents)
-    out: dict = {"pairs of shards": len(pairs), "arms": {}}
+    verdict = verdicts((work / "verify" / "drawn.tsv").read_text(encoding="utf-8").splitlines())
+    out: dict = {"pairs of shards": len(pairs), "arms": {}, "claimed": {}}
     found, listed = {}, {}
     for arm in ARMS:
         rows = [second_look(p, strict) for n in pairs for p in read(drawn / f"{arm}.{n}.tsv")]
+        out["claimed"][arm] = len({p.later for p in rows if p.state == "hit"})
+        rows = [third_look(p, verdict) for p in rows]
         counts: Counter[str] = Counter()
         for n in pairs:
             for line in (drawn / f"{arm}.{n}.counts").read_text(encoding="utf-8").splitlines():
@@ -199,6 +252,8 @@ def render(out: dict, listed: dict[str, list[Proof]]) -> str:
         f"**H21 {verdict}.** With {used['draws']:,} draws in each arm, seeds drawn from much used theorems prove {out['used']} later theorems, "
         f"and seeds drawn evenly prove {out['even']}. {out['both']} are proved by both.",
         "",
+        f"Before the kernel had seen the proofs, the count was {out['claimed']['used']} and {out['claimed']['even']}. The report says what was wrong.",
+        "",
         "| prediction | asked for | found | |",
         "|---|---:|---:|---|",
         f"| later theorems, much used over even | {FACTOR:.1f} | {ratio} | {'holds' if out['holds'][0] else 'fails'} |",
@@ -231,7 +286,7 @@ def render(out: dict, listed: dict[str, list[Proof]]) -> str:
     return "\n".join(lines) + "\n"
 
 
-COMMANDS = {"uses": uses, "control": control, "seeds": seeds, "count": count}
+COMMANDS = {"uses": uses, "control": control, "seeds": seeds, "claims": claims, "count": count, "further": further}
 
 
 def main() -> None:

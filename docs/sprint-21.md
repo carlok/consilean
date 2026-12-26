@@ -1,10 +1,12 @@
 # Sprint 21
 
-**Status:** approved by Carlo and frozen on 26 December 2026, before any draw. One choice waits for the result of [Sprint 20](sprint-20.md): how the first theorem of a pair is drawn. If that sprint finds that drawing from much used theorems hits more often, it is used here too. If not, or if it is undecided, every theorem has the same chance.
+**Status:** approved by Carlo and frozen on 26 December 2026, before any draw. One choice waited for the result of [Sprint 20](sprint-20.md): how the first theorem of a pair is drawn. If that sprint found that drawing from much used theorems hits more often, it would be used here too. If not, or if it was undecided, every theorem would have the same chance.
 
 ## Progress
 
 - **Gate 1: passed** on 26 December. Of 1,001 real theorems of Mathlib, 0.96 pass the checks of form, and 0.80 were asked. Loose ends stop 29 of them, the other checks 7 or fewer each.
+- **Drawing: from much used theorems.** Sprint 20 ended on 27 December and found that it hits about three times as often. The chance of a first parent is 1 plus the number of December's proofs that use it.
+- **A repair before the pilot.** Sprint 20 also showed that the one-step test can say yes without a proof. Here it is replaced by the one of `lean/Sound.lean`, where the kernel checks every proof.
 
 ## Aim
 

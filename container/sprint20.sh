@@ -5,6 +5,8 @@
 #   sh container/sprint20.sh draw      both arms; stops cleanly after CONSILEAN_SECONDS and goes on when it is called again
 #   sh container/sprint20.sh more      further draws for the total, apart from H21
 #   sh container/sprint20.sh kernel    every seed that is left again, with the coarse table and with the kernel
+#   sh container/sprint20.sh verify    every claimed proof again, written down and seen by the kernel
+#   sh container/sprint20.sh further   the further draws, to docs/generated/sprint20-more.json
 #   sh container/sprint20.sh count     the result, to docs/generated/sprint20.md
 #
 # Needs the files that `container/sprint18.sh` writes with hits, others and facts, and what that script needs.
@@ -60,6 +62,15 @@ case "${1:-}" in
         run 'step seeds
             CONSILEAN_PAIRS=/work/hits.pairs CONSILEAN_SEEDS=/work/drawn CONSILEAN_OUT=/work/strict.tsv driver SeedsStrict
             CONSILEAN_NAMES=/work/hits.names CONSILEAN_SEEDS=/work/drawn CONSILEAN_OUT=/work/kernel.tsv driver SeedsCheck' ;;
-    count) run 'step count' ;;
-    *) echo "usage: sh container/sprint20.sh control|draw|more|kernel|count" >&2; exit 2 ;;
+    verify)
+        mkdir -p "$work/verify/ol"
+        run 'step claims
+            export LEAN_PATH=$LEAN_PATH:/work/verify/ol
+            (cd /src/lean && lean -o /work/verify/ol/Sound.olean Sound.lean)
+            for part in drawn more; do
+                if [ -s "/work/verify/$part.tsv" ]; then continue; fi
+                CONSILEAN_PAIRS=/work/verify/$part.pairs CONSILEAN_SEEDS=/work/$part CONSILEAN_OUT=/work/verify/$part.tsv driver SeedsVerify
+            done' ;;
+    count | further) run "step $1" ;;
+    *) echo "usage: sh container/sprint20.sh control|draw|more|kernel|verify|further|count" >&2; exit 2 ;;
 esac
