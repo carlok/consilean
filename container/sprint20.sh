@@ -3,7 +3,7 @@
 #
 #   sh container/sprint20.sh control   H21, gate 1: the new program finds the known hits
 #   sh container/sprint20.sh draw      both arms; stops cleanly after CONSILEAN_SECONDS and goes on when it is called again
-#   sh container/sprint20.sh kernel    every seed that hits again, in a second process
+#   sh container/sprint20.sh kernel    every seed that is left again, with the coarse table and with the kernel
 #   sh container/sprint20.sh count     the result, to docs/generated/sprint20.md
 #
 # Needs the files that `container/sprint18.sh` writes with hits, others and facts, and what that script needs.
@@ -55,6 +55,7 @@ case "${1:-}" in
         run 'CONSILEAN_OUT=/work/drawn CONSILEAN_SHARDS="1000 500" CONSILEAN_DRAWS=2000 driver SeedsSteer' ;;
     kernel)
         run 'step seeds
+            CONSILEAN_PAIRS=/work/hits.pairs CONSILEAN_SEEDS=/work/drawn CONSILEAN_OUT=/work/strict.tsv driver SeedsStrict
             CONSILEAN_NAMES=/work/hits.names CONSILEAN_SEEDS=/work/drawn CONSILEAN_OUT=/work/kernel.tsv driver SeedsCheck' ;;
     count) run 'step count' ;;
     *) echo "usage: sh container/sprint20.sh control|draw|kernel|count" >&2; exit 2 ;;

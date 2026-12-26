@@ -2,7 +2,7 @@
 
 import pytest
 
-from consilean.anonhash.sprint20 import Proof, compare, complete, poisson, render, tail
+from consilean.anonhash.sprint20 import Proof, compare, complete, poisson, render, second_look, tail
 
 
 def test_only_pairs_of_shards_count() -> None:
@@ -41,3 +41,11 @@ def test_the_report_names_no_theorem_of_the_test_half() -> None:
     assert "**H21 holds.**" in text
     for n in names:
         assert (f"`{n}`" in text) == (half(n) == "development")
+
+
+def test_the_coarse_table_has_the_last_word() -> None:
+    p = Proof("s", "hit", "rewrite", 9, ("A", "B"), "t")
+    assert second_look(p, {("s", "t"): "hit"}) == p
+    assert second_look(p, {("s", "t"): "one step"}).state == "one step, by the coarse table"
+    simp = Proof("s", "simp", "rewrite", 9, ("A", "B"), "u")
+    assert second_look(simp, {}) == simp

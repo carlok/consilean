@@ -10,7 +10,7 @@ import argparse
 import json
 import math
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from consilean.anonhash.sprint16 import half, work_dir
@@ -83,10 +83,12 @@ def complete(names: set[str]) -> list[int]:
 
 
 def seeds() -> dict:
-    """The names of the seeds that prove something and are not dropped, for the kernel."""
+    """The seeds that prove something and are not dropped, for the coarse table and for the kernel."""
     work = work_dir()
     pairs = complete({p.stem for p in (work / "drawn").glob("*.tsv")})
-    names = {p.seed for arm in ARMS for n in pairs for p in read(work / "drawn" / f"{arm}.{n}.tsv") if p.state == "hit"}
+    left = sorted({(p.seed, p.later) for arm in ARMS for n in pairs for p in read(work / "drawn" / f"{arm}.{n}.tsv") if p.state == "hit"})
+    names = {seed for seed, _ in left}
+    (work / "hits.pairs").write_text("".join(f"{seed}\t{later}\n" for seed, later in left), encoding="utf-8")
     (work / "hits.names").write_text("".join(f"{n}\n" for n in sorted(names)), encoding="utf-8")
     return {"pairs of shards": len(pairs), "seeds": len(names)}
 
@@ -126,11 +128,22 @@ def compare(found: dict[str, set[str]]) -> dict:
     }
 
 
+def second_look(p: Proof, strict: dict[tuple[str, str], str]) -> Proof:
+    """The answer of the coarse table, for a seed that passed the exact one."""
+    if p.state != "hit" or strict[p.seed, p.later] == "hit":
+        return p
+    return replace(p, state=strict[p.seed, p.later] + ", by the coarse table")
+
+
 def count() -> dict:
     """The result. Of the test half only numbers are given."""
     work = work_dir()
     drawn = work / "drawn"
     pairs = complete({p.stem for p in drawn.glob("*.tsv")})
+    strict = {}
+    for line in (work / "strict.tsv").read_text(encoding="utf-8").splitlines():
+        seed, later, state, _older = line.split("\t")
+        strict[seed, later] = state
     checked, bad = refused((work / "kernel.tsv").read_text(encoding="utf-8").splitlines())
     named = {}
     for line in (work / "tried.tsv").read_text(encoding="utf-8").splitlines():
@@ -139,7 +152,7 @@ def count() -> dict:
     out: dict = {"pairs of shards": len(pairs), "arms": {}}
     found, listed = {}, {}
     for arm in ARMS:
-        rows = [p for n in pairs for p in read(drawn / f"{arm}.{n}.tsv")]
+        rows = [second_look(p, strict) for n in pairs for p in read(drawn / f"{arm}.{n}.tsv")]
         counts: Counter[str] = Counter()
         for n in pairs:
             for line in (drawn / f"{arm}.{n}.counts").read_text(encoding="utf-8").splitlines():
