@@ -12,6 +12,8 @@
 
 The preregistration says that a failed gate ends the sprint. The generator was not changed and tried again.
 
+**Correction, 26 December 2026.** Sprint 17 found three errors in the code of this gate. With them corrected the same rules rebuild 89 of the 200, not 82. The gate still fails. See [`sprint-17.md`](sprint-17.md).
+
 ### Why it missed
 
 This comes from reading the list of misses. No cause was tested.

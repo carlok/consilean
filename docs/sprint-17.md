@@ -1,6 +1,39 @@
-# Sprint 17 (plan)
+# Sprint 17
 
 **Status:** frozen on 26 December 2026, before any run. The H18 amendment in [`PREREGISTRATION.md`](PREREGISTRATION.md) decides where the two differ.
+
+## Result
+
+**The sprint ended before its first gate. H18 was not tested, so nothing is known yet about the score.**
+
+- With the changes of the plan the generator rebuilds **122 of 166** old hidden theorems, a share of 0.73. The plan asks for 0.90 before fresh ones are drawn. See [`generated/sprint17-changes.md`](generated/sprint17-changes.md).
+- The 200 fresh hidden theorems were not drawn. No seed was compared with a later theorem, so both halves are still unused.
+- Special values helped most: rewriting went from 31 to 58 of 93. Unfolding in the one-step test helped the other rule, from 42 to 55 of 73.
+- After the end, one more change was measured for this report: unfolding while a seed is made. It adds 2.
+
+### Errors found in the code of Sprint 16
+
+The first comparison gave 111 of 166. Some misses looked wrong, and three errors were behind them. They were corrected on the old hidden theorems, before any other data was used.
+
+- Work in parallel ran with stricter settings of the unifier than `rw` and `exact` use.
+- The one-step test looked for instances before the hypotheses had said what they are about.
+- An instance about a variable stayed fixed when the variable did not, and the seed was then thrown away.
+
+With these corrected, the rules of Sprint 16 rebuild 89 of its 200 hidden theorems and not 82. It needed 180, so it still fails.
+
+### What is left
+
+Reading the 44 misses suggests three kinds. No cause was tested.
+
+- A step under a quantifier, such as `continuous_iff_continuousAt`, which is about all points at once.
+- Two theorems that each bring their own algebraic structure on the same type, as for `sub_one_lt`.
+- A statement read in another form, such as an order read backwards or a natural number read as a positive one.
+
+### A fault in the plan
+
+The gate asks whether the generator can rebuild nearly every proof of one step. That mattered when a million seeds had to reach everything. In this sprint the hits come from known parents, and the question is about the score. What it needs is at least 30 hits in each half, and a generator that rebuilds 0.73 may well give them. The gate was carried over without asking whether it still fitted. It was not dropped after it had failed: that is for a new hypothesis, written down first.
+
+The command that draws random seeds was not given the changes, since the sprint ended before it was needed. The plan follows as it was frozen.
 
 ## Question
 

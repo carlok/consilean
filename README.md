@@ -118,6 +118,12 @@ Sprint 16 asks whether a score can pick out, among theorems made by combining ot
 sh container/sprint16.sh reach
 ```
 
+Sprint 17 asks the same of the score, with hits built from the parents that later proofs name. It ended before its first gate. After two changes and the correction of three errors, the generator rebuilds 122 of 166 old hidden theorems, a share of 0.73, and 0.90 was needed. The score is still untested. See [`docs/sprint-17.md`](docs/sprint-17.md).
+
+```bash
+sh container/sprint17.sh changes
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).

@@ -21,6 +21,16 @@ structure Fact where
   level : Nat
   deriving Inhabited
 
+/-- The changes of Sprint 17. Without them the rules are those of Sprint 16. -/
+structure Rules where
+  /-- Rewriting may give values to the variables of `a`. -/
+  special : Bool := true
+  /-- The one-step test may unfold ordinary definitions. -/
+  unfold : Bool := true
+  /-- Not one of the three changes of the plan. Both rules may unfold ordinary definitions while they make a seed. -/
+  deep : Bool := false
+  deriving Inhabited
+
 structure Opened where
   proof : Expr
   args : Array Expr
@@ -39,7 +49,8 @@ def isTypeFamily (d : Expr) : MetaM Bool :=
     | .sort l => !l.isZero
     | _ => false
 
-/-- Types and instances stay fixed, the other variables become metavariables. With `all`, every variable stays fixed. -/
+/-- Types and their instances stay fixed, the other variables become metavariables, and so do instances about them.
+With `all`, every variable stays fixed. -/
 partial def withFixed {α : Type} (f : Fact) (all : Bool) (k : Array Expr → Opened → MetaM α) : MetaM α :=
   go f.type #[] #[]
 where
@@ -47,7 +58,7 @@ where
     match t with
     | .forallE n d b bi =>
       let d := d.instantiateRev xs
-      if all || bi.isInstImplicit || (← isTypeFamily d) then
+      if all || (bi.isInstImplicit && !d.hasExprMVar) || (← isTypeFamily d) then
         withLocalDecl n bi d fun x => go b (xs.push x) (fixed.push x)
       else
         go b (xs.push (← mkFreshExprMVar d (userName := n))) fixed
@@ -107,8 +118,8 @@ where
 abbrev Statement := List Name × Expr × Expr
 
 /-- Rule 1: `b` proves hypothesis `i` of `a`. Types and instances of one of the two stay fixed. -/
-def dischargeWith (a b : Fact) (i : Nat) (fixA : Bool) : MetaM (Option Statement) :=
-  withReducibleAndInstances do
+def dischargeWith (a b : Fact) (i : Nat) (fixA : Bool) (deep : Bool := false) : MetaM (Option Statement) :=
+  withTransparency (if deep then .default else .instances) do
     if fixA then
       withFixed a false fun fixed oa => do
         let some x := oa.args[i]? | return none
@@ -141,29 +152,69 @@ def rewriteWith (a b : Fact) (symm : Bool) : MetaM (Option Statement) :=
     settle ob.args
     close (← mkAppM ``Eq.mp #[r.eqProof, oa.proof]) fixed
 
+/-- Parts of a statement that a rule can rewrite, in the order in which they are met. -/
+partial def parts (e : Expr) : Array Expr :=
+  ((go e).run ({}, #[])).2.2
+where
+  go (e : Expr) : StateM (Std.HashSet Expr × Array Expr) Unit := do
+    if (← get).1.contains e then return
+    modify fun (seen, out) => (seen.insert e, out)
+    match e with
+    | .app .. =>
+      unless e.hasLooseBVars do modify fun (seen, out) => (seen, out.push e)
+      e.getAppArgs.forM go
+    | .lam _ t b _ | .forallE _ t b _ => go t; go b
+    | .mdata _ b => go b
+    | .const .. => modify fun (seen, out) => (seen, out.push e)
+    | _ => return
+
+def sidesOf (e : Expr) : Option (Expr × Expr) :=
+  match e with
+  | .app (.app (.app (.const ``Eq _) _) l) r | .app (.app (.const ``Iff _) l) r => some (l, r)
+  | _ => none
+
+/-- Rule 2 with special values: part `k` of the conclusion of `a` is unified with one side of `b`, and then every copy of it
+is rewritten. Types and instances of one of the two stay fixed. -/
+def rewriteAt (a b : Fact) (symm : Bool) (k : Nat) (fixA : Bool) (deep : Bool := false) : MetaM (Option Statement) := do
+  if fixA then withFixed a false fun fixed oa => do go fixed oa (← flex b) else withFixed b false fun fixed ob => do go fixed (← flex a) ob
+where
+  go (fixed : Array Expr) (oa ob : Opened) : MetaM (Option Statement) := do
+    let some e := (parts oa.concl)[k]? | return none
+    let some (l, r) := sidesOf ob.concl | return none
+    unless ← withTransparency (if deep then .default else .instances) (isDefEq e (if symm then r else l)) do return none
+    withReducibleAndInstances do
+      settle oa.args
+      settle ob.args
+    let goal ← mkFreshExprMVar (mkConst ``True)
+    let r ← goal.mvarId!.rewrite (← instantiateMVars oa.concl) (← instantiateMVars ob.proof) symm
+    close (← mkAppM ``Eq.mp #[r.eqProof, oa.proof]) fixed
+
 /-! ### One step -/
 
 /-- Does `f` prove `goal` in one step, with instances found and other hypotheses among those at hand? -/
-def proves (f : Fact) (goal : Expr) : MetaM Bool :=
-  withoutModifyingState <| withReducibleAndInstances do
+def proves (f : Fact) (goal : Expr) (rules : Rules := {}) : MetaM Bool :=
+  withoutModifyingState <| withTransparency (if rules.unfold then .default else .instances) do
     let o ← flex f
     unless ← isDefEq o.concl goal do return false
-    for x in o.args do
-      let m := x.mvarId!
-      if ← m.isAssigned then continue
-      let t ← instantiateMVars (← m.getType)
-      if (← isClass? t).isSome then
-        let some i ← synthInstance? t | return false
-        unless ← isDefEq x i do return false
-      else if ← isProp t then
-        let mut found := false
-        for d in ← getLCtx do
-          if d.isImplementationDetail then continue
-          if ← isDefEq d.type t then
-            m.assign d.toExpr
-            found := true
-            break
-        unless found do return false
+    -- An instance about something unknown waits until the hypotheses have said what it is.
+    for wait in [true, false] do
+      for x in o.args do
+        let m := x.mvarId!
+        if ← m.isAssigned then continue
+        let t ← instantiateMVars (← m.getType)
+        if (← isClass? t).isSome then
+          if wait && t.hasExprMVar then continue
+          let some i ← synthInstance? t | return false
+          unless ← isDefEq x i do return false
+        else if ← isProp t then
+          let mut found := false
+          for d in ← getLCtx do
+            if d.isImplementationDetail then continue
+            if ← isDefEq d.type t then
+              m.assign d.toExpr
+              found := true
+              break
+          unless found do return false
     return !(← instantiateMVars o.proof).hasExprMVar
 
 /-- A limit in thousands of heartbeats. Out of time and every other failure give `other`. -/
@@ -233,11 +284,12 @@ def isolated {α : Type} (x : MetaM α) : CoreM (IO (Except String α)) := do
   let context ← readThe Core.Context
   let state ← getThe Core.State
   return do
-    match ← (x.run'.toIO { context with cancelTk? := none } { state with messages := {} } : IO _).toBaseIO with
+    match ← ((approxDefEq x).run'.toIO { context with cancelTk? := none } { state with messages := {} } : IO _).toBaseIO with
     | .ok (a, _) => return .ok a
     | .error e => return .error (toString e)
 
-/-- `jobs` jobs on `threads` threads. Each takes the next one. -/
+/-- `jobs` jobs on `threads` threads. Each takes the next one. The unifier gets the settings that `rw` and `exact` use, since those
+of `MetaM.run` are stricter. -/
 def inParallel {α : Type} [Inhabited α] (threads jobs : Nat) (job : Nat → MetaM α) : CoreM (Array α) := do
   let next ← IO.mkRef 0
   let context ← readThe Core.Context
@@ -247,7 +299,7 @@ def inParallel {α : Type} [Inhabited α] (threads jobs : Nat) (job : Nat → Me
     repeat
       let i ← next.modifyGet fun i => (i, i + 1)
       if i ≥ jobs then break
-      let (a, _) ← (job i).run'.toIO { context with cancelTk? := none, maxHeartbeats := 0 } { state with messages := {} }
+      let (a, _) ← (approxDefEq (job i)).run'.toIO { context with cancelTk? := none, maxHeartbeats := 0 } { state with messages := {} }
       out := out.push (i, a)
     return out
   let tasks ← (List.range threads).mapM fun _ => IO.asTask (prio := .dedicated) worker
@@ -273,6 +325,14 @@ def areaOf (env : Environment) (n : Name) : Name :=
     | m :: _ => m
     | [] => .anonymous
   | none => .anonymous
+
+/-- Theorems of these modules are about nothing but logic. They are no parents and are not planted. -/
+def logicModules : List Name :=
+  [`Init.Prelude, `Init.Core, `Init.Classical, `Init.Ext, `Init.ByCases, `Init.SimpLemmas, `Init.PropLemmas, `Batteries.Logic,
+   `Mathlib.Logic.Basic, `Mathlib.Logic.ExistsUnique, `Mathlib.Logic.Function.Basic]
+
+def isLogic (env : Environment) (n : Name) : Bool :=
+  (env.getModuleIdxFor? n).any fun i => logicModules.contains env.header.moduleNames[i.toNat]!
 
 /-- The theorems named in a file. -/
 def readFacts (path : System.FilePath) : CoreM (Array Fact) := do
@@ -305,18 +365,6 @@ def pick {α : Type} (g : IO.Ref StdGen) (xs : Array α) : MetaM (Option α) := 
 
 def coin (g : IO.Ref StdGen) : MetaM Bool := g.modifyGet fun s => let (n, s) := randNat s 0 1; (n == 1, s)
 
-/-- Parts of a statement that a rule can rewrite. -/
-partial def parts (e : Expr) (acc : Std.HashSet Expr := {}) : Std.HashSet Expr :=
-  if acc.contains e then acc else
-  match e with
-  | .app .. =>
-    let acc := if e.hasLooseBVars then acc else acc.insert e
-    e.getAppArgs.foldl (fun acc x => parts x acc) acc
-  | .lam _ t b _ | .forallE _ t b _ => parts b (parts t acc)
-  | .mdata _ b => parts b acc
-  | .const .. => acc.insert e
-  | _ => acc
-
 /-- Not a theorem that is already in `a`, and from another top-level folder if that is asked for. -/
 def isPartner (b a : Fact) (crossed : Bool) : Bool :=
   (b.area != a.area || !crossed) && !a.parents.contains b.id
@@ -347,7 +395,7 @@ def drawDischarge (ix : Index) (a : Fact) (crossed : Bool) (g : IO.Ref StdGen) :
 
 def drawRewrite (ix : Index) (a : Fact) (crossed : Bool) (g : IO.Ref StdGen) : MetaM (String × Option (Fact × Statement)) := do
   let found ← withFixed a true fun _ oa => do
-    let all := (parts oa.concl).toArray
+    let all := parts oa.concl
     let mut found : Array (Nat × Bool) := #[]
     for _ in [0:tries] do
       let some e ← pick g all | break
