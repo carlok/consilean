@@ -25,6 +25,7 @@ def test_the_newest_parent_is_compared_with_the_others() -> None:
     assert got["bridge"] == pytest.approx(0.5)
     assert got["surprise"] == pytest.approx(math.log(100) - math.log(10))
     assert got["short"] == -10
+    assert got["popular"] == pytest.approx((2 * math.log(3) + math.log(4)) / 3)
     assert got["common"] == pytest.approx(-math.log(2) / 2)
 
 

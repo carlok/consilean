@@ -1,4 +1,4 @@
-"""H17: the scores of seeds and how hits rank among the others. No Lean, no model calls, no files."""
+"""H17 to H19: the scores of seeds and how hits rank among the others. No Lean, no model calls, no files."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 FEATURES = ("surprise", "use", "bridge")
-DULL = ("short", "common")
+DULL = ("short", "common", "popular")
 TOP = 0.10
 
 
@@ -35,7 +35,7 @@ def distance(a: set[str], b: set[str], rare: dict[str, float]) -> float:
 
 
 def values(seed: Seed, users: dict[int, frozenset[int]], statements: list[set[str]], rare: dict[str, float]) -> dict[str, float]:
-    """The three scores and the two dull ones. Higher is meant to be better for each."""
+    """The three scores and the three dull ones. Higher is meant to be better for each."""
     *before, last = seed.parents
     none: frozenset[int] = frozenset()
     together = [len(users.get(p, none) & users.get(last, none)) for p in before]
@@ -47,6 +47,7 @@ def values(seed: Seed, users: dict[int, frozenset[int]], statements: list[set[st
         "bridge": sum(apart) / len(apart),
         "short": -float(seed.size),
         "common": -sum(weights) / len(weights) if weights else 0.0,
+        "popular": sum(math.log(1 + len(users.get(p, none))) for p in seed.parents) / len(seed.parents),
     }
 
 

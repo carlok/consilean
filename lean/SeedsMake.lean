@@ -2,7 +2,7 @@ import Mathlib
 import Seeds
 
 /-!
-Makes the seeds of Sprint 16 on the older Mathlib. A shard has seeds of levels 1 to 3 and depends on its
+Makes random seeds on the older Mathlib. A shard has seeds of each level that is asked for and depends on its
 number only, so shards can run at the same time and again. Reads the names of the theorems from `CONSILEAN_NAMES`,
 the first shard and the number of shards from `CONSILEAN_SHARDS`, draws per level and shard from
 `CONSILEAN_DRAWS`, and a deadline in seconds from `CONSILEAN_SECONDS`. Writes to the folder
@@ -27,8 +27,7 @@ run_meta do
   say s!"{facts.size} theorems"
   let lib ← buildIndex threads facts
   let env ← getEnv
-  let parents := facts.filter fun f =>
-    (env.getModuleIdxFor? f.id.toName).any (fun i => env.header.moduleNames[i.toNat]!.getRoot == `Mathlib) && !Linter.isDeprecated env f.id.toName
+  let parents := facts.filter (isParent env)
   say s!"index ready, {parents.size} parents"
   let sizes ← inParallel threads number fun i => shard lib parents draws deadline out (first + i)
   say s!"{sizes.foldl (· + ·) 0} seeds in {sizes.size} shards"

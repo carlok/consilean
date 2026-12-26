@@ -19,6 +19,8 @@ structure Fact where
   area : Name
   parents : Array String
   level : Nat
+  /-- About nothing but logic, so neither parent of a seed. -/
+  logic : Bool := false
   deriving Inhabited
 
 /-- The changes of Sprint 17. Without them the rules are those of Sprint 16. -/
@@ -343,7 +345,7 @@ def readFacts (path : System.FilePath) : CoreM (Array Fact) := do
     if let .thmInfo v := ci then
       if wanted.contains n.toString then
         facts := facts.push { id := n.toString, levels := v.levelParams, type := v.type, proof := mkConst n (v.levelParams.map mkLevelParam),
-                              area := areaOf env n, parents := #[n.toString], level := 0 }
+                              area := areaOf env n, parents := #[n.toString], level := 0, logic := isLogic env n }
   return facts.qsort (·.id < ·.id)
 
 /-- Appends a line to the file named by `CONSILEAN_LOG`. What a command prints is shown only when it ends. -/
@@ -367,25 +369,37 @@ def coin (g : IO.Ref StdGen) : MetaM Bool := g.modifyGet fun s => let (n, s) := 
 
 /-- Not a theorem that is already in `a`, and from another top-level folder if that is asked for. -/
 def isPartner (b a : Fact) (crossed : Bool) : Bool :=
-  (b.area != a.area || !crossed) && !a.parents.contains b.id
+  !b.logic && (b.area != a.area || !crossed) && !a.parents.contains b.id
 
 /-- Four tries to find a partner. `crossed` asks for one from another top-level folder. -/
 def tries : Nat := 4
 
+/-- The hypotheses of `a` that rule 1 can discharge. -/
+def hypotheses (a : Fact) : MetaM (Array Nat) := withoutModifyingState do
+  let oa ← flex a
+  (Array.range oa.args.size).filterM fun i => do
+    let t ← inferType oa.args[i]!
+    return (← isProp t) && (← isClass? t).isNone
+
+/-- The theorems that may discharge hypothesis `i` of `a`, by the index. -/
+def dischargers (ix : Index) (a : Fact) (i : Nat) : MetaM (Array Nat) := withoutModifyingState do
+  let oa ← flex a
+  forallTelescope (← instantiateMVars (← inferType oa.args[i]!)) fun _ h => do
+    if isOpenKey (← DiscrTree.mkPath h) then return #[]
+    ix.concl.getUnify h
+
+def countParts (a : Fact) : MetaM Nat := withFixed a false fun _ oa => return (parts oa.concl).size
+
+/-- The theorems with a side that may be part `k` of the conclusion of `a`, by the index. True: from right to left. -/
+def rewriters (ix : Index) (a : Fact) (k : Nat) : MetaM (Array (Nat × Bool)) := withFixed a false fun _ oa => do
+  let some e := (parts oa.concl)[k]? | return #[]
+  if isOpenKey (← DiscrTree.mkPath e) then return #[]
+  ix.sides.getUnify e
+
 def drawDischarge (ix : Index) (a : Fact) (crossed : Bool) (g : IO.Ref StdGen) : MetaM (String × Option (Fact × Statement)) := do
-  let (choice, count) ← withoutModifyingState do
-    let oa ← flex a
-    let hyps ← (Array.range oa.args.size).filterM fun i => do
-      let t ← inferType oa.args[i]!
-      return (← isProp t) && (← isClass? t).isNone
-    let some i ← pick g hyps | return (none, 0)
-    let found ← forallTelescope (← instantiateMVars (← inferType oa.args[i]!)) fun _ h => do
-      if isOpenKey (← DiscrTree.mkPath h) then return #[]
-      ix.concl.getUnify h
-    let found := found.filter fun j => isPartner ix.facts[j]! a crossed
-    return (some (i, found), found.size)
-  let some (i, found) := choice | return ("no hypothesis", none)
-  if count == 0 then return ("no partner", none)
+  let some i ← pick g (← hypotheses a) | return ("no hypothesis", none)
+  let found := (← dischargers ix a i).filter fun j => isPartner ix.facts[j]! a crossed
+  if found.isEmpty then return ("no partner", none)
   let fixA ← coin g
   for _ in [0:tries] do
     let some j ← pick g found | break
@@ -394,19 +408,20 @@ def drawDischarge (ix : Index) (a : Fact) (crossed : Bool) (g : IO.Ref StdGen) :
   return ("does not fit", none)
 
 def drawRewrite (ix : Index) (a : Fact) (crossed : Bool) (g : IO.Ref StdGen) : MetaM (String × Option (Fact × Statement)) := do
-  let found ← withFixed a true fun _ oa => do
-    let all := parts oa.concl
-    let mut found : Array (Nat × Bool) := #[]
-    for _ in [0:tries] do
-      let some e ← pick g all | break
-      if isOpenKey (← DiscrTree.mkPath e) then continue
-      found := (← ix.sides.getMatch e).filter fun (j, _) => isPartner ix.facts[j]! a crossed
-      unless found.isEmpty do break
-    return found
+  let all := Array.range (← countParts a)
+  let mut found : Array (Nat × Bool) := #[]
+  let mut k := 0
+  for _ in [0:tries] do
+    let some k' ← pick g all | break
+    k := k'
+    found := (← rewriters ix a k).filter fun (j, _) => isPartner ix.facts[j]! a crossed
+    unless found.isEmpty do break
   if found.isEmpty then return ("no partner", none)
+  let fixA ← coin g
   for _ in [0:tries] do
     let some (j, symm) ← pick g found | break
-    if let some s ← limited 20000 none (rewriteWith a ix.facts[j]! symm) then return ("made", some (ix.facts[j]!, s))
+    for side in [fixA, !fixA] do
+      if let some s ← limited 20000 none (rewriteAt a ix.facts[j]! symm k side) then return ("made", some (ix.facts[j]!, s))
   return ("does not fit", none)
 
 /-- Does `simp` prove it? -/
@@ -414,6 +429,17 @@ def bySimp (ctx : Simp.Context) (procs : Simp.SimprocsArray) (type : Expr) : Met
   limited 5000 false <| forallTelescope type fun _ goal => do
     let (r, _) ← simp goal ctx procs
     return r.expr.isTrue
+
+/-- What `simp` knows without help. -/
+def simpSetup : MetaM (Simp.Context × Simp.SimprocsArray) := do
+  return (← Simp.mkContext (simpTheorems := #[← getSimpTheorems]) (congrTheorems := ← getSimpCongrTheorems), #[← Simp.getSimprocs])
+
+/-- The filters for a statement: why it is dropped, or nothing. -/
+def dropped (lib : Index) (simpCtx : Simp.Context) (procs : Simp.SimprocsArray) (type : Expr) : MetaM (Option String) := do
+  if type.sizeWithoutSharing > largest then return some "too large"
+  if let some _ ← lib.oneStep type then return some "one step"
+  if ← bySimp simpCtx procs type then return some "simp"
+  return none
 
 structure Made where
   fact : Fact
@@ -428,18 +454,62 @@ def draw (lib : Index) (simpCtx : Simp.Context) (procs : Simp.SimprocsArray) (fr
   let rewriting ← coin g
   let (what, found) ← if rewriting then drawRewrite lib a crossed g else drawDischarge lib a crossed g
   let some (b, levels, type, proof) := found | return (what, none)
-  if type.sizeWithoutSharing > largest then return ("too large", none)
-  if let some _ ← lib.oneStep type then return ("one step", none)
-  if ← bySimp simpCtx procs type then return ("simp", none)
+  if let some why ← dropped lib simpCtx procs type then return (why, none)
   let fact : Fact := { id, levels, type, proof, area := a.area, parents := a.parents ++ b.parents, level }
   let rule := if rewriting then "rewrite" else "discharge"
   return ("kept", some { fact, row := "\t".intercalate [id, toString level, rule, if crossed then "1" else "0", a.area.toString, b.area.toString,
     toString type.sizeWithoutSharing, "|".intercalate fact.parents.toList] })
 
+/-- Statements and proofs in the format of compiled files. -/
+def saveFacts (path : System.FilePath) (facts : Array Fact) : IO Unit := do
+  let constants := facts.map fun f => ConstantInfo.thmInfo { name := f.id.toName, levelParams := f.levels, type := f.type, value := f.proof }
+  saveModuleData path `Seeds
+    { isModule := false, imports := #[], constNames := constants.map (·.name), constants, extraConstNames := #[], entries := #[] }
+
+/-- Can `f` be the first parent of a seed? -/
+def isParent (env : Environment) (f : Fact) : Bool :=
+  !f.logic && !Linter.isDeprecated env f.id.toName &&
+    (env.getModuleIdxFor? f.id.toName).any fun i => env.header.moduleNames[i.toNat]!.getRoot == `Mathlib
+
+/-! ### From known parents -/
+
+/-- A seed made on purpose, and the chance that a draw from its first parent makes it. -/
+structure Built where
+  fact : Fact
+  rule : String
+  chance : Float
+  deriving Inhabited
+
+/-- Every seed that random drawing can make from `a` and then `b`. -/
+def allOf (ix : Index) (a b : Fact) : MetaM (Array Built) := do
+  let mut out := #[]
+  let made (s : Statement) (rule : String) (chance : Float) : Built :=
+    { fact := { id := "", levels := s.1, type := s.2.1, proof := s.2.2, area := a.area, parents := a.parents ++ b.parents, level := a.level + 1 }, rule, chance }
+  -- Half of the draws take any partner, half only one from another folder.
+  let share (found : Array Nat) : Float :=
+    let any := (found.filter fun j => isPartner ix.facts[j]! a false).size
+    let far := (found.filter fun j => isPartner ix.facts[j]! a true).size
+    0.5 / any.toFloat + if b.area != a.area then 0.5 / far.toFloat else 0
+  let hyps ← hypotheses a
+  for i in hyps do
+    let found ← dischargers ix a i
+    unless found.any (fun j => ix.facts[j]!.id == b.id) && isPartner b a false do continue
+    for side in [true, false] do
+      if let some s ← limited 20000 none (dischargeWith a b i side) then
+        out := out.push (made s "discharge" (0.25 / hyps.size.toFloat * share found))
+  let n ← countParts a
+  for k in [0:n] do
+    let found ← rewriters ix a k
+    for symm in [false, true] do
+      unless found.any (fun (j, m) => m == symm && ix.facts[j]!.id == b.id) && isPartner b a false do continue
+      for side in [true, false] do
+        if let some s ← limited 20000 none (rewriteAt a b symm k side) then
+          out := out.push (made s "rewrite" (0.25 / n.toFloat * share (found.map (·.1))))
+  return out
+
 def shard (lib : Index) (parents : Array Fact) (draws : Array Nat) (deadline : Nat) (out : String) (number : Nat) : MetaM Nat := do
   if ← System.FilePath.pathExists s!"{out}/{number}.tsv" then return 0
-  let simpCtx ← Simp.mkContext (simpTheorems := #[← getSimpTheorems]) (congrTheorems := ← getSimpCongrTheorems)
-  let procs : Simp.SimprocsArray := #[← Simp.getSimprocs]
+  let (simpCtx, procs) ← simpSetup
   let g ← IO.mkRef (mkStdGen (number * 1000003))
   let mut below := parents
   let mut all : Array Made := #[]
@@ -461,9 +531,7 @@ def shard (lib : Index) (parents : Array Fact) (draws : Array Nat) (deadline : N
       let key := s!"{l + 1}\t{what}"
       counts := counts.insert key ((counts.getD key 0) + 1)
     below := here
-  let constants := all.map fun m => ConstantInfo.thmInfo { name := m.fact.id.toName, levelParams := m.fact.levels, type := m.fact.type, value := m.fact.proof }
-  saveModuleData s!"{out}/{number}.olean" `Seeds
-    { isModule := false, imports := #[], constNames := constants.map (·.name), constants, extraConstNames := #[], entries := #[] }
+  saveFacts s!"{out}/{number}.olean" (all.map (·.fact))
   IO.FS.writeFile s!"{out}/{number}.counts" ("\n".intercalate ((counts.toList.map fun (k, n) => s!"{k}\t{n}").mergeSort (· ≤ ·)) ++ "\n")
   -- Last, since it marks the shard as done.
   IO.FS.writeFile s!"{out}/{number}.tsv" ("\n".intercalate (all.map (·.row)).toList ++ "\n")
