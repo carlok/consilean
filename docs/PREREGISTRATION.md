@@ -922,6 +922,42 @@ The test half is scored once.
 
 **Limits.** The parents of a hit come from a proof that a person wrote. A seed from other parents that proves the same theorem is not found. A good result says that the score recognises combinations that people make, and not that it finds all useful ones.
 
+## Amendment 2026-12-26 — H19: the score alone, with fixed formulas
+
+Written after Sprint 17 ended before its first gate, and before any code or run of this sprint. The plan is [`sprint-18.md`](sprint-18.md). Where the two differ, this amendment decides. What is not said here is as in the amendments of H17 and H18. No language model is used at any step.
+
+**Why a new hypothesis.** H18 asked the generator to rebuild 0.90 of hidden theorems, and it rebuilt 0.73. That gate is dropped here. It is dropped after it failed, which is why this is a new hypothesis and not a change of H18. No seed has been compared with a later theorem, so no result about the score could have prompted it.
+
+**Generator.** The rules of Sprint 17 with both changes, as in `lean/Seeds.lean` at commit `3ad227c`. The code that draws at random gets them too. For rule 2 it draws a part of the conclusion of A, then B among the theorems with a side that unifies with that part, and rewrites every copy of the part. Theorems of general logic are neither A nor B.
+
+**Hits.** As for H18: the later theorem's proof uses exactly two (level 1) or three (level 2) theorems of v4.34.0 and nothing newer; these are combined in every order; the seed proves the later theorem in one step; no theorem of v4.34.0 proves the seed or the later theorem in one step; `simp` does not prove the seed; it has at most 1,500 nodes. Also, *random drawing can make it*: A is a theorem of a `Mathlib` module that is not deprecated, and at each step B is among the partners that the index offers. When several seeds qualify, one is chosen at random with seed `0`.
+
+**Others.** As for H18, in the proportions of level and rule of the hits of the same half. For level 2 the rule is that of the last step. They come from one pool of random draws with seed `0`, and are given to the two halves at random with seed `0`.
+
+**Scores.** The code is `consilean/anonhash/seedscore.py`. The last parent is the B of the last step.
+
+- *Surprise*: log(1 + effort) − log(size). The effort is the thousands of heartbeats that `simp_all`, `aesop` and `grind` spend, in this order, until one proves the seed. Each may spend 10,000. The size is the number of nodes of the statement.
+- *Use*: log(1 + n), where n is the number of proofs of v4.34.0 that use both the last parent and an earlier one, averaged over the earlier ones.
+- *Bridge*: the distance between the constants in the statements of the last parent and of an earlier one, averaged in the same way. It is one minus the weight of the shared constants over the weight of all, and a constant weighs −log of the share of statements that have it.
+- *The score* is a logistic regression on the three, standardised, with ridge 1, where hits and others weigh the same in total. It is fitted on the development half. The weights are committed before the test half is scored. A sign may come out either way.
+- *Dull scores*: minus the size; minus the average weight of the constants of the seed; and the average over the parents of log(1 + the number of proofs that use it).
+
+**Gates, in this order.** A gate that fails ends the sprint, and that is written down.
+
+1. *Enough hits.* At least **30** in each half. For the test half a program reports only the count. With fewer, H19 is undecided.
+2. *Kernel.* As for H18.
+
+**Predictions.** As for H18. The hits of the test half are ranked together with its 3,000 others.
+
+1. At least **0.50** of the hits score higher than nine tenths of the others. Chance gives 0.10.
+2. That share is at least **1.5** times the same share for the best of the three dull scores.
+
+The test half is scored once.
+
+**Reported without a threshold.** Each score alone; the shares for each level and rule; how many hits have parents that some proof of v4.34.0 already uses together; and the hits to expect from a million random draws, from the development half.
+
+**Limits.** Those of H18. Also, the generator takes half of its partners from another top-level folder on purpose, and people do not. A score that prefers close parents gains from that.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
