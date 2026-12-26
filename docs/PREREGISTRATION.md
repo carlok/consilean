@@ -958,6 +958,27 @@ The test half is scored once.
 
 **Limits.** Those of H18. Also, the generator takes half of its partners from another top-level folder on purpose, and people do not. A score that prefers close parents gains from that.
 
+## Amendment 2026-12-26 — H20: H19 with a rule for refused seeds
+
+Written after Sprint 18 ended at its second gate, and before any code or run of this sprint. The plan is [`sprint-19.md`](sprint-19.md). Where the two differ, this amendment decides. No language model is used at any step.
+
+**What is the same.** Everything in the amendment of H19 that is not named below: the later theorems, the halves, the generator, the hits, the formulas and limits of the scores, the fit, the dull scores, both predictions with their thresholds, what is reported without a threshold, and the limits. The hits and the pool of random seeds are the files that Sprint 18 made. Nothing is drawn again.
+
+**What changes: a seed that the kernel refuses is not a seed.** The kernel checks every hit and every seed of the pool, 17,454 of them, in a process that did not make them, and not only the ones to be scored. A seed is refused if the kernel does not accept its proof, or if the proof needs an axiom other than `propext`, `Classical.choice` and `Quot.sound`. A refused seed is skipped when the others are drawn, and the next one of the same level and rule takes its place. The order is the one of Sprint 18, with seed `0`. A refused hit is dropped.
+
+**What is known now.** Gate 1 of H19 passed, with 50 and 41 hits. The kernel accepted all 91. It refused 2 of the 6,000 others, both random seeds. The hits of the development half have been read by name, the test half only as a count. The effort, the proofs and the constants that the scores read were computed for the 6,091 seeds of Sprint 18 and kept in files. No score was computed from them, no average was taken, and hits were not compared with others in any of them. So this rule is made with knowledge of the kernel's answers and without knowledge of any score.
+
+**Effort.** The measurements of Sprint 18 are kept. Seeds that were not measured then are measured now, with the same program and the same limit.
+
+**Gates, in this order.** A gate that fails ends the sprint, and that is written down.
+
+1. *Kernel.* At most **1 in 100** of the pool is refused. With more, the generator is not good enough to be compared with anything.
+2. *Enough hits.* At least **30** accepted hits in each half, and enough accepted seeds of each level and rule for 3,000 others in each half.
+
+**Order.** The weights are fitted on the development half and committed. Then the test half is scored, once.
+
+**One more limit.** Hits come in families, for example several lemmas that compose a continuous function with another. They are not independent, so the interval given for the share of hits is too narrow.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
