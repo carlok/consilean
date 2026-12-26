@@ -154,6 +154,15 @@ sh container/sprint20.sh verify
 sh container/sprint20.sh count
 ```
 
+Sprint 21 stops asking what Mathlib will add and looks for theorems that nobody has stated. It ended at its second gate. Of 60 random seeds that passed every filter, 41 read at least like an ordinary lemma, and 45 were asked. It was the second try, after one repair of the filters. Two of the 120 statements that were read are worth stating for their own sake, and none is more than that. See [`docs/sprint-21.md`](docs/sprint-21.md).
+
+```bash
+sh container/sprint21.sh build
+sh container/sprint21.sh form
+CONSILEAN_FIRST=used sh container/sprint21.sh pilot
+sh container/sprint21.sh sixty
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).

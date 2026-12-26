@@ -1,6 +1,37 @@
 # Sprint 21
 
-**Status:** approved by Carlo and frozen on 26 December 2026, before any draw. One choice waited for the result of [Sprint 20](sprint-20.md): how the first theorem of a pair is drawn. If that sprint found that drawing from much used theorems hits more often, it would be used here too. If not, or if it was undecided, every theorem would have the same chance.
+**Status:** ended at gate 2 on 27 December 2026. Both pilots gave too few ordinary lemmas, so the million was not made and nothing was searched for in the literature.
+
+## Result
+
+| Of 60 random seeds that passed every filter | first pilot | second pilot | asked |
+|---|---:|---:|---:|
+| grade 1 or more | 38 | 41 | 45 |
+| grade 2 | 1 | 1 | |
+| grade 3 | 0 | 0 | |
+
+The two pilots used different draws, and the filters were repaired between them, once, as the plan allows. The plan ends the sprint when the second one fails.
+
+What the 120 grades say:
+
+- **The filters help, but not enough.** Without any, about half of the short seeds of level 1 read like ordinary lemmas. With them it is about two thirds.
+- **Most of what is left at grade 0 is a known theorem in other words.** A definition spelled out, two facts joined with "and", a hypothesis that is not needed. A program sees some of this, but each new check finds only the cases it was written for.
+- **Supplying a hypothesis works better than rewriting.** When one theorem supplies a hypothesis of the other, 11 of 44 have grade 0. When one is used to rewrite the other, it is 30 of 76. Both statements of grade 2 were made in the first way.
+- **Two of 120 have grade 2, and none has grade 3.** One says that a descending central series that ends after n steps lies, read backwards, inside the upper central series. The other says that a matrix is left regular if its determinant is. Both follow at once from what Mathlib has. For the second one, a theorem there says more. They were not looked for elsewhere.
+
+Nothing here shows that a million seeds would hold no theorem of grade 3. With none in 120, the share is probably below 3%, and that is all.
+
+### Limits
+
+One reader gave all the grades, Claude, who knew how many were asked. The statements are in [`generated/sprint21-pilot-1.md`](generated/sprint21-pilot-1.md) and [`generated/sprint21-pilot-2.md`](generated/sprint21-pilot-2.md), so anybody can grade them again. The quick reading of 92 seeds between the pilots was too kind: it found about 12 that say nothing, where the careful reading of the second pilot found 19 of 60.
+
+The two lists, known ground and far apart, were never tried. The pilots looked at random seeds, and not at the ones that the order would have put on top.
+
+The plan and its progress follow as they were.
+
+## The plan
+
+Approved by Carlo and frozen on 26 December 2026, before any draw. One choice waited for the result of [Sprint 20](sprint-20.md): how the first theorem of a pair is drawn. If that sprint found that drawing from much used theorems hits more often, it would be used here too. If not, or if it was undecided, every theorem would have the same chance.
 
 ## Progress
 
@@ -14,6 +45,7 @@
   - Slow checks: the one-step test also reads an equation from right to left, and a hypothesis that always holds or never holds is a fault.
 - **Gate 1, again: passed.** With the new checks of form, 0.92 of 1,001 real theorems pass.
 - **A trial on old draws.** The seeds of the first pilot went through the repaired filters. 13 of the 22 with grade 0 fall to the checks of form and 3 to the slow ones, together with 9 of the 38 others. Another 92 seeds of that pilot were read quickly, and about 12 say nothing. This was for tuning and counts for nothing. The second pilot has draws of its own.
+- **Gate 2, second pilot: failed.** 50,000 new draws made 19,846 different theorems. 17% of them pass the checks of form, and 194 of 400 of those pass the slow checks. Of 60 of these, 41 have grade 1 or more, and 45 were asked. One has grade 2. The sprint ends here.
 
 ## Aim
 
