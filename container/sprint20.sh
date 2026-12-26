@@ -3,6 +3,7 @@
 #
 #   sh container/sprint20.sh control   H21, gate 1: the new program finds the known hits
 #   sh container/sprint20.sh draw      both arms; stops cleanly after CONSILEAN_SECONDS and goes on when it is called again
+#   sh container/sprint20.sh more      further draws for the total, apart from H21
 #   sh container/sprint20.sh kernel    every seed that is left again, with the coarse table and with the kernel
 #   sh container/sprint20.sh count     the result, to docs/generated/sprint20.md
 #
@@ -13,7 +14,7 @@ root=$(cd "$(dirname "$0")/.." && pwd -P)
 before=$root/corpora/cache/sprint18
 work=$root/corpora/cache/sprint20
 threads=${CONSILEAN_THREADS:-8}
-mkdir -p "$work/ol" "$work/drawn" "$work/control"
+mkdir -p "$work/ol" "$work/drawn" "$work/more" "$work/control"
 
 run() {
     podman run --rm --network=none --read-only --read-only-tmpfs=false \
@@ -53,10 +54,12 @@ case "${1:-}" in
             step control' ;;
     draw)
         run 'CONSILEAN_OUT=/work/drawn CONSILEAN_SHARDS="1000 500" CONSILEAN_DRAWS=2000 driver SeedsSteer' ;;
+    more)
+        run 'CONSILEAN_OUT=/work/more CONSILEAN_SHARDS="1500 300" CONSILEAN_DRAWS=2000 driver SeedsSteer' ;;
     kernel)
         run 'step seeds
             CONSILEAN_PAIRS=/work/hits.pairs CONSILEAN_SEEDS=/work/drawn CONSILEAN_OUT=/work/strict.tsv driver SeedsStrict
             CONSILEAN_NAMES=/work/hits.names CONSILEAN_SEEDS=/work/drawn CONSILEAN_OUT=/work/kernel.tsv driver SeedsCheck' ;;
     count) run 'step count' ;;
-    *) echo "usage: sh container/sprint20.sh control|draw|kernel|count" >&2; exit 2 ;;
+    *) echo "usage: sh container/sprint20.sh control|draw|more|kernel|count" >&2; exit 2 ;;
 esac

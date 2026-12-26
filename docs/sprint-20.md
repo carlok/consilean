@@ -25,6 +25,8 @@ A first test of this program found a blind spot in the table that all sprints si
 3. Check every seed that is left with the coarse table and with the kernel, in a second process.
 4. Count.
 
+After the draws of step 2, both arms go on for 600,000 draws more, so that the sprint makes more than a million seeds in all. They are kept apart and do not count for H21.
+
 ## What the outcomes mean
 
 - **H21 holds.** Drawing from much used theorems is the way to make a large set of seeds, and the hits in a million draws say how large it has to be.
@@ -33,4 +35,4 @@ A first test of this program found a blind spot in the table that all sprints si
 
 ## Cost
 
-About six hours on the laptop, on eight threads with the lowest priority, and at most 20 GB of memory. No download, no rented machine, no language model.
+About six hours were planned, and the first shards say twelve, with seven more for the further draws. On the laptop, on eight threads with the lowest priority, and at most 20 GB of memory. No download, no rented machine, no language model.

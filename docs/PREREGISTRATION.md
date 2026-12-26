@@ -1018,6 +1018,8 @@ H21 holds if both are true.
 
 **Limits.** Later theorems come in families, and one good pair of parents can prove several. They are not independent, so the p-value is too small. The numbers of different parents show how much. Seeds of level 2 are not drawn. The coarse table still misses some proofs, in both arms. A hit is a lemma that Mathlib wanted, which is not the same as interesting mathematics.
 
+**Further draws, added on 26 December 2026 while the draws of H21 were running and before any hit was read.** After the 2,000,000 draws of H21, both arms get 600,000 more, in 300 pairs of shards numbered from 1500, in a folder of their own. The aim is that this sprint makes more than a million seeds in all. They do not count for H21, for its gates or for its predictions, whatever they show. They are reported apart: the number of seeds made, and the hits in a million draws.
+
 ## Stopping
 
 Score the preregistered far set once. A miss on a sprint exit is written down as the result. It is not a reason to change the primary score in place. Do not start a sprint whose entry condition fails; write down why instead.
