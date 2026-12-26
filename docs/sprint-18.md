@@ -18,7 +18,7 @@ Two bad seeds among 3,000 could hardly change a share of hits. But the rule was 
 
 ### A random seed that hit
 
-The pool has 17,454 random seeds, from about 40,000 draws that did not all succeed. One of them proves a later theorem in one step: `le_multiplicity_iff_replicate_subperm_primeFactorsList`, of the development half. It was made by rewriting `le_padicValNat_iff_replicate_subperm_primeFactorsList` with `Nat.padicValNat_def`. No theorem of September proves it in one step, so it is a hit in the sense of H17. Its proof in Mathlib does not use these two alone, so it is not among the 50.
+The pool has 17,454 random seeds, from 50,500 draws that did not all succeed. One of them proves a later theorem in one step: `le_multiplicity_iff_replicate_subperm_primeFactorsList`, of the development half. It was made by rewriting `le_padicValNat_iff_replicate_subperm_primeFactorsList` with `Nat.padicValNat_def`. No theorem of September proves it in one step, so it is a hit in the sense of H17. Its proof in Mathlib does not use these two alone, so it is not among the 50.
 
 **This corrects a claim of Sprint 17.** There a rough count gave one to nine hits in each half for a million random seeds, too few for the gate of H17. It counted only the parents that a later proof names. By that route the development hits here give about 0.4 for a million draws, and at most eight times as many. But other parents can do as well. One hit in 17,454 seeds means about 57 in a million, with a 95% interval from 1.5 to 319. So a million seeds may or may not be enough, and one hit cannot decide it.
 
