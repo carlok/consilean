@@ -38,17 +38,19 @@ step() { python -m consilean.anonhash.sprint21 "$1"; }
 driver() { (cd /src/lean && lean --load-dynlib=/work/ol/libSeeds.so "$1.lean"); }
 build() {
     cd /src/lean
-    for m in AnonymousHash Holes Seeds Steer Search; do
+    for m in AnonymousHash Holes Seeds Steer Sound Search; do
         lean -o "/work/ol/$m.olean" -c "/tmp/$m.c" "$m.lean"
         leanc -c -fPIC -O3 -DLEAN_EXPORTING -o "/tmp/$m.o" "/tmp/$m.c"
     done
-    leanc -shared -o /work/ol/libSeeds.so /tmp/AnonymousHash.o /tmp/Holes.o /tmp/Seeds.o /tmp/Steer.o /tmp/Search.o
+    leanc -shared -o /work/ol/libSeeds.so /tmp/AnonymousHash.o /tmp/Holes.o /tmp/Seeds.o /tmp/Steer.o /tmp/Sound.o /tmp/Search.o
 }
 '
 
 case "${1:-}" in
     build)
-        run 'build; step names
+        run 'build
+            [ -s /work/theorems.names ] || step names
+            [ -s /work/uses.tsv ] && exit
             CONSILEAN_OUT=/work/proofs.tsv driver SeedsProofs
             step uses' ;;
     form)

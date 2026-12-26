@@ -4,7 +4,7 @@ import Search
 /-!
 The slow checks on chosen seeds. Reads their names from `CONSILEAN_CHOSEN`, the compiled files of the shards from the folder
 `CONSILEAN_SEEDS`, and the names of the theorems from `CONSILEAN_NAMES`. A seed falls out if a theorem of the library proves it in one step,
-before or after `simp` has seen it, or if `simp`, `simp_all`, `aesop` or `grind` proves it. Each of the last three gets a limit in
+before or after `simp` has seen it, with a proof that the kernel accepts, or if `simp`, `simp_all`, `aesop` or `grind` proves it. Each of the last three gets a limit in
 thousands of heartbeats, `CONSILEAN_LIMIT`. Writes to `CONSILEAN_OUT`: seed, `kept` or why not, what proved it, hash and size of the
 simplified statement, milliseconds.
 -/
@@ -20,11 +20,11 @@ def attempt (type : Expr) (levels : List Name) (tac : TSyntax `tactic) (limit : 
     let proof ← instantiateMVars goal
     return rest.isEmpty && !proof.hasSorry && !proof.hasExprMVar
 
-def sift (lib : Index) (ctx : Simp.Context) (procs : Simp.SimprocsArray) (f : Fact) (limit : Nat) : MetaM (String × String × Option Expr) := do
-  if let some n ← coarseStep lib f.type then return ("one step", n, none)
+def sift (env : Environment) (lib : Index) (ctx : Simp.Context) (procs : Simp.SimprocsArray) (f : Fact) (limit : Nat) : MetaM (String × String × Option Expr) := do
+  if let some n ← coarseStep env lib f.type then return ("one step", n, none)
   let some t ← simplified ctx procs f.type | return ("simp", "", none)
   if t != f.type then
-    if let some n ← coarseStep lib t then return ("one step after simp", n, none)
+    if let some n ← coarseStep env lib t then return ("one step after simp", n, none)
   for (name, tac) in [("simp_all", ← `(tactic| simp_all)), ("aesop", ← `(tactic| aesop (config := { warnOnNonterminal := false }))), ("grind", ← `(tactic| grind))] do
     if ← attempt f.type f.levels tac limit then return ("automation", name, none)
   return ("kept", "", some t)
@@ -40,11 +40,12 @@ run_meta do
   let seeds ← readSeeds (← get "CONSILEAN_SEEDS") (Std.HashSet.ofList names.toList)
   let lib ← coarseIndex threads (← readFacts (← get "CONSILEAN_NAMES"))
   let (ctx, procs) ← simpSetup
+  let env ← getEnv
   say s!"ready to sift {seeds.size} of {names.size} seeds"
   let rows ← inParallel threads names.size fun i => do
     let some f := seeds[names[i]!]? | return s!"{names[i]!}\tmissing\t\t0\t0\t0\n"
     let start ← IO.monoMsNow
-    let (state, by_, t) ← withoutModifyingState (sift lib ctx procs f limit)
+    let (state, by_, t) ← withoutModifyingState (sift env lib ctx procs f limit)
     let (hash, size) := match t with
       | some t => (t.hash, t.sizeWithoutSharing)
       | none => (0, 0)

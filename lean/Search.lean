@@ -1,7 +1,8 @@
-import Steer
+import Sound
 
 /-!
-Sprint 21: a search for theorems that nobody has stated. The rules, the index and the one-step test are those of `Seeds.lean`.
+Sprint 21: a search for theorems that nobody has stated. The rules and the index are those of `Seeds.lean`, and the
+one-step test is that of `Sound.lean`.
 Here nothing is compared with later theorems. Every seed is saved, and cheap checks of its form come first.
 The drivers are `SearchForm.lean`, `SearchDraw.lean`, `SearchSift.lean` and `SearchPrint.lean`.
 -/
@@ -163,23 +164,6 @@ def shardPlain (libs : Array Index) (first : IO.Ref StdGen → MetaM Fact) (leve
   return some all.size
 
 /-! ### Slow checks -/
-
-/-- An index by the coarse shape of the conclusion. -/
-def coarseIndex (threads : Nat) (facts : Array Fact) : CoreM Index := do
-  let keys := (← inParallel threads ((facts.size + chunk - 1) / chunk) fun i =>
-    (facts.extract (i * chunk) ((i + 1) * chunk)).mapM fun f => limited 20000 {} do
-      let k ← DiscrTree.mkPath (← coarse (← flex f).concl)
-      return ({ concl := if isOpenKey k then none else some k } : Keys)).flatten
-  let mut ix : Index := {}
-  for h : i in [0:facts.size] do ix := ix.add facts[i] keys[i]!
-  return ix
-
-/-- The theorem of a coarse index that proves `type` in one step, if there is one. -/
-def coarseStep (ix : Index) (type : Expr) : MetaM (Option String) :=
-  forallTelescope type fun _ goal => do
-    for i in ← ix.concl.getMatch (← coarse goal) do
-      if ← limited 5000 false (proves ix.facts[i]! goal) then return some ix.facts[i]!.id
-    return none
 
 /-- The statement after `simp` has seen each hypothesis and the conclusion. Nothing if that settles it. -/
 def simplified (ctx : Simp.Context) (procs : Simp.SimprocsArray) (type : Expr) : MetaM (Option Expr) :=
