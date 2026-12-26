@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Gate 3 of Sprint 16: gives chosen seeds to the kernel again, in a process that did not make them. Reads their names from
+Gives chosen seeds to the kernel again, in a process that did not make them. Reads their names from
 `CONSILEAN_NAMES` and the shards from the folder `CONSILEAN_SEEDS`. Writes to `CONSILEAN_OUT`: seed, `accepted` or the
 reason, axioms.
 -/
@@ -15,13 +15,16 @@ run_cmd Elab.Command.liftCoreM do
   let wanted := Std.HashSet.ofList (← IO.FS.lines list).toList
   let mut lines := #[]
   let env ← getEnv
+  -- A check that accepts a wrong proof is worth nothing.
+  let wrong : Declaration := .thmDecl { name := `Seeds.wrong, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }
+  if (env.addDeclCore 0 1000 wrong none).isOk then throwError "a wrong proof was accepted"
   for entry in ← System.FilePath.readDir seeds do
     unless entry.path.extension == some "olean" do continue
     let (data, _) ← readModuleData entry.path
     for ci in data.constants do
       let .thmInfo v := ci | continue
       unless wanted.contains v.name.toString do continue
-      match env.addDeclCore 200000000 (.thmDecl v) none with
+      match env.addDeclCore 0 1000 (.thmDecl v) none with
       | .error _ => lines := lines.push s!"{v.name}\trefused\t"
       | .ok next =>
         setEnv next

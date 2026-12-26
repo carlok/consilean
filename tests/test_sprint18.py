@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from consilean.anonhash.sprint18 import Row, choose, judge, shares
+from consilean.anonhash.sprint18 import Row, choose, judge, render, shares
 
 
 def test_shares_add_up_and_keep_the_proportions() -> None:
@@ -34,3 +34,14 @@ def test_both_predictions_are_judged() -> None:
     assert got["shares"]["score"] == 0.75 and got["best dull"] == "popular"
     assert got["holds"] == [True, True]
     assert got["parents already together"] == [1.0, 0.0]
+
+
+def test_the_report_says_which_prediction_failed() -> None:
+    known = [(True, (1, "rewrite"), 0.0)] * 4 + [(False, (1, "rewrite"), 0.0)] * 100
+    others = [float(i) for i in range(100)]
+    columns = {name: [100.0, 100.0, 100.0, 0.0, *others] for name in ("score", "surprise", "use", "bridge", "short", "common", "popular")}
+    got = judge(columns, known, [False] * 104)
+    assert got["holds"] == [True, False]
+    fitted = {"model": {"weights": [0.1, 2.0, -1.0]}, "development": got | {"level 1 hits in a million draws": 0.4}}
+    text = render(fitted, got)
+    assert "**H19 does not hold.**" in text and "| 1.5 | 1.00 | fails |" in text and "| 0.50 | 0.75 | holds |" in text
