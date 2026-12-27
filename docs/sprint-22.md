@@ -61,6 +61,7 @@ There are two readers this time. One is Claude in this session. The other is a s
 ## Progress
 
 - **Gate 1, control: passed** on 27 December. All three known examples and 99 of 100 pairs of the pilots are found again.
+- **Level 1, made** on 27 December. 1,548,833 pairs gave 1,206,020 seeds, and 1,162,592 of them are different. In 821,942 of these the notion is still in the statement. 81,185 have a good form. Of those, 13,031 come from a notion with 5 to 59 mentions, and these have 758 different notions.
 
 ## Gates
 
