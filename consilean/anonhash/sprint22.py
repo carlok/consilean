@@ -194,19 +194,26 @@ class Shares:
         self.seen: set[str] = set(before.seen) if before else set()
         self.names: set[str] = set(before.names) if before else set()
         self.share: Counter[str] = Counter()
-        self.cut = before.cut if before else False
+        self.rest: Line = before.rest if before else []
+
+    @property
+    def cut(self) -> bool:
+        return bool(self.rest)
+
+    def passes_over(self, name: str, notions: tuple[str, ...], cap: int) -> bool:
+        return name in self.names or any(self.share[n] >= cap for n in notions)
 
     def take(self, line: Line, states: States, enough: int, cap: int) -> list[str]:
         """The first seeds of a line that passed. A seed whose notion has had its share is passed over. One that was not looked
-        at cuts the list short."""
+        at cuts the list short, and `rest` says which ones can still be needed."""
         out: list[str] = []
-        for name, notions in line:
+        for i, (name, notions) in enumerate(line):
             if len(out) == enough:
                 break
-            if name in self.names or any(self.share[n] >= cap for n in notions):
+            if self.passes_over(name, notions, cap):
                 continue
             if name not in states:
-                self.cut = True
+                self.rest = [(n, c) for n, c in line[i:] if n not in states and not self.passes_over(n, c, cap)]
                 break
             state, digest = states[name]
             if state == "kept" and digest not in self.seen:
@@ -269,8 +276,8 @@ def full_line(level: int) -> Line:
     return [(s.name, s.notions) for s in by_length(s for s in read(folder / "made") if s.name in names)]
 
 
-def choose(level: int, states: States) -> tuple[dict[str, list[str]], list[str], bool]:
-    """What is read, by list, what the next level is made from, and whether a list is cut short."""
+def choose(level: int, states: States) -> tuple[dict[str, list[str]], list[str], Line]:
+    """What is read, by list, what the next level is made from, and, if a list is cut short, the seeds that can still be needed."""
     folder = level_dir(level)
     lots, short, everything = read_line(folder / "line.random"), full_line(level), read_line(folder / "line.all")
     # For reading, both lists share the limit of two seeds for each notion.
@@ -283,7 +290,15 @@ def choose(level: int, states: States) -> tuple[dict[str, list[str]], list[str],
     alternate = picked(short, states, target(level), second)
     # Short ones and random ones in turn, since the next level may not get to the end.
     kept = [n for i in range(max(len(by_lot), len(alternate))) for one in (alternate, by_lot) for n in one[i:i + 1]]
-    return reading, kept, shares.cut or second.cut
+    return reading, kept, shares.rest or second.rest
+
+
+def rest(level: int) -> dict:
+    """`pick` counts each list by itself, but for reading the lists share the limit for each notion, so a few more seeds may be needed."""
+    folder = level_dir(level)
+    todo = choose(level, read_states(folder))[2]
+    write(folder / "line.rest", (f"{n}\t{'|'.join(c)}" for n, c in todo))
+    return {"can still be needed": len(todo), "enough": not todo, "cut short": True}
 
 
 def gather(level: int) -> dict:
@@ -307,8 +322,8 @@ def settle(level: int) -> dict:
     marked = folder / "sifted.new"
     write(marked, mark(lines(folder / "sifted"), names - fine))
     marked.replace(folder / "sifted")
-    reading, kept, cut = choose(level, read_states(folder))
-    if cut:
+    reading, kept, todo = choose(level, read_states(folder))
+    if todo:
         print(f"the kernel refused {len(names - fine)}, so more seeds have to be looked at")
         raise SystemExit(AGAIN)
     chosen = {n for one in reading.values() for n in one} | set(kept)
@@ -406,7 +421,7 @@ def reveal(level: int) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    steps = {"count": count, "order": order, "gather": gather, "settle": settle, "reveal": reveal}
+    steps = {"count": count, "order": order, "rest": rest, "gather": gather, "settle": settle, "reveal": reveal}
     parser.add_argument("step", choices=["wanted", "control", "enough", "pick", *steps])
     parser.add_argument("level", type=int, nargs="?", default=1)
     parser.add_argument("which", nargs="?", choices=[SHORT, RANDOM, ALL])
@@ -417,7 +432,7 @@ def main() -> None:
     out = {"wanted": wanted, "control": control}[given.step]() if given.step in ("wanted", "control") else (
         pick(given.level, given.which) if given.step == "pick" else steps[given.step](given.level))
     print(json.dumps(out, indent=1))
-    if given.step == "pick" and not out["enough"]:
+    if given.step in ("pick", "rest") and not out["enough"]:
         raise SystemExit(AGAIN if out["cut short"] else 1)
 
 

@@ -61,6 +61,14 @@ sift() {
         done
     done
 }
+# The lists share the limit for each notion when they are read, so a few seeds more may be needed than each list by itself has.
+rest() {
+    while true; do
+        code=0; step rest "$LEVEL" || code=$?
+        case $code in 0) return ;; 3) ;; *) exit "$code" ;; esac
+        CONSILEAN_CHOSEN=$here/line.rest CONSILEAN_ENOUGH=20 CONSILEAN_CAP=2 CONSILEAN_SEEDS=$here/made CONSILEAN_OUT=$here/sifted driver JointSift
+    done
+}
 '
 
 case "${1:-}" in
@@ -87,6 +95,7 @@ case "${1:-}" in
                 sift random "$enough" "2 4 8 16 1000"
                 sift short "$enough" "2 4 8 16 1000"
                 sift all 40 1000000
+                rest
                 step gather "$LEVEL"
                 CONSILEAN_CHOSEN=$here/picked.names CONSILEAN_SEEDS=$here/made CONSILEAN_OUT=$here/picked/picked.olean driver JointGather
                 CONSILEAN_NAMES=$here/picked.names CONSILEAN_SEEDS=$here/picked CONSILEAN_OUT=$here/kernel.tsv driver SeedsCheck

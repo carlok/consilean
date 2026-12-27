@@ -82,6 +82,22 @@ def test_nothing_is_taken_after_a_seed_that_was_not_looked_at() -> None:
     assert shares.cut
 
 
+def test_a_list_that_is_cut_short_names_what_can_still_be_needed() -> None:
+    # The random list has used up X and one place of Y. The short list by itself is long enough with a, b, but together they need d.
+    states = passing("r", "s", "a", "b")
+    shares = Shares()
+    assert shares.take(line(("r", "X"), ("s", "X|Y")), states, 2, 2) == ["r", "s"]
+    short = line(("a", "X"), ("b", "Y"), ("c", "Y"), ("d", "Z"), ("e", "Z"))
+    assert Shares().take(short, states, 2, 2) == ["a", "b"]
+    assert shares.take(short, states, 2, 2) == ["b"]
+    assert shares.rest == line(("d", "Z"), ("e", "Z"))
+    # Each round looks at one of them at least, so the rounds end.
+    after = Shares()
+    after.take(line(("r", "X"), ("s", "X|Y")), states, 2, 2)
+    assert after.take(short, states | passing("d"), 2, 2) == ["b", "d"]
+    assert not after.cut
+
+
 def test_the_share_does_not_grow_if_the_list_was_only_cut_short() -> None:
     todo = line(("a", "X"), ("b", "X"), ("c", "X"), ("d", "Y"))
     shares = Shares()
