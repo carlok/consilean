@@ -163,6 +163,18 @@ CONSILEAN_FIRST=used sh container/sprint21.sh pilot
 sh container/sprint21.sh sixty
 ```
 
+Sprint 22 joins theorems only where a rare notion disappears, and tries every pair instead of drawing. It ended at its second gate. Two readers graded 120 statements at each of two levels. At the first level 5 of the 80 listed seeds were worth stating for both, at the second 4, and 8 were asked. All of them are in Mathlib, one step from it, or known, so there is no new mathematics here, and this way of combining theorems is dropped. See [`docs/sprint-22.md`](docs/sprint-22.md).
+
+```bash
+sh container/sprint22.sh build
+sh container/sprint22.sh described
+sh container/sprint22.sh control
+sh container/sprint22.sh make 1
+sh container/sprint22.sh sift 1
+sh container/sprint22.sh make 2
+sh container/sprint22.sh sift 2
+```
+
 H1 is not measured.
 
 Tables are written to `docs/generated/`. The preregistered tests, including the 27 September amendment on how recall at k is counted, are in [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md).

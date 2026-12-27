@@ -1,6 +1,6 @@
 # Sprint 22
 
-**Status:** approved by Carlo and frozen on 27 December 2026, before any run. Only the first look below came earlier.
+**Status:** ended at gate 2 on 27 December 2026. At level 2, 4 of the 80 listed statements were worth stating for both readers, and 8 were needed. So this way of combining theorems is dropped. The plan below was approved by Carlo and frozen on the same day, before any run. Only the first look came earlier.
 
 ## Aim
 
@@ -75,6 +75,45 @@ There are two readers this time. One is Claude in this session. The other is a s
 So 5 of the 80 listed seeds are worth stating for both readers, 1 in 16. For theorems of Mathlib it is 6 of 20. The five seeds say: the exponents in the Cantor normal form of an ordinal decrease strictly; in a matroid, if no single element of Y raises the finite rank of X, then X and Y have the same closure; the discriminant modular form vanishes at the cusp; the non-negative spectrum depends upper semicontinuously on the element; in a balanced category with pullbacks, a subobject is determined by the maps from a separating family that factor through it. None of them would surprise someone who works in the field. The shortest seeds did worse than random ones.
 
 The readers gave the same grade to 91 of the 120 statements. The second reader was not told the aim, but reported afterwards that its context held an index of notes on other projects in this folder, with the name of this one and without its aim or results. It could guess that the statements were made by one of these projects. So its reading was not fully blind.
+
+- **Level 2, made** on 27 December. The 1,000 seeds of level 1 met a theorem of Mathlib 18,937 times at a second notion of this kind. That gave 17,582 different seeds, and 3,646 of them have a good form. Of those, 1,035 come from a notion with 5 to 59 mentions, and these have 244 different notions.
+- **A second repair,** again before any statement was read. For reading, the random and the short list share the limit of two seeds for each notion. The program that decides how far to look counted each list by itself. So level 2 needed a few more seeds and never looked at them, and it went round for two hours. The rule for what is read is the same as before. In the end 403 seeds had been looked at and 237 were kept.
+- **Level 2, read** on 27 December. The list is in [`sprint22-level-2.md`](generated/sprint22-level-2.md).
+
+| origin | read | 1 or more from both | 2 or more from both | 3 from both |
+|---|---:|---:|---:|---:|
+| random, notions with 5 to 59 mentions | 40 | 20 | 2 | 0 |
+| the shortest | 40 | 25 | 2 | 0 |
+| random, from everything that passed | 20 | 10 | 1 | 0 |
+| Mathlib, with a description | 20 | 15 | 3 | 0 |
+
+- **Gate 2: not passed.** 4 of the 80 listed statements have grade 2 or more from both readers. Level 1 had 5 of 80. More of level 2 reads at least like an ordinary lemma, 45 of 80 against 39, but no more of it is worth stating for its own sake.
+
+The readers gave the same grade to 97 of the 120 statements. The second reader was a new agent. Its context held the same index of notes, so this reading was not fully blind either.
+
+## What was found, and where it is already
+
+Every seed with grade 2 or more from both readers was looked for in the source of Mathlib v4.37.1 or with its search service, and those of level 2 also in the literature. For level 1 Mathlib was enough to settle it.
+
+| Level | Statement | Where it is |
+|---:|---|---|
+| 1 | The exponents in the Cantor normal form of an ordinal decrease strictly. | Mathlib has it in other words, as a sorted list. |
+| 1 | In a matroid, if no single element of Y raises the finite rank of X, then X and Y have the same closure. | Mathlib, almost word for word. |
+| 1 | The discriminant modular form has value 0 at the cusp. | One step from Mathlib, which says that it tends to 0 there. |
+| 1 | The non-negative spectrum depends upper semicontinuously on the element. | Mathlib has the same for the spectrum over a field. |
+| 1 | In a balanced category with pullbacks, a subobject is determined by the maps from a separating family that factor through it. | Mathlib has it for a detecting family, and that a separating family detects if the category is balanced. |
+| 2 | Let A be cocomplete and co-well-powered with a small dense subcategory. Then every functor on A that preserves colimits is a left adjoint. | One step from the special adjoint functor theorem in Mathlib. [Arkor and McDermott](https://arxiv.org/abs/2604.22370) (2026) state it without "co-well-powered" and point to Theorem 5.33 of Kelly's book of 1982. |
+| 2 | A countably compact subset of a metrizable space is closed. | Not found in Mathlib in this form. It holds in every Hausdorff space with countable bases of neighbourhoods, a standard exercise. |
+| 2 | A groupoid with coequalizers has at most one arrow between any two objects. | Not found in Mathlib. The database CatDat has a [more general rule](https://catdat.app/category-implication/dual_thin_regular-subobject-trivial): it is enough that every regular quotient is trivial. |
+| 2 | The rational numbers are dense in the real numbers. | Mathlib, as `Rat.denseRange_cast`. |
+
+One more seed, from the 20 that were drawn from everything, got grades 2 and 3. It is the test of Łoś and Vaught, that a categorical theory without finite models is complete. Mathlib has it as `Cardinal.Categorical.isComplete`.
+
+So nothing here is new mathematics, and no statement goes to referees.
+
+## What it means
+
+The filters do what they should: at both levels about half of what is listed reads like a lemma that somebody could need. A second step does not make it better. A likely reason is that a rare notion is often introduced in order to join just these theorems, so that what comes out was in the mind of whoever wrote them. That would explain why the good ones are known. This is a guess, and the sprint did not test it.
 
 ## Gates
 
