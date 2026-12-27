@@ -14,10 +14,12 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
-from consilean.anonhash.sprint16 import work_dir
+from consilean.anonhash.sprint16 import half, work_dir
 from consilean.ingest.corpus import repo_root
 
 SEED = 22
+LATER = repo_root() / "corpora" / "cache" / "sprint16" / "later.names"
+KEPT_BACK = "a theorem that Sprint 16 keeps back"
 LISTED = 40
 ORDINARY = 20
 SHARE = 2
@@ -360,6 +362,11 @@ def tally(both: Iterable[tuple[str, int, int]]) -> dict[str, dict[str, int]]:
 TITLES = {SHORT: "the shortest", RANDOM: "random, notions with 5 to 59 mentions", ALL: "random, from everything that passed", MATHLIB: "Mathlib, with a description"}
 
 
+def shown(name: str, later: set[str]) -> str:
+    """The name for the report, unless it belongs to the half of the later theorems that Sprints 16 to 20 never print."""
+    return KEPT_BACK if name in later and half(name) == "test" else f"`{name}`"
+
+
 def reveal(level: int) -> dict:
     folder = level_dir(level)
     key = [r.split("\t") for r in lines(folder / "reading.key")]
@@ -368,6 +375,7 @@ def reveal(level: int) -> dict:
     names = {n for n, _ in key}
     seeds = {s.name: s for s in read(folder / "made") if s.name in names}
     counted = tally((origin, a, b) for (_, origin), (a, _), (b, _) in zip(key, first, second, strict=True))
+    later = set(lines(LATER))
     listed = counted[SHORT]["2 from both"] + counted[RANDOM]["2 from both"]
     out = ["# " + f"Sprint 22, level {level}: the statements that were read", "",
            "Two readers graded them in this order without knowing where they come from. Both are Claude: the first knew the plan, the second did not.",
@@ -380,12 +388,12 @@ def reveal(level: int) -> dict:
     for i, ((name, origin), (a, why), (b, why2), text) in enumerate(zip(key, first, second, texts, strict=True), 1):
         body = text.split(". ", 1)[1].rstrip()
         out += [f"**{i}.** Grades {a} and {b}. {TITLES[origin][0].upper() + TITLES[origin][1:]}."]
-        out += [f"First reader: {why}." if why else "", f"Second reader: {why2}." if why2 else ""]
+        out += [f"First reader: {why.rstrip('.')}." if why else "", f"Second reader: {why2.rstrip('.')}." if why2 else ""]
         if origin == MATHLIB:
-            out += [f"The theorem `{name}`."]
+            out += [f"The theorem {shown(name, later)}."]
         else:
             s = seeds[name]
-            out += ["From " + " and ".join(f"`{p}`" for p in s.behind) + ". Gone: " + ", ".join(f"`{n}`" for n in s.notions) + "."]
+            out += ["From " + " and ".join(shown(p, later) for p in s.behind) + ". Gone: " + ", ".join(f"`{n}`" for n in s.notions) + "."]
         out = [x for x in out[:-3]] + [x for x in out[-3:] if x] + ["", "```", body, "```", ""]
     (repo_root() / "docs" / "generated" / f"sprint22-level-{level}.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
     agree = sum(a == b for (a, _), (b, _) in zip(first, second, strict=True))

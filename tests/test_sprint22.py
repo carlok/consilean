@@ -4,7 +4,9 @@ from pathlib import Path
 
 import pytest
 
+from consilean.anonhash.sprint16 import half
 from consilean.anonhash.sprint22 import (
+    KEPT_BACK,
     MATHLIB,
     RANDOM,
     SHORT,
@@ -17,6 +19,7 @@ from consilean.anonhash.sprint22 import (
     mark,
     parse,
     picked,
+    shown,
     sound,
     tally,
 )
@@ -128,3 +131,11 @@ def test_every_statement_needs_a_grade(tmp_path: Path) -> None:
     file.write_text("1\t4\n", encoding="utf-8")
     with pytest.raises(SystemExit):
         grades(file, 1)
+
+
+def test_the_report_keeps_back_what_sprint_16_keeps_back() -> None:
+    names = [f"Some.theorem{i}" for i in range(20)]
+    hidden, open_ = (next(n for n in names if half(n) == side) for side in ("test", "development"))
+    assert shown(hidden, set(names)) == KEPT_BACK
+    assert shown(hidden, set()) == f"`{hidden}`"
+    assert shown(open_, set(names)) == f"`{open_}`"

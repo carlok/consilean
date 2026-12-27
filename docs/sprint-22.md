@@ -62,6 +62,19 @@ There are two readers this time. One is Claude in this session. The other is a s
 
 - **Gate 1, control: passed** on 27 December. All three known examples and 99 of 100 pairs of the pilots are found again.
 - **Level 1, made** on 27 December. 1,548,833 pairs gave 1,206,020 seeds, and 1,162,592 of them are different. In 821,942 of these the notion is still in the statement. 81,185 have a good form. Of those, 13,031 come from a notion with 5 to 59 mentions, and these have 758 different notions.
+- **A repair of the slow checks,** before any statement was read. Seeds that the kernel had refused were counted as passed. So the lists came up short, and the limit for each notion was raised without need. Now a refused seed does not count, and the kernel sees every seed that is kept. After the repair 3,461 seeds had been looked at and 1,562 were kept. Most of the others were one step away from a theorem of Mathlib (1,353). The kernel refused 26; those that were looked at mix up universe levels.
+- **Level 1, read** on 27 December. The list is in [`sprint22-level-1.md`](generated/sprint22-level-1.md).
+
+| origin | read | 1 or more from both | 2 or more from both | 3 from both |
+|---|---:|---:|---:|---:|
+| random, notions with 5 to 59 mentions | 40 | 24 | 4 | 0 |
+| the shortest | 40 | 15 | 1 | 0 |
+| random, from everything that passed | 20 | 7 | 0 | 0 |
+| Mathlib, with a description | 20 | 12 | 6 | 1 |
+
+So 5 of the 80 listed seeds are worth stating for both readers, 1 in 16. For theorems of Mathlib it is 6 of 20. The five seeds say: the exponents in the Cantor normal form of an ordinal decrease strictly; in a matroid, if no single element of Y raises the finite rank of X, then X and Y have the same closure; the discriminant modular form vanishes at the cusp; the non-negative spectrum depends upper semicontinuously on the element; in a balanced category with pullbacks, a subobject is determined by the maps from a separating family that factor through it. None of them would surprise someone who works in the field. The shortest seeds did worse than random ones.
+
+The readers gave the same grade to 91 of the 120 statements. The second reader was not told the aim, but reported afterwards that its context held an index of notes on other projects in this folder, with the name of this one and without its aim or results. It could guess that the statements were made by one of these projects. So its reading was not fully blind.
 
 ## Gates
 
