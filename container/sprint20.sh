@@ -71,6 +71,10 @@ case "${1:-}" in
                 if [ -s "/work/verify/$part.tsv" ]; then continue; fi
                 CONSILEAN_PAIRS=/work/verify/$part.pairs CONSILEAN_SEEDS=/work/$part CONSILEAN_OUT=/work/verify/$part.tsv driver SeedsVerify
             done' ;;
-    count | further) run "step $1" ;;
+    further)
+        run 'step further-hits
+            CONSILEAN_NAMES=/work/verify/more.hits CONSILEAN_SEEDS=/work/more CONSILEAN_OUT=/work/verify/more.kernel driver SeedsCheck
+            step further' ;;
+    count) run "step count" ;;
     *) echo "usage: sh container/sprint20.sh control|draw|more|kernel|verify|further|count" >&2; exit 2 ;;
 esac

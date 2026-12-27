@@ -30,6 +30,12 @@
 - Hits are lemmas that Mathlib wanted. That is not the same as interesting mathematics.
 - Hits come in families, and some families have members in both halves. The intervals are too narrow.
 
+### Two hits of the test half should not have counted
+
+Found in [Sprint 20](sprint-20.md), on 27 December 2026. The lookup table missed some theorems, and with the repaired one 6 of the 91 hits follow in one step from September's library, 4 of the development half and 2 of the test half. The numbers above are left as they were computed.
+
+H20 fails either way. Without those two, the score has between 19 and 21 of 39 hits in the top tenth, and the most used parents have between 25 and 27. So the score finds at most 0.84 times as many, where 1.5 was asked. The first prediction held by one hit, and without the two it could go either way.
+
 ### Looked at afterwards, on the development half only
 
 This was not planned, and nothing was tested with it. Seventeen of the 50 hits have more used parents than 99 in 100 of the others, about 34 times what chance gives. With the shortest statement added, 24 hits are in the top fiftieth, about 24 times chance. If that carries over to seeds drawn at random, drawing from much used parents would make hits many times more common. That can be tested directly.

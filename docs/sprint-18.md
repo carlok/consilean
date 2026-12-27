@@ -22,6 +22,13 @@ The pool has 17,454 random seeds, from 50,500 draws that did not all succeed. On
 
 **This corrects a claim of Sprint 17.** There a rough count gave one to nine hits in each half for a million random seeds, too few for the gate of H17. It counted only the parents that a later proof names. By that route the development hits here give about 0.4 for a million draws, and at most eight times as many. But other parents can do as well. One hit in 17,454 seeds means about 57 in a million, with a 95% interval from 1.5 to 319. So a million seeds may or may not be enough, and one hit cannot decide it.
 
+### Looked at again in Sprint 20
+
+[Sprint 20](sprint-20.md) found two faults in the programs used here, and this sprint's hits went through the repaired ones on 27 December 2026.
+
+- **The one-step test could say yes without a proof.** All 91 hits and the random seed above have proofs that the kernel accepts. The 17,454 random seeds were compared with the later theorems again, and the one hit is still the only one.
+- **The lookup table missed some theorems.** With the repaired one, 6 of the 91 hits follow in one step from September's library, 4 of the development half and 2 of the test half. By the rule above they should not have counted. Gate 1 would still have passed, with 46 and 39.
+
 ### What is ready
 
 Everything the scores read has been computed and not looked at: the effort of automation on every seed, the proofs that use each parent, and the constants of each statement. What is missing is a rule for seeds that the kernel refuses. That is for a new hypothesis, written down first. It is H20, tested in [Sprint 19](sprint-19.md).

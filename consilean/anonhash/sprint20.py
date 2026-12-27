@@ -162,13 +162,23 @@ def third_look(p: Proof, verdict: dict[tuple[str, str], str]) -> Proof:
     return p if p.state != "hit" else replace(p, state=verdict[p.seed, p.later])
 
 
+def further_hits() -> dict:
+    """The names of the further seeds that hit, for the kernel to check the seeds themselves."""
+    work = work_dir()
+    verdict = verdicts((work / "verify" / "more.tsv").read_text(encoding="utf-8").splitlines())
+    names = sorted({seed for (seed, _later), state in verdict.items() if state == "hit"})
+    (work / "verify" / "more.hits").write_text("".join(f"{name}\n" for name in names), encoding="utf-8")
+    return {"seeds that hit": len(names)}
+
+
 def further() -> dict:
     """The draws that do not count for H21: how many seeds, and how many hits with a proof."""
     work = work_dir()
     folder = work / "more"
     numbers = complete({p.stem for p in folder.glob("*.tsv")})
     verdict = verdicts((work / "verify" / "more.tsv").read_text(encoding="utf-8").splitlines())
-    out: dict = {"pairs of shards": len(numbers)}
+    checked, bad = refused((work / "verify" / "more.kernel").read_text(encoding="utf-8").splitlines())
+    out: dict = {"pairs of shards": len(numbers), "seeds that the kernel saw": len(checked), "refused": len(bad)}
     for arm in ARMS:
         made = draws = 0
         for n in numbers:
@@ -176,7 +186,7 @@ def further() -> dict:
                 what, k = line.split("\t")
                 made += int(k) if what == "made" else 0
                 draws += 0 if what.startswith("ms ") else int(k)
-        hits = [p for n in numbers for p in read(folder / f"{arm}.{n}.tsv") if verdict[p.seed, p.later] == "hit"]
+        hits = [p for n in numbers for p in read(folder / f"{arm}.{n}.tsv") if verdict[p.seed, p.later] == "hit" and p.seed not in bad]
         later = {p.later for p in hits}
         low, high = poisson(len(later))
         out[arm] = {"draws": draws, "seeds made": made, "seeds that hit": len({p.seed for p in hits}), "later theorems": len(later),
@@ -286,7 +296,7 @@ def render(out: dict, listed: dict[str, list[Proof]]) -> str:
     return "\n".join(lines) + "\n"
 
 
-COMMANDS = {"uses": uses, "control": control, "seeds": seeds, "claims": claims, "count": count, "further": further}
+COMMANDS = {"uses": uses, "control": control, "seeds": seeds, "claims": claims, "count": count, "further-hits": further_hits, "further": further}
 
 
 def main() -> None:

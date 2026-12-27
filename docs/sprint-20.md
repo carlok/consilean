@@ -36,6 +36,23 @@ So every claim was asked again, with the proof written down and the kernel as th
 
 The look at the total on 26 December, 36 seeds and 79 later theorems, was too high for the same reason.
 
+### The further draws
+
+They ended on 27 December and do not count for H21. Each arm went on for 600,000 draws, with the same programs, the new one-step test and the kernel.
+
+| Out of 600,000 further draws each | even | much used |
+|---|---:|---:|
+| seeds made | 228,900 | 250,539 |
+| later theorems proved | 8 | 19 |
+| the same for a million draws | 13 | 32 |
+| 95% interval | 6 to 26 | 19 to 50 |
+
+They point the same way, with a ratio of 2.4. The kernel accepts all 28 seeds that hit, with no axiom beyond Lean's three usual ones. Of the 27 later theorems, 9 had been hit before. Over all 3.2 million draws, 46 different later theorems were hit, 36 of them by the much used arm and 15 by the even one.
+
+With the main draws, the sprint made 1,278,123 seeds. Repeats were not removed from this number. The seeds were not saved, so how many of them differ is not known.
+
+The numbers are in [`generated/sprint20-more.json`](generated/sprint20-more.json).
+
 ### What it means
 
 A million draws from much used theorems give about 22 theorems that Mathlib added within three months, with a 95% interval from 14 to 33. They are small lemmas, such as the continuity of the squared norm of a continuous function. That measures how often the machine meets what people wanted, and not whether any seed is interesting.
