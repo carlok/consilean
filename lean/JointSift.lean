@@ -55,7 +55,7 @@ run_meta do
   let enough := (← get "CONSILEAN_ENOUGH").toNat!
   let cap := (← get "CONSILEAN_CAP").toNat!
   let out ← get "CONSILEAN_OUT"
-  let line := (← IO.FS.lines (← get "CONSILEAN_CHOSEN")).filterMap fun l => match l.splitOn "\t" with
+  let queue := (← IO.FS.lines (← get "CONSILEAN_CHOSEN")).filterMap fun l => match l.splitOn "\t" with
     | [n, notions] => some (n, notions.splitOn "|")
     | _ => none
   let mut before : Std.HashMap String (String × String) := {}
@@ -64,7 +64,7 @@ run_meta do
       let [n, state, _, hash, size, _] := l.splitOn "\t" | continue
       before := before.insert n (state, s!"{hash} {size}")
   let done := before
-  let seeds ← readSeeds (← get "CONSILEAN_SEEDS") (Std.HashSet.ofList ((line.map (·.1)).filter (!done.contains ·)).toList)
+  let seeds ← readSeeds (← get "CONSILEAN_SEEDS") (Std.HashSet.ofList ((queue.map (·.1)).filter (!done.contains ·)).toList)
   let kept ← match ← IO.getEnv "CONSILEAN_KEPT" with
     | some folder => do
       let names ← (← System.FilePath.readDir folder).filterMapM fun e => do
@@ -78,9 +78,9 @@ run_meta do
   let handle ← IO.FS.Handle.mk out .append
   let lock ← Std.Mutex.new ()
   let passed ← IO.mkRef ({} : Passed)
-  say s!"ready to sift from the top: {line.size} seeds in line, {done.size} done before, {kept.size} kept before"
-  let worked : Array Nat ← inParallel threads line.size fun i => do
-    let (name, notions) := line[i]!
+  say s!"ready to sift from the top: {queue.size} seeds in line, {done.size} done before, {kept.size} kept before"
+  let worked : Array Nat ← inParallel threads queue.size fun i => do
+    let (name, notions) := queue[i]!
     let now ← passed.get
     if now.total ≥ enough || now.isFull notions cap then return 0
     if let some (what, digest) := done[name]? then
@@ -99,6 +99,6 @@ run_meta do
     lock.atomically do
       handle.putStrLn s!"{name}\t{what}\t{by_}\t{hash}\t{size}\t{spent}"
       handle.flush
-    if i % 200 == 0 then say s!"at {i} of {line.size}: {(← passed.get).total} passed"
+    if i % 200 == 0 then say s!"at {i} of {queue.size}: {(← passed.get).total} passed"
     return 1
   say s!"sifted {worked.foldl (· + ·) 0} seeds: {(← passed.get).total} passed, {enough} wanted, at most {cap} for each notion"

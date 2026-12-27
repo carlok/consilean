@@ -48,6 +48,7 @@ The plan above leaves some choices open. They were made on 27 December, after th
 - **The random 40 come first,** then the shortest among the rest. Both together have at most two seeds for each notion. The 20 seeds from everything that passed are not among these 80.
 - **For level 2** 500 random and 500 short seeds are taken in turn. In each half a notion has at most two seeds. If that is too few, it is four, then eight, and so on.
 - **At level 2** the one-step test also uses the 1,000 seeds that it starts from, and a statement of level 1 is no seed of level 2. In the list to read, both notions have 5 to 59 mentions.
+- **If level 2 is too small.** A check on 12 seeds gave only 16 pairs for each, and 9 seeds of good form in all. So 1,000 seeds may not give 80 statements to read. Then more seeds of level 1 are taken in the same way, 1,000 at a time and at most 4,000 in all. If that is still too few, those that there are get read, and gate 2 asks for one in ten of them, rounded up. This was added after counting and before any statement of level 2 was read.
 - **Printing.** The types of bound variables are shown, since a reader of the first look could not see a hidden graph.
 - **Order of reading.** Claude in this session grades first and writes the grades down, then the second reader gets the same file. Neither sees the grades of the other before giving its own.
 

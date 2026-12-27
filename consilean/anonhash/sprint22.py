@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 from collections import Counter
 from collections.abc import Iterable
@@ -175,7 +176,7 @@ def order(level: int) -> dict:
 
 def target(level: int) -> int:
     """How many of each list are needed: those that the next level is made from, or only those that are read."""
-    return NEXT if level == 1 else LISTED
+    return int(os.environ.get("CONSILEAN_TARGET") or (NEXT if level == 1 else LISTED))
 
 
 Line = list[tuple[str, tuple[str, ...]]]

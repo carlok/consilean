@@ -9,10 +9,11 @@
 #   sh container/sprint22.sh reveal N   level N: join the grades of both readers with the origins
 #
 # A command that was stopped goes on where it was when it is given again.
+# For a check on a few seeds: CONSILEAN_SPRINT22_WORK is another folder, and CONSILEAN_TARGET the number of seeds of each list.
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd -P)
-work=$root/corpora/cache/sprint22
+work=${CONSILEAN_SPRINT22_WORK:-$root/corpora/cache/sprint22}
 before=$root/corpora/cache/sprint21
 threads=${CONSILEAN_THREADS:-9}
 level=${2:-1}
@@ -26,7 +27,7 @@ run() {
         --volume="$before:/before:ro" --volume=consilean-mathlib-v4.37.1:/mathlib:ro \
         --env=PYTHONDONTWRITEBYTECODE=1 --env=PYTHONPATH=/src --env=HOME=/tmp --env=CONSILEAN_THREADS="$threads" \
         --env=CONSILEAN_SECONDS="${CONSILEAN_SECONDS:-43200}" --env=LEVEL="$level" --env=CONSILEAN_LEVEL="$level" --env=CONSILEAN_FROM="${level}0000" \
-        --env=CONSILEAN_MOST=2000000 --env=CONSILEAN_SPRINT16_WORK=/work --env=CONSILEAN_LOG=/work/log --env=CONSILEAN_LIMIT=10000 \
+        --env=CONSILEAN_MOST=2000000 --env=CONSILEAN_TARGET="${CONSILEAN_TARGET:-}" --env=CONSILEAN_SPRINT16_WORK=/work --env=CONSILEAN_LOG=/work/log --env=CONSILEAN_LIMIT=10000 \
         --env=CONSILEAN_NAMES=/before/theorems.names \
         localhost/consilean-sprint7:v4.37.1 sh -c "$setup$1"
 }
