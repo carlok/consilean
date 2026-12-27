@@ -1,0 +1,72 @@
+# Sprint 22
+
+**Status:** approved by Carlo and frozen on 27 December 2026, before any run. Only the first look below came earlier.
+
+## Aim
+
+The aim of [Sprint 21](sprint-21.md) stays: theorems that nobody has stated and that Mathlib was not about to add. That sprint read average seeds and ended at its pilot. This one reads the best ones, and it has a new idea of what "best" means. It asks two questions.
+
+1. Are the best seeds of level 1 worth stating?
+2. Is level 2 better than level 1? If combining further does not help, this way of combining is dropped.
+
+## The idea: a notion that disappears
+
+A seed is made when theorem A proves a hypothesis of theorem B. The hypothesis is about some notion. Often that notion is not in the finished statement any more. Then a reader sees where it starts and where it ends, but not the way.
+
+Example, from the pilots of Sprint 21. A discrete space has a projective Stone–Čech compactification. A projective compact space is extremally disconnected. Together: *the Stone–Čech compactification of a discrete space is extremally disconnected.* The word "projective" is gone. This is a known theorem of topology, and Mathlib has no one-step proof of it.
+
+If the notion is common, such as "continuous" or "at most", the result is usually an everyday lemma. So the notion should be rare.
+
+## A first look
+
+This used seeds of Sprint 21 that nobody had read. It is for the design only and counts for nothing.
+
+- The idea came from the two statements of grade 2 in Sprint 21. Both have a rare notion that disappears, so they are no evidence for it.
+- 75 other seeds that pass every filter were read in random order, without their origin: 50 with a notion that disappears and that fewer than 1,000 theorems mention, and 25 others.
+- One got grade 2, the example above. Seven more came near. All eight are among the 50. If the idea were worthless, that would happen about 3 times in 100.
+- Below 60 mentions, 5 of 11 were good or near. Above, 3 of 39.
+
+One reader, Claude, and small numbers. The seven that came near did not get grade 2.
+
+## Design
+
+**Level 1: every pair, no drawing.** In December's Mathlib, 1,903 notions are the conclusion of one theorem and the hypothesis of another, and are mentioned by fewer than 300 theorems. Type classes are left out. About 1.8 million pairs of theorems meet at one of them. All are tried, so nothing depends on luck. A seed counts if the notion is gone from its statement. All seeds are saved.
+
+**Filters.** Those of Sprint 21 after the repair, unchanged. The kernel checks every seed that is read.
+
+**The list to read, 80 seeds.** Only notions with 5 to 59 mentions, and at most two seeds for each notion. 40 are the shortest ones and 40 are drawn at random, to see if length matters.
+
+**Level 2.** The first 1,000 seeds of level 1 that pass everything, taken in the same way, half shortest and half random. Each is joined with every theorem of Mathlib that it meets at a second notion of this kind, on either side. Both notions must be gone. If there are more than two million pairs, the seeds are used in order until that number is reached. The list to read is made as before.
+
+## Reading
+
+120 statements at each level, in random order and without origin: the 80 of the list, 20 random seeds from everything that passed, and 20 theorems of Mathlib of similar length that have a description in words. Grades as in Sprint 21, from 0 (says nothing) to 3 (worth showing to someone who works in the field).
+
+There are two readers this time. One is Claude in this session. The other is a separate Claude agent that gets the statements and the meaning of the grades, and neither the aim, nor the origin, nor the numbers asked for. A statement has grade 2 only if both give at least 2. Two readers of the same kind can share a blind spot, so Carlo gets every statement that either of them puts at 2 or 3, in plain words, and can overrule both.
+
+## Gates
+
+1. **Control.** The program finds the three known examples again, and at least 95 of 100 random seeds of the pilots that it should find. Otherwise it is repaired before anything is read.
+2. **Level 2.** At least 8 of its 80 listed statements have grade 2 or more from both readers. Otherwise this way of combining theorems is dropped, and no Sprint 23 tries it with other filters.
+
+Level 1 has no gate. Its result is reported next to that of level 2.
+
+## After the reading
+
+Each statement of grade 2 or 3 is looked for in Mathlib by hand and then in the literature. Many will be known, like the example. What is not found is called "not found in the sources read". A statement of grade 3 that is not found goes to two referees, once Carlo agrees.
+
+## What the outcomes mean
+
+- **Level 2 passes and is better than level 1.** Combining helps. Level 3 is the next step, and the project gets its own repository.
+- **Level 2 passes and is no better.** The rare notion does the work and not the depth. Then level 1 is worth reading to the end.
+- **Level 2 fails.** Joining two or three theorems this way gives lemmas. That is a result, and it is written down.
+
+## Cost
+
+| Step | Time on nine threads |
+|---|---|
+| Level 1, 1.8 million pairs | 1 to 2 hours |
+| Slow checks for 1,000 seeds that pass | about 1 hour |
+| Level 2 and its checks | 1 to 2 hours |
+
+At most 20 GB of memory and 10 GB of disk. No download and no rented machine.
