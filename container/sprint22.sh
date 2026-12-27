@@ -54,8 +54,11 @@ build() {
 # The slow checks for one list. Each notion has a share, and if that is too small for enough seeds it grows.
 sift() {
     for cap in $3; do
-        CONSILEAN_CHOSEN=$here/line.$1 CONSILEAN_ENOUGH=$2 CONSILEAN_CAP=$cap CONSILEAN_SEEDS=$here/made CONSILEAN_OUT=$here/sifted driver JointSift
-        if step pick "$LEVEL" "$1"; then return; fi
+        while true; do
+            CONSILEAN_CHOSEN=$here/line.$1 CONSILEAN_ENOUGH=$2 CONSILEAN_CAP=$cap CONSILEAN_SEEDS=$here/made CONSILEAN_OUT=$here/sifted driver JointSift
+            code=0; step pick "$LEVEL" "$1" || code=$?
+            case $code in 0) return ;; 1) break ;; 3) ;; *) exit "$code" ;; esac
+        done
     done
 }
 '
@@ -78,15 +81,18 @@ case "${1:-}" in
             step count "$LEVEL"' ;;
     sift)
         run 'if [ "$LEVEL" -gt 1 ]; then export CONSILEAN_KEPT=/work/level$((LEVEL - 1))/picked; fi
-            step order "$LEVEL"
             enough=$(step enough "$LEVEL")
-            sift random "$enough" "2 4 8 16 1000"
-            sift short "$enough" "2 4 8 16 1000"
-            sift all 40 1000000
-            step gather "$LEVEL"
-            CONSILEAN_CHOSEN=$here/picked.names CONSILEAN_SEEDS=$here/made CONSILEAN_OUT=$here/picked/picked.olean driver JointGather
-            CONSILEAN_NAMES=$here/picked.names CONSILEAN_SEEDS=$here/picked CONSILEAN_OUT=$here/kernel.tsv driver SeedsCheck
-            step settle "$LEVEL"
+            while true; do
+                step order "$LEVEL"
+                sift random "$enough" "2 4 8 16 1000"
+                sift short "$enough" "2 4 8 16 1000"
+                sift all 40 1000000
+                step gather "$LEVEL"
+                CONSILEAN_CHOSEN=$here/picked.names CONSILEAN_SEEDS=$here/made CONSILEAN_OUT=$here/picked/picked.olean driver JointGather
+                CONSILEAN_NAMES=$here/picked.names CONSILEAN_SEEDS=$here/picked CONSILEAN_OUT=$here/kernel.tsv driver SeedsCheck
+                code=0; step settle "$LEVEL" || code=$?
+                case $code in 0) break ;; 3) ;; *) exit "$code" ;; esac
+            done
             CONSILEAN_CHOSEN=$here/reading.names CONSILEAN_SEEDS=$here/picked CONSILEAN_OUT=$here/reading.printed driver JointPrint' ;;
     reveal) run 'step reveal "$LEVEL"' ;;
     *) echo "usage: sh container/sprint22.sh build|described|control|make N|sift N|reveal N" >&2; exit 2 ;;

@@ -4,7 +4,22 @@ from pathlib import Path
 
 import pytest
 
-from consilean.anonhash.sprint22 import MATHLIB, RANDOM, SHORT, Seed, Shares, by_length, different, grades, is_listed, parse, picked, sound, tally
+from consilean.anonhash.sprint22 import (
+    MATHLIB,
+    RANDOM,
+    SHORT,
+    Seed,
+    Shares,
+    by_length,
+    different,
+    grades,
+    is_listed,
+    mark,
+    parse,
+    picked,
+    sound,
+    tally,
+)
 
 ROW = "Seed.10000.1.3\tdischarge\tTopology\tOrder\t42\t77\tok\tA.b\tC.d|E.f\tCompactT2.Projective\t4\n"
 
@@ -59,7 +74,21 @@ def test_a_seed_that_was_passed_over_need_not_have_been_looked_at() -> None:
 
 def test_nothing_is_taken_after_a_seed_that_was_not_looked_at() -> None:
     todo = line(("a", "X"), ("b", "Y"), ("c", "Z"))
-    assert Shares().take(todo, passing("a", "c"), 3, 2) == ["a"]
+    shares = Shares()
+    assert shares.take(todo, passing("a", "c"), 3, 2) == ["a"]
+    assert shares.cut
+
+
+def test_the_share_does_not_grow_if_the_list_was_only_cut_short() -> None:
+    todo = line(("a", "X"), ("b", "X"), ("c", "X"), ("d", "Y"))
+    shares = Shares()
+    assert picked(todo, passing("a", "b", "c"), 3, shares) == ["a", "b"]
+    assert shares.cut
+
+
+def test_a_refused_seed_is_marked() -> None:
+    rows = ["a\tkept\t\t7\t3\t1", "b\tkept\t\t8\t3\t1"]
+    assert mark(rows, {"b"}) == [rows[0], "b\trefused\t\t8\t3\t1"]
 
 
 def test_failures_and_repeats_after_simp_are_not_taken() -> None:

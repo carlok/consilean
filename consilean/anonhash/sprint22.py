@@ -27,6 +27,7 @@ WORTH = 2
 ASKED = 8
 CONTROL, FOUND = 100, 95
 FEWEST, MOST = 5, 59
+AGAIN = 3
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 SHORT, RANDOM, ALL, MATHLIB = "short", "random", "all", "Mathlib"
 KNOWN = (
@@ -191,9 +192,11 @@ class Shares:
         self.seen: set[str] = set(before.seen) if before else set()
         self.names: set[str] = set(before.names) if before else set()
         self.share: Counter[str] = Counter()
+        self.cut = before.cut if before else False
 
     def take(self, line: Line, states: States, enough: int, cap: int) -> list[str]:
-        """The first seeds of a line that passed. A seed whose notion has had its share is passed over. Stops at one that was not looked at."""
+        """The first seeds of a line that passed. A seed whose notion has had its share is passed over. One that was not looked
+        at cuts the list short."""
         out: list[str] = []
         for name, notions in line:
             if len(out) == enough:
@@ -201,6 +204,7 @@ class Shares:
             if name in self.names or any(self.share[n] >= cap for n in notions):
                 continue
             if name not in states:
+                self.cut = True
                 break
             state, digest = states[name]
             if state == "kept" and digest not in self.seen:
@@ -216,10 +220,16 @@ def read_line(path: Path) -> Line:
 
 
 def read_states(folder: Path) -> States:
-    """What the slow checks said, and the kernel, where it refused a seed."""
-    states = {r[0]: (r[1], f"{r[3]} {r[4]}") for r in (line.split("\t") for line in lines(folder / "sifted"))}
-    refused = folder / "refused"
-    return states | {n: ("refused", "") for n in (lines(refused) if refused.exists() else [])}
+    """What the slow checks said. A seed that the kernel refused is marked there, so that the program that makes the slow checks does not count it."""
+    return {r[0]: (r[1], f"{r[3]} {r[4]}") for r in (line.split("\t") for line in lines(folder / "sifted"))}
+
+
+def mark(rows: Iterable[str], refused: set[str]) -> list[str]:
+    out = []
+    for r in rows:
+        name, state, rest = r.split("\t", 2)
+        out.append(f"{name}\t{'refused' if name in refused else state}\t{rest}")
+    return out
 
 
 CAPS = (2, 4, 8, 16, 1000)
@@ -230,23 +240,24 @@ def picked(line: Line, states: States, enough: int, shares: Shares) -> list[str]
     out: list[str] = []
     for cap in CAPS:
         out += shares.take(line, states, enough - len(out), cap)
-        if len(out) == enough:
+        if len(out) == enough or shares.cut:
             break
     return out
 
 
 def pick(level: int, which: str) -> dict:
-    """Is a list long enough? The exit code says so."""
+    """Is a list long enough? If it is cut short, more seeds have to be looked at. If not, the notions need a larger share."""
     folder = level_dir(level)
     states = read_states(folder)
     line = read_line(folder / f"line.{which}")
     if which == ALL:
         return {"picked": len(Shares().take(line, states, 2 * ORDINARY, len(line))), "enough": True}
-    found = picked(line, states, target(level), Shares())
+    shares = Shares()
+    found = picked(line, states, target(level), shares)
     if len(found) == target(level) and which == RANDOM:
         taken = set(found)
         write(folder / "line.short", (f"{n}\t{'|'.join(c)}" for n, c in read_line(folder / "line.short") if n not in taken))
-    return {"picked": len(found), "enough": len(found) == target(level)}
+    return {"picked": len(found), "enough": len(found) == target(level), "cut short": shares.cut}
 
 
 def full_line(level: int) -> Line:
@@ -256,29 +267,29 @@ def full_line(level: int) -> Line:
     return [(s.name, s.notions) for s in by_length(s for s in read(folder / "made") if s.name in names)]
 
 
-def choose(level: int, states: States) -> tuple[dict[str, list[str]], list[str]]:
-    """What is read, by list, and what the next level is made from."""
+def choose(level: int, states: States) -> tuple[dict[str, list[str]], list[str], bool]:
+    """What is read, by list, what the next level is made from, and whether a list is cut short."""
     folder = level_dir(level)
     lots, short, everything = read_line(folder / "line.random"), full_line(level), read_line(folder / "line.all")
     # For reading, both lists share the limit of two seeds for each notion.
     shares = Shares()
     reading = {RANDOM: shares.take(lots, states, LISTED, SHARE), SHORT: shares.take(short, states, LISTED, SHARE)}
     reading[ALL] = shares.take(everything, states, ORDINARY, len(everything))
-    shares = Shares()
-    by_lot = picked(lots, states, target(level), shares)
-    alternate = picked(short, states, target(level), Shares(shares))
+    first = Shares()
+    by_lot = picked(lots, states, target(level), first)
+    second = Shares(first)
+    alternate = picked(short, states, target(level), second)
     # Short ones and random ones in turn, since the next level may not get to the end.
     kept = [n for i in range(max(len(by_lot), len(alternate))) for one in (alternate, by_lot) for n in one[i:i + 1]]
-    return reading, kept
+    return reading, kept, shares.cut or second.cut
 
 
 def gather(level: int) -> dict:
-    """The names of all seeds that the kernel has to see."""
+    """The names of all seeds that passed, for the kernel."""
     folder = level_dir(level)
-    reading, kept = choose(level, read_states(folder))
-    names = sorted({n for one in reading.values() for n in one} | set(kept))
+    names = sorted(n for n, (state, _) in read_states(folder).items() if state == "kept")
     write(folder / "picked.names", names)
-    return {k: len(v) for k, v in reading.items()} | {"for the next level": len(kept), "in all": len(names)}
+    return {"for the kernel": len(names)}
 
 
 def sound(rows: Iterable[str]) -> set[str]:
@@ -291,12 +302,15 @@ def settle(level: int) -> dict:
     folder = level_dir(level)
     names = set(lines(folder / "picked.names"))
     fine = sound(lines(folder / "kernel.tsv"))
-    if names - fine:
-        write(folder / "refused", sorted(names - fine))
-    reading, kept = choose(level, read_states(folder))
+    marked = folder / "sifted.new"
+    write(marked, mark(lines(folder / "sifted"), names - fine))
+    marked.replace(folder / "sifted")
+    reading, kept, cut = choose(level, read_states(folder))
+    if cut:
+        print(f"the kernel refused {len(names - fine)}, so more seeds have to be looked at")
+        raise SystemExit(AGAIN)
     chosen = {n for one in reading.values() for n in one} | set(kept)
-    if not chosen <= fine:
-        raise SystemExit("another seed takes the place of one that the kernel refused: give the command again")
+    assert chosen <= fine
     seeds = {s.name: s for s in read(folder / "made") if s.name in chosen}
     write(folder / "kept.tsv", (f"{n}\t{seeds[n].areas[0]}\t{'|'.join(seeds[n].behind)}\t{'|'.join(seeds[n].notions)}" for n in kept))
     g = random.Random(SEED + 10 * level)
@@ -313,7 +327,7 @@ def settle(level: int) -> dict:
     write(folder / "reading.names", (n for n, _ in rows))
     write(folder / "reading.key", (f"{n}\t{which}" for n, which in rows))
     why = Counter(r.split("\t")[1] for r in lines(folder / "sifted"))
-    out = {"slow checks": dict(why.most_common()), "refused by the kernel": len(names - fine), "read": {k: len(v) for k, v in reading.items()}, "for the next level": len(kept), "to read": len(rows)}
+    out = {"slow checks": dict(why.most_common()), "read": {k: len(v) for k, v in reading.items()}, "for the next level": len(kept), "to read": len(rows)}
     (folder / "settle.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     return out
 
@@ -396,7 +410,7 @@ def main() -> None:
         pick(given.level, given.which) if given.step == "pick" else steps[given.step](given.level))
     print(json.dumps(out, indent=1))
     if given.step == "pick" and not out["enough"]:
-        raise SystemExit(1)
+        raise SystemExit(AGAIN if out["cut short"] else 1)
 
 
 if __name__ == "__main__":
