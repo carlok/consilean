@@ -38,11 +38,28 @@ One reader, Claude, and small numbers. The seven that came near did not get grad
 
 **Level 2.** The first 1,000 seeds of level 1 that pass everything, taken in the same way, half shortest and half random. Each is joined with every theorem of Mathlib that it meets at a second notion of this kind, on either side. Both notions must be gone. If there are more than two million pairs, the seeds are used in order until that number is reached. The list to read is made as before.
 
+### Fixed before the run
+
+The plan above leaves some choices open. They were made on 27 December, after the programs were written and before any seed of this sprint, apart from the control of gate 1.
+
+- **Who takes part.** The theorem whose hypothesis is proved is one of Mathlib and not deprecated. The one that proves it is not about pure logic. That is as in Sprint 21, so the number of pairs is somewhat below 1.8 million.
+- **What is gone.** The notion is the head of the hypothesis, such as `Projective` in "X is projective". It is gone if its name is not in the statement. Unfolding definitions could still bring it back.
+- **Two ways to join.** The variables of either theorem can stay as they are. Both are tried, and if the statements differ, both are seeds.
+- **The random 40 come first,** then the shortest among the rest. Both together have at most two seeds for each notion. The 20 seeds from everything that passed are not among these 80.
+- **For level 2** 500 random and 500 short seeds are taken in turn. In each half a notion has at most two seeds. If that is too few, it is four, then eight, and so on.
+- **At level 2** the one-step test also uses the 1,000 seeds that it starts from, and a statement of level 1 is no seed of level 2. In the list to read, both notions have 5 to 59 mentions.
+- **Printing.** The types of bound variables are shown, since a reader of the first look could not see a hidden graph.
+- **Order of reading.** Claude in this session grades first and writes the grades down, then the second reader gets the same file. Neither sees the grades of the other before giving its own.
+
 ## Reading
 
 120 statements at each level, in random order and without origin: the 80 of the list, 20 random seeds from everything that passed, and 20 theorems of Mathlib of similar length that have a description in words. Grades as in Sprint 21, from 0 (says nothing) to 3 (worth showing to someone who works in the field).
 
 There are two readers this time. One is Claude in this session. The other is a separate Claude agent that gets the statements and the meaning of the grades, and neither the aim, nor the origin, nor the numbers asked for. A statement has grade 2 only if both give at least 2. Two readers of the same kind can share a blind spot, so Carlo gets every statement that either of them puts at 2 or 3, in plain words, and can overrule both.
+
+## Progress
+
+- **Gate 1, control: passed** on 27 December. All three known examples and 99 of 100 pairs of the pilots are found again.
 
 ## Gates
 
