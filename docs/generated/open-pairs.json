@@ -1,9 +1,21 @@
 {
- "read_on": "2026-12-24",
- "master": "db1147ef951c3603b77d00d6f64e13642ba0e7de",
- "commits_since": 257,
- "tagged_on_master": [],
- "removed_on_master": [],
+ "read_on": "2026-12-28",
+ "master": "68d4c97644436ae0c575486e937814ee0d786e75",
+ "commits_since": 317,
+ "tagged_on_master": [
+  [
+   "completeLatticeOfCompleteSemilatticeInf",
+   "completeLatticeOfCompleteSemilatticeSup"
+  ],
+  [
+   "completeLatticeOfInf",
+   "completeLatticeOfSup"
+  ]
+ ],
+ "removed_on_master": [
+  "completeLatticeOfCompleteSemilatticeSup",
+  "completeLatticeOfSup"
+ ],
  "pulls_read": [
   28718,
   34464,
@@ -24,14 +36,13 @@
   43676,
   44092,
   44216,
-  44490,
   44491,
   44610,
   45003,
   45040,
   45137,
+  45224,
   45250,
-  45253,
   45376,
   45442,
   45566,
@@ -70,26 +81,6 @@
    ]
   ],
   "34855": [
-   [
-    "completeLatticeOfInf",
-    "completeLatticeOfSup"
-   ]
-  ],
-  "45250": [
-   [
-    "completeLatticeOfCompleteSemilatticeInf",
-    "completeLatticeOfCompleteSemilatticeSup"
-   ],
-   [
-    "completeLatticeOfInf",
-    "completeLatticeOfSup"
-   ]
-  ],
-  "45253": [
-   [
-    "completeLatticeOfCompleteSemilatticeInf",
-    "completeLatticeOfCompleteSemilatticeSup"
-   ],
    [
     "completeLatticeOfInf",
     "completeLatticeOfSup"
