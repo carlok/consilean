@@ -1,0 +1,100 @@
+2027-01-02 07:38:46 embed A 217933 statements, 272 queries; card: 1 MiB, 12288 MiB, 0 %, 34
+`torch_dtype` is deprecated! Use `dtype` instead!
+2027-01-02 07:38:52 model ready in 4 s
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+2027-01-02 07:38:53 queries 0 272 texts 15710 tokens 12390 tokens/s
+2027-01-02 07:39:17 documents 0 5000 texts 36129 tokens 24314 tokens/s
+2027-01-02 07:39:18 documents 1 5000 texts 50871 tokens 27912 tokens/s
+2027-01-02 07:39:20 documents 2 5000 texts 60192 tokens 30593 tokens/s
+2027-01-02 07:39:22 documents 3 5000 texts 67117 tokens 33440 tokens/s
+2027-01-02 07:39:25 documents 4 5000 texts 72971 tokens 30853 tokens/s
+2027-01-02 07:39:27 documents 5 5000 texts 78461 tokens 33116 tokens/s
+2027-01-02 07:39:30 documents 6 5000 texts 83978 tokens 33784 tokens/s
+2027-01-02 07:39:32 documents 7 5000 texts 89052 tokens 32530 tokens/s
+2027-01-02 07:39:35 documents 8 5000 texts 94114 tokens 34527 tokens/s
+2027-01-02 07:39:38 documents 9 5000 texts 98935 tokens 33061 tokens/s
+2027-01-02 07:39:41 documents 10 5000 texts 103938 tokens 35081 tokens/s
+2027-01-02 07:39:44 documents 11 5000 texts 108932 tokens 34950 tokens/s
+2027-01-02 07:39:48 documents 12 5000 texts 113836 tokens 33245 tokens/s
+2027-01-02 07:39:51 documents 13 5000 texts 118443 tokens 35643 tokens/s
+2027-01-02 07:39:55 documents 14 5000 texts 123258 tokens 34056 tokens/s
+2027-01-02 07:39:58 documents 15 5000 texts 128078 tokens 35754 tokens/s
+2027-01-02 07:40:02 documents 16 5000 texts 133108 tokens 34816 tokens/s
+2027-01-02 07:40:06 documents 17 5000 texts 138095 tokens 33457 tokens/s
+2027-01-02 07:40:10 documents 18 5000 texts 143156 tokens 35409 tokens/s
+2027-01-02 07:40:14 documents 19 5000 texts 148159 tokens 35998 tokens/s
+2027-01-02 07:40:19 documents 20 5000 texts 153397 tokens 34640 tokens/s
+2027-01-02 07:40:23 documents 21 5000 texts 158799 tokens 35599 tokens/s
+2027-01-02 07:40:28 documents 22 5000 texts 164357 tokens 34905 tokens/s
+2027-01-02 07:40:33 documents 23 5000 texts 170840 tokens 36135 tokens/s
+2027-01-02 07:40:37 documents 24 5000 texts 176763 tokens 35934 tokens/s
+2027-01-02 07:40:43 documents 25 5000 texts 183019 tokens 34826 tokens/s
+2027-01-02 07:40:48 documents 26 5000 texts 189650 tokens 35992 tokens/s
+2027-01-02 07:40:53 documents 27 5000 texts 197037 tokens 35882 tokens/s
+2027-01-02 07:40:59 documents 28 5000 texts 203952 tokens 34725 tokens/s
+2027-01-02 07:41:05 documents 29 5000 texts 212219 tokens 36027 tokens/s
+2027-01-02 07:41:12 documents 30 5000 texts 220630 tokens 35065 tokens/s
+2027-01-02 07:41:18 documents 31 5000 texts 229851 tokens 36232 tokens/s
+2027-01-02 07:41:24 documents 32 5000 texts 239979 tokens 36272 tokens/s
+2027-01-02 07:41:31 documents 33 5000 texts 250798 tokens 35797 tokens/s
+2027-01-02 07:41:39 documents 34 5000 texts 263286 tokens 36146 tokens/s
+2027-01-02 07:41:46 documents 35 5000 texts 277292 tokens 36276 tokens/s
+2027-01-02 07:41:55 documents 36 5000 texts 292718 tokens 35587 tokens/s
+2027-01-02 07:42:03 documents 37 5000 texts 311326 tokens 36380 tokens/s
+2027-01-02 07:42:13 documents 38 5000 texts 333799 tokens 35031 tokens/s
+2027-01-02 07:42:23 documents 39 5000 texts 362187 tokens 35107 tokens/s
+2027-01-02 07:42:34 documents 40 5000 texts 399977 tokens 35465 tokens/s
+2027-01-02 07:42:47 documents 41 5000 texts 456366 tokens 34706 tokens/s
+2027-01-02 07:43:04 documents 42 5000 texts 575229 tokens 34796 tokens/s
+2027-01-02 07:43:24 documents 43 2933 texts 664595 tokens 33057 tokens/s
+2027-01-02 07:43:24 embed A finished
+2027-01-02 10:29:39 embed A 217933 statements, 272 queries; card: 271 of 24112 MB in use
+`torch_dtype` is deprecated! Use `dtype` instead!
+2027-01-02 10:29:43 model ready in 4 s
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+2027-01-02 10:29:44 queries 0 272 texts 15710 tokens 13372 tokens/s
+2027-01-02 10:30:04 documents 0 5000 texts 36129 tokens 28647 tokens/s
+2027-01-02 10:30:05 documents 1 5000 texts 50871 tokens 32800 tokens/s
+2027-01-02 10:30:07 documents 2 5000 texts 60192 tokens 34821 tokens/s
+2027-01-02 10:30:09 documents 3 5000 texts 67117 tokens 37452 tokens/s
+2027-01-02 10:30:11 documents 4 5000 texts 72971 tokens 34882 tokens/s
+2027-01-02 10:30:13 documents 5 5000 texts 78461 tokens 37872 tokens/s
+2027-01-02 10:30:15 documents 6 5000 texts 83978 tokens 38286 tokens/s
+2027-01-02 10:30:18 documents 7 5000 texts 89052 tokens 36898 tokens/s
+2027-01-02 10:30:20 documents 8 5000 texts 94114 tokens 39124 tokens/s
+2027-01-02 10:30:23 documents 9 5000 texts 98935 tokens 37206 tokens/s
+2027-01-02 10:30:25 documents 10 5000 texts 103938 tokens 39155 tokens/s
+2027-01-02 10:30:28 documents 11 5000 texts 108932 tokens 39420 tokens/s
+2027-01-02 10:30:31 documents 12 5000 texts 113836 tokens 38058 tokens/s
+2027-01-02 10:30:34 documents 13 5000 texts 118443 tokens 40124 tokens/s
+2027-01-02 10:30:37 documents 14 5000 texts 123258 tokens 38623 tokens/s
+2027-01-02 10:30:40 documents 15 5000 texts 128078 tokens 40140 tokens/s
+2027-01-02 10:30:44 documents 16 5000 texts 133108 tokens 39968 tokens/s
+2027-01-02 10:30:47 documents 17 5000 texts 138095 tokens 38799 tokens/s
+2027-01-02 10:30:51 documents 18 5000 texts 143156 tokens 40337 tokens/s
+2027-01-02 10:30:55 documents 19 5000 texts 148159 tokens 40278 tokens/s
+2027-01-02 10:30:58 documents 20 5000 texts 153397 tokens 39285 tokens/s
+2027-01-02 10:31:02 documents 21 5000 texts 158799 tokens 40575 tokens/s
+2027-01-02 10:31:07 documents 22 5000 texts 164357 tokens 38956 tokens/s
+2027-01-02 10:31:11 documents 23 5000 texts 170840 tokens 40531 tokens/s
+2027-01-02 10:31:15 documents 24 5000 texts 176763 tokens 40610 tokens/s
+2027-01-02 10:31:20 documents 25 5000 texts 183019 tokens 39550 tokens/s
+2027-01-02 10:31:24 documents 26 5000 texts 189650 tokens 40426 tokens/s
+2027-01-02 10:31:29 documents 27 5000 texts 197037 tokens 40833 tokens/s
+2027-01-02 10:31:34 documents 28 5000 texts 203952 tokens 39554 tokens/s
+2027-01-02 10:31:40 documents 29 5000 texts 212219 tokens 41135 tokens/s
+2027-01-02 10:31:45 documents 30 5000 texts 220630 tokens 39818 tokens/s
+2027-01-02 10:31:51 documents 31 5000 texts 229851 tokens 40662 tokens/s
+2027-01-02 10:31:57 documents 32 5000 texts 239979 tokens 40747 tokens/s
+2027-01-02 10:32:03 documents 33 5000 texts 250798 tokens 40071 tokens/s
+2027-01-02 10:32:09 documents 34 5000 texts 263286 tokens 40602 tokens/s
+2027-01-02 10:32:16 documents 35 5000 texts 277292 tokens 40778 tokens/s
+2027-01-02 10:32:23 documents 36 5000 texts 292718 tokens 40368 tokens/s
+2027-01-02 10:32:31 documents 37 5000 texts 311326 tokens 40676 tokens/s
+2027-01-02 10:32:40 documents 38 5000 texts 333799 tokens 39255 tokens/s
+2027-01-02 10:32:49 documents 39 5000 texts 362187 tokens 39689 tokens/s
+2027-01-02 10:32:59 documents 40 5000 texts 399977 tokens 39746 tokens/s
+2027-01-02 10:33:11 documents 41 5000 texts 456366 tokens 38935 tokens/s
+2027-01-02 10:33:25 documents 42 5000 texts 575229 tokens 38978 tokens/s
+2027-01-02 10:33:43 documents 43 2933 texts 664595 tokens 36839 tokens/s
+2027-01-02 10:33:44 embed A finished

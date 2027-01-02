@@ -1,0 +1,16 @@
+{
+ "arm": "C+W",
+ "chosen_at_utc": "2027-01-02 11:17:56",
+ "rule": "highest recall@10 on the development set, ties to the first of A, A+W, B, B+W, C, C+W",
+ "recovered_at_10_of": 181,
+ "recovered_at_10": {
+  "W": 93,
+  "A": 97,
+  "A+W": 96,
+  "B": 109,
+  "B+W": 103,
+  "C": 108,
+  "C+W": 111
+ },
+ "amendment_sha256": "593c88759779ce6873a609c05b6d00145d4849f8dc2890b916cd82765b698884"
+}

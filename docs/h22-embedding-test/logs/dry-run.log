@@ -1,0 +1,23 @@
+[ 1.  2.  2.  4. inf inf]
+[(0, 3), (3, 4), (4, 5)]
+A 61 planted
+C 61 planted
+2027-01-02 06:33:12 development 189 pairs, 181 evaluated; arms ['A', 'C']
+/home/consilean/job/scripts/score.py:21: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  unit = lambda x: torch.nn.functional.normalize(torch.from_numpy(np.asarray(x)).to(DEV).float(), dim=1)
+2027-01-02 06:33:54 word search [41, 75, 93, 125, 135]
+2027-01-02 06:33:54 chosen A+W
+2027-01-02 06:34:08 blind 95 pairs, 90 evaluated; arms ['A', 'C']
+/home/consilean/job/scripts/score.py:21: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  unit = lambda x: torch.nn.functional.normalize(torch.from_numpy(np.asarray(x)).to(DEV).float(), dim=1)
+2027-01-02 06:34:32 blind set scored: A+W {'difference': 0.03333333333333333, 'interval_95': [-0.05555555555555555, 0.12222222222222222], 'only_this': 10, 'only_W': 7} failure
+`torch_dtype` is deprecated! Use `dtype` instead!
+example [[0.7636120319366455, 0.14049267768859863], [0.13576079905033112, 0.5949913859367371]] card says [[0.7646, 0.1414], [0.1355, 0.6000]] 11 s
+Traceback (most recent call last):
+  File "/home/consilean/job/scripts/dry_run.py", line 22, in <module>
+    a = encode(tok, model, sorted(["x = y", "(a b : ℕ) : a + b = b + a", ""], key=lambda s: len(tok(s)["input_ids"])), 64); print(a.shape, a.dtype, np.isfinite(a).all())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/consilean/job/scripts/lib.py", line 133, in encode
+    before(got)
+TypeError: <lambda>() takes 0 positional arguments but 1 was given
+TEST END

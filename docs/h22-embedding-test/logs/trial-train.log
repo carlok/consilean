@@ -1,0 +1,5 @@
+/home/consilean/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2027-01-02 07:32:24 train: card 1 MiB, 12288 MiB, 0 %, 34
+`torch_dtype` is deprecated! Use `dtype` instead!
+2027-01-02 07:34:07 {'step': 25, 'loss': 0.48647674977779387} of 576 1.7 min

@@ -1,0 +1,37 @@
+/home/consilean/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2027-01-02 07:43:30 train: card 1 MiB, 12288 MiB, 0 %, 51
+`torch_dtype` is deprecated! Use `dtype` instead!
+2027-01-02 07:43:50 {'step': 0, 'held_out_loss': 0.5104346930980682, 'held_out_first_in_batch': 0.9083333333333333}
+2027-01-02 07:45:28 {'step': 25, 'loss': 0.48647674977779387} of 576 1.9 min
+2027-01-02 07:47:07 {'step': 50, 'loss': 0.28985767662525175} of 576 3.6 min
+2027-01-02 07:48:43 {'step': 75, 'loss': 0.2490830412507057} of 576 5.2 min
+2027-01-02 07:50:19 {'step': 100, 'loss': 0.21210882395505906} of 576 6.8 min
+2027-01-02 07:51:56 {'step': 125, 'loss': 0.1939326250553131} of 576 8.4 min
+2027-01-02 07:53:35 {'step': 150, 'loss': 0.16671712100505828} of 576 10.1 min
+2027-01-02 07:55:12 {'step': 175, 'loss': 0.15805440738797188} of 576 11.7 min
+2027-01-02 07:57:26 {'step': 200, 'loss': 0.18275533646345138} of 576 13.9 min
+2027-01-02 07:59:31 {'step': 225, 'loss': 0.13790874883532525} of 576 16.0 min
+2027-01-02 08:01:24 {'step': 250, 'loss': 0.13376920409500598} of 576 17.9 min
+2027-01-02 08:03:13 {'step': 275, 'loss': 0.12561253309249878} of 576 19.7 min
+2027-01-02 08:04:30 {'step': 288, 'held_out_loss': 0.10709439516067505, 'held_out_first_in_batch': 0.975}
+2027-01-02 08:04:30 PAUSE: saved, leaving the card
+/home/consilean/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2027-01-02 10:33:49 train: card 271 of 24112 MB in use
+`torch_dtype` is deprecated! Use `dtype` instead!
+2027-01-02 10:33:51 resumed at step 288
+2027-01-02 10:34:34 {'step': 300, 'loss': 0.07724969446038206} of 576 0.7 min
+2027-01-02 10:36:06 {'step': 325, 'loss': 0.07866304121911526} of 576 2.3 min
+2027-01-02 10:37:35 {'step': 350, 'loss': 0.08528127580881119} of 576 3.7 min
+2027-01-02 10:39:09 {'step': 375, 'loss': 0.07755497161298991} of 576 5.3 min
+2027-01-02 10:40:40 {'step': 400, 'loss': 0.0878820675984025} of 576 6.8 min
+2027-01-02 10:42:24 {'step': 425, 'loss': 0.07982521966099738} of 576 8.5 min
+2027-01-02 10:44:03 {'step': 450, 'loss': 0.07327952954918146} of 576 10.2 min
+2027-01-02 10:45:30 {'step': 475, 'loss': 0.05772396475076676} of 576 11.6 min
+2027-01-02 10:46:57 {'step': 500, 'loss': 0.07955057177692652} of 576 13.1 min
+2027-01-02 10:48:26 {'step': 525, 'loss': 0.06887735404074193} of 576 14.6 min
+2027-01-02 10:49:55 {'step': 550, 'loss': 0.07176685132086277} of 576 16.1 min
+2027-01-02 10:51:24 {'step': 575, 'loss': 0.062010846249759194} of 576 17.6 min
+2027-01-02 10:51:43 {'step': 576, 'held_out_loss': 0.09622358741859595, 'held_out_first_in_batch': 0.9760416666666667}
+2027-01-02 10:51:44 training finished

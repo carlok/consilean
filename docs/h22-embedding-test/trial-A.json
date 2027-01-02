@@ -1,0 +1,42 @@
+{
+ "arm": "A",
+ "example": [
+  [
+   0.7627,
+   0.141
+  ],
+  [
+   0.1363,
+   0.6015
+  ]
+ ],
+ "model_card_says": [
+  [
+   0.7646,
+   0.1414
+  ],
+  [
+   0.1355,
+   0.6
+  ]
+ ],
+ "largest_difference_from_model_card": 0.0019,
+ "statements": 2000,
+ "tokens": 78248,
+ "seconds": 4.1,
+ "tokens_per_second": 19141,
+ "load_seconds": 9.2,
+ "peak_card_MB": 1987,
+ "nan": 0,
+ "similarity_with_itself_same_vector": [
+  0.9999998807907104,
+  1.000000238418579
+ ],
+ "similarity_with_itself_in_other_batches": {
+  "min": 0.9996656179428101,
+  "median": 0.9998596906661987
+ },
+ "itself_is_the_nearest": 2000,
+ "stopped_after": 1024,
+ "resumed_is_identical": true
+}

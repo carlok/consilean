@@ -1,0 +1,15 @@
+2027-01-02 07:38:46 card free: 1 MiB, 12288 MiB, 0 %, 34
+2027-01-02 07:38:46 running embed-A 
+2027-01-02 07:43:26 card free: 1 MiB, 12288 MiB, 0 %, 58
+2027-01-02 07:43:26 running train-B 
+2027-01-02 08:04:30 train-B was interrupted, code 75
+2027-01-02 08:04:50 waiting for the card train-B 
+2027-01-02 10:29:37 running embed-A 
+2027-01-02 10:33:45 running train-B 
+2027-01-02 10:51:45 running embed-B 
+2027-01-02 10:57:41 running embed-C 
+2027-01-02 11:16:53 4B model deleted
+2027-01-02 11:16:53 running choose 
+2027-01-02 11:17:58 running blind 
+2027-01-02 11:18:52 running closest 
+2027-01-02 11:18:52 finished  

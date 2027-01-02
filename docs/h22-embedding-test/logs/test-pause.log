@@ -1,0 +1,41 @@
+/home/consilean/test/train1.log: code 75 after 1.4 s
+train again: code 0
+/home/consilean/test/train1.log:2027-01-02 07:35:22 {'step': 0, 'held_out_loss': 0.3870375454425812, 'held_out_first_in_batch': 0.9375}
+/home/consilean/test/train2.log:2027-01-02 07:35:45 resumed at step 4
+/home/consilean/test/train2.log:2027-01-02 07:36:11 {'step': 10, 'held_out_loss': 0.10708429664373398, 'held_out_first_in_batch': 0.984375}
+/home/consilean/test/train2.log:2027-01-02 07:36:50 {'step': 20, 'held_out_loss': 0.09155000746250153, 'held_out_first_in_batch': 0.984375}
+/home/consilean/test/train2.log:2027-01-02 07:36:50 training finished
+total 39488
+drwxr-xr-x 2 consilean consilean       83 Jan  2 07:36 .
+drwxr-xr-x 3 consilean consilean       85 Jan  2 07:36 ..
+-rw-r--r-- 1 consilean consilean     5210 Jan  2 07:36 README.md
+-rw-r--r-- 1 consilean consilean     1319 Jan  2 07:36 adapter_config.json
+-rw------- 1 consilean consilean 40419816 Jan  2 07:36 adapter_model.safetensors
+/home/consilean/test/e1.log: code 75 after 1.4 s
+documents-000.npy
+documents-001.part.npy
+queries.json
+queries.npy
+embed again: code 0
+documents (12000, 1024) identical after the interruption: True
+queries (100, 1024) identical after the interruption: True
+2027-01-02 07:37:38 queries 0 100 texts 6003 tokens 6739 tokens/s
+2027-01-02 07:37:43 documents 0 5000 texts 94907 tokens 22005 tokens/s
+2027-01-02 07:37:52 documents 1 5000 texts 203496 tokens 24050 tokens/s
+2027-01-02 07:38:00 documents 2 2000 texts 183800 tokens 22145 tokens/s
+{
+ "queries": {
+  "texts": 100,
+  "cut": 0,
+  "share_cut": 0.0,
+  "tokens": 6003
+ },
+ "documents": {
+  "texts": 12000,
+  "cut": 11,
+  "share_cut": 0.0009166666666666666,
+  "tokens": 482203
+ },
+ "peak_card_MB": 2338
+}
+TEST END

@@ -1,0 +1,8 @@
+{
+ "source_1": 6488,
+ "source_2_available": 62685,
+ "source_2": 12976,
+ "held_out": 973,
+ "training": 18491,
+ "pairs_with_a_text_equal_to_a_test_statement": 8
+}

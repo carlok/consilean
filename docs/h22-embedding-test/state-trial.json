@@ -1,0 +1,20 @@
+{
+ "done": {
+  "trial-A": {
+   "seconds": 30,
+   "ended_utc": "2027-01-02 07:30:47"
+  },
+  "trial-C": {
+   "seconds": 86,
+   "ended_utc": "2027-01-02 07:32:13"
+  },
+  "trial-train": {
+   "seconds": 115,
+   "ended_utc": "2027-01-02 07:34:08"
+  }
+ },
+ "card_seconds": 231,
+ "state": "finished",
+ "stage": null,
+ "at_utc": "2027-01-02 07:34:08"
+}
