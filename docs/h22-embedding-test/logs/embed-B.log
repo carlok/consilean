@@ -1,0 +1,52 @@
+2027-01-02 10:51:47 embed B 217933 statements, 272 queries; card: 271 of 24112 MB in use
+`torch_dtype` is deprecated! Use `dtype` instead!
+/home/consilean/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2027-01-02 10:51:51 model ready in 4 s
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+2027-01-02 10:51:52 queries 0 272 texts 15710 tokens 10374 tokens/s
+2027-01-02 10:52:13 documents 0 5000 texts 36129 tokens 22342 tokens/s
+2027-01-02 10:52:15 documents 1 5000 texts 50871 tokens 26332 tokens/s
+2027-01-02 10:52:17 documents 2 5000 texts 60192 tokens 25740 tokens/s
+2027-01-02 10:52:20 documents 3 5000 texts 67117 tokens 27322 tokens/s
+2027-01-02 10:52:22 documents 4 5000 texts 72971 tokens 27268 tokens/s
+2027-01-02 10:52:25 documents 5 5000 texts 78461 tokens 27794 tokens/s
+2027-01-02 10:52:28 documents 6 5000 texts 83978 tokens 28081 tokens/s
+2027-01-02 10:52:31 documents 7 5000 texts 89052 tokens 28216 tokens/s
+2027-01-02 10:52:35 documents 8 5000 texts 94114 tokens 28575 tokens/s
+2027-01-02 10:52:38 documents 9 5000 texts 98935 tokens 28441 tokens/s
+2027-01-02 10:52:42 documents 10 5000 texts 103938 tokens 28477 tokens/s
+2027-01-02 10:52:45 documents 11 5000 texts 108932 tokens 28687 tokens/s
+2027-01-02 10:52:49 documents 12 5000 texts 113836 tokens 28822 tokens/s
+2027-01-02 10:52:54 documents 13 5000 texts 118443 tokens 28093 tokens/s
+2027-01-02 10:52:58 documents 14 5000 texts 123258 tokens 29039 tokens/s
+2027-01-02 10:53:02 documents 15 5000 texts 128078 tokens 29167 tokens/s
+2027-01-02 10:53:07 documents 16 5000 texts 133108 tokens 28204 tokens/s
+2027-01-02 10:53:12 documents 17 5000 texts 138095 tokens 29155 tokens/s
+2027-01-02 10:53:17 documents 18 5000 texts 143156 tokens 29256 tokens/s
+2027-01-02 10:53:22 documents 19 5000 texts 148159 tokens 28454 tokens/s
+2027-01-02 10:53:27 documents 20 5000 texts 153397 tokens 29388 tokens/s
+2027-01-02 10:53:32 documents 21 5000 texts 158799 tokens 29557 tokens/s
+2027-01-02 10:53:38 documents 22 5000 texts 164357 tokens 28526 tokens/s
+2027-01-02 10:53:44 documents 23 5000 texts 170840 tokens 29369 tokens/s
+2027-01-02 10:53:50 documents 24 5000 texts 176763 tokens 29498 tokens/s
+2027-01-02 10:53:56 documents 25 5000 texts 183019 tokens 28976 tokens/s
+2027-01-02 10:54:03 documents 26 5000 texts 189650 tokens 29297 tokens/s
+2027-01-02 10:54:09 documents 27 5000 texts 197037 tokens 29473 tokens/s
+2027-01-02 10:54:17 documents 28 5000 texts 203952 tokens 28585 tokens/s
+2027-01-02 10:54:24 documents 29 5000 texts 212219 tokens 29509 tokens/s
+2027-01-02 10:54:31 documents 30 5000 texts 220630 tokens 29407 tokens/s
+2027-01-02 10:54:39 documents 31 5000 texts 229851 tokens 28888 tokens/s
+2027-01-02 10:54:47 documents 32 5000 texts 239979 tokens 29458 tokens/s
+2027-01-02 10:54:56 documents 33 5000 texts 250798 tokens 29532 tokens/s
+2027-01-02 10:55:05 documents 34 5000 texts 263286 tokens 29389 tokens/s
+2027-01-02 10:55:15 documents 35 5000 texts 277292 tokens 25993 tokens/s
+2027-01-02 10:55:28 documents 36 5000 texts 292718 tokens 22578 tokens/s
+2027-01-02 10:55:42 documents 37 5000 texts 311326 tokens 22793 tokens/s
+2027-01-02 10:55:57 documents 38 5000 texts 333799 tokens 22349 tokens/s
+2027-01-02 10:56:13 documents 39 5000 texts 362187 tokens 22691 tokens/s
+2027-01-02 10:56:31 documents 40 5000 texts 399977 tokens 22776 tokens/s
+2027-01-02 10:56:51 documents 41 5000 texts 456366 tokens 22224 tokens/s
+2027-01-02 10:57:15 documents 42 5000 texts 575229 tokens 23818 tokens/s
+2027-01-02 10:57:39 documents 43 2933 texts 664595 tokens 27489 tokens/s
+2027-01-02 10:57:40 embed B finished

@@ -1,0 +1,11 @@
+211306 declarations; 181 evaluated; 8 missing
+1 41 0.227
+5 75 0.414
+10 93 0.514
+50 125 0.691
+100 135 0.746
+
+real	0m32.527s
+user	0m31.071s
+sys	0m0.835s
+stage 0 finished

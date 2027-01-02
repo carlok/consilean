@@ -1,0 +1,3 @@
+development 181 evaluated; found in the first 10: {'W': 93, 'A': 97, 'A+W': 96, 'B': 109, 'B+W': 103, 'C': 108, 'C+W': 111} | same as the results file: True | ranks that differ: {'W': 0, 'A': 4, 'A+W': 2, 'B': 0, 'B+W': 0, 'C': 4, 'C+W': 3} largest relative change 0.0008
+blind 112 evaluated; found in the first 10: {'W': 78, 'A': 85, 'A+W': 86, 'B': 90, 'B+W': 87, 'C': 87, 'C+W': 86} | same as the results file: True | ranks that differ: {'W': 0, 'A': 0, 'A+W': 0, 'B': 0, 'B+W': 0, 'C': 0, 'C+W': 0} largest relative change 0
+pairs on the other side of rank 10: 0

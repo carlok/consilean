@@ -1,0 +1,36 @@
+{
+ "done": {
+  "embed-A": {
+   "seconds": 248,
+   "ended_utc": "2027-01-02 10:33:45"
+  },
+  "train-B": {
+   "seconds": 1080,
+   "ended_utc": "2027-01-02 10:51:45"
+  },
+  "embed-B": {
+   "seconds": 356,
+   "ended_utc": "2027-01-02 10:57:41"
+  },
+  "embed-C": {
+   "seconds": 1152,
+   "ended_utc": "2027-01-02 11:16:53"
+  },
+  "choose": {
+   "seconds": 65,
+   "ended_utc": "2027-01-02 11:17:58"
+  },
+  "blind": {
+   "seconds": 54,
+   "ended_utc": "2027-01-02 11:18:52"
+  },
+  "closest": {
+   "seconds": 0,
+   "ended_utc": "2027-01-02 11:18:52"
+  }
+ },
+ "card_seconds": 4500,
+ "state": "finished",
+ "at_utc": "2027-01-02 11:18:52",
+ "stage": null
+}

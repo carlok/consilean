@@ -1,0 +1,25 @@
+{
+ "count": 137,
+ "sha256": "6f2b7db4fb6e0bd5d5ff1e5fde0c9bc1e86562d87edc9f68cfc0497d4971bbe3",
+ "since_after": "2026-09-14",
+ "since_first": "2026-09-19",
+ "since_last": "2026-12-11",
+ "corpus": "Mathlib",
+ "tag": "v4.37.1",
+ "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+ "whole_release": {
+  "count": 228,
+  "aliases_excluded": 4686,
+  "no_replacement": 381,
+  "unresolved": 724,
+  "identical_statements_excluded": 12
+ },
+ "without_date_left_out": 0,
+ "distinct_old": 130,
+ "pairs_with_old_key_in_development": 0,
+ "pairs_with_any_key_in_development": 1
+}
+2027-01-02 11:18:15 blind 137 pairs, 112 evaluated; arms ['A', 'B', 'C']
+/home/consilean/job/scripts/score.py:21: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  unit = lambda x: torch.nn.functional.normalize(torch.from_numpy(np.asarray(x)).to(DEV).float(), dim=1)
+2027-01-02 11:18:50 blind set scored: C+W {'difference': 0.07142857142857142, 'interval_95': [0.017857142857142856, 0.125], 'only_this': 9, 'only_W': 1} failure

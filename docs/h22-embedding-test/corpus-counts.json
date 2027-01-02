@@ -1,0 +1,50 @@
+{
+ "v4.28.0": {
+  "declarations": 193127,
+  "distinct_statements": 186566,
+  "distinct_keys": 187438,
+  "empty": 599
+ },
+ "v4.34.0": {
+  "declarations": 211306,
+  "distinct_statements": 203835,
+  "distinct_keys": 205364,
+  "empty": 672
+ },
+ "v4.37.1": {
+  "declarations": 217105,
+  "distinct_statements": 209488,
+  "distinct_keys": 210944,
+  "empty": 666
+ },
+ "to_embed": {
+  "distinct": 217933,
+  "only_in_v4.37.1": 14098,
+  "tokens_cut_512": 8678889,
+  "over_512": 174,
+  "over_256": 713,
+  "median": 32,
+  "p99": 155,
+  "max": 2001,
+  "tokenizer_seconds": 19
+ },
+ "source_1": {
+  "keys_in_both": 172283,
+  "single_in_both_and_changed": 6507,
+  "after_held_out_keys_removed": 6488
+ },
+ "source_2": {
+  "with_docstring_and_statement": 62796,
+  "after_held_out_keys_removed": 62685
+ },
+ "development": {
+  "pairs": 189,
+  "both_sides_found": 181,
+  "sides_with_several_declarations": 2
+ },
+ "blind": {
+  "pairs": 137,
+  "both_sides_found": 112,
+  "sides_with_several_declarations": 0
+ }
+}

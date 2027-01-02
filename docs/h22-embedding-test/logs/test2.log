@@ -1,0 +1,7 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+example [[0.7636120319366455, 0.14049267768859863], [0.13576079905033112, 0.5949913859367371]] card says [[0.7646, 0.1414], [0.1355, 0.6000]] 11 s
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+(3, 1024) float16 True
+TEST2 END
+217933 272
+TEXTS END
